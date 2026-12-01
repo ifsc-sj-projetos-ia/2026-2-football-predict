@@ -1,0 +1,18 @@
+# Data manipulation and analysis
+numpy==2.2.6
+pandas==2.3.3
+
+# Machine Learning
+scikit-learn==1.7.2
+xgboost==3.0.5
+
+# Data visualization
+matplotlib==3.10.7
+seaborn==0.13.2
+plotly==6.3.1
+
+# Web interface
+streamlit==1.50.0
+
+# Model persistence
+joblib==1.5.2
