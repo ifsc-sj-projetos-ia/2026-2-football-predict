@@ -2,7 +2,11 @@
 
 import streamlit as st
 
-from football_predict.config import CLASS_LABELS
+from football_predict.config import (
+    CLASS_LABELS,
+    FIRST_SEASON,
+    LAST_SEASON,
+)
 
 st.set_page_config(
     page_title="FootballPredict AI",
@@ -25,6 +29,32 @@ st.markdown(
     de partidas de futebol.
     """
 )
+
+st.divider()
+
+st.header("Dataset selecionado")
+
+col1, col2, col3 = st.columns(3)
+
+with col1:
+    st.metric(
+        "Campeonato",
+        "Série A",
+    )
+
+with col2:
+    st.metric(
+        "Período histórico",
+        f"{FIRST_SEASON}–{LAST_SEASON}",
+    )
+
+with col3:
+    st.metric(
+        "Temporadas",
+        LAST_SEASON - FIRST_SEASON + 1,
+    )
+
+st.markdown("Fonte: [brasileirao — William Amorim](https://github.com/williamorim/brasileirao)")
 
 st.divider()
 
@@ -74,7 +104,9 @@ st.divider()
 
 st.header("Status do projeto")
 
-st.warning("Projeto em desenvolvimento. Os datasets e modelos ainda não foram implementados.")
+st.success("Coleta, limpeza e análise exploratória dos dados implementadas.")
+
+st.warning("Projeto em desenvolvimento. Os modelos de previsão ainda não foram implementados.")
 
 st.caption(
     "Projeto acadêmico e experimental. "

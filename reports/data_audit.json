@@ -1,0 +1,53 @@
+{
+    "original_records": 9546,
+    "records_outside_period": 1946,
+    "selected_records": 7600,
+    "duplicates_removed": 1,
+    "removed_match_ids": [
+        5607
+    ],
+    "clean_records": 7599,
+    "unique_teams": 43,
+    "missing_values": 0,
+    "first_date": "2006-04-15",
+    "last_date": "2025-12-07",
+    "matches_per_season": {
+        "2006": 380,
+        "2007": 380,
+        "2008": 380,
+        "2009": 380,
+        "2010": 380,
+        "2011": 380,
+        "2012": 380,
+        "2013": 380,
+        "2014": 380,
+        "2015": 380,
+        "2016": 379,
+        "2017": 380,
+        "2018": 380,
+        "2019": 380,
+        "2020": 380,
+        "2021": 380,
+        "2022": 380,
+        "2023": 380,
+        "2024": 380,
+        "2025": 380
+    },
+    "source": {
+        "repository": "https://github.com/williamorim/brasileirao",
+        "commit": "95e92fe36aa9cef4e89c2a0b1bf5a6f2cadb3e51",
+        "url": "https://raw.githubusercontent.com/williamorim/brasileirao/95e92fe36aa9cef4e89c2a0b1bf5a6f2cadb3e51/data-raw/csv/matches.csv",
+        "git_blob_sha": "40648a4e540beed5f84cee4bcd995e6c26fe4956",
+        "sha256": "9ff10da98d202216408e575bc0a7287ba61e7606f4878111a846a2cb58a11dab"
+    },
+    "season_range": [
+        2006,
+        2025
+    ],
+    "known_limitations": [
+        "Uma partida duplicada de 2016 foi removida.",
+        "Chapecoense x Atlético MG de 2016 não foi disputada.",
+        "As equipes foram mantidas com os nomes da fonte.",
+        "Não foram inventados placares ou partidas."
+    ]
+}
