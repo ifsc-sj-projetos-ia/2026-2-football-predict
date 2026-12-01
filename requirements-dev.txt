@@ -1,0 +1,15 @@
+-r requirements.txt
+
+# Editable project installation
+-e .
+
+# Automated tests
+pytest==8.4.2
+pytest-cov==7.0.0
+
+# Code quality and formatting
+ruff==0.13.3
+
+# Notebooks
+jupyterlab==4.4.9
+ipykernel==6.30.1
