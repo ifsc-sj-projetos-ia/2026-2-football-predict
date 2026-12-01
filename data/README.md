@@ -1,64 +1,164 @@
 # Dados do FootballPredict AI
 
-Este diretório é destinado ao armazenamento dos dados utilizados
-nos experimentos de Machine Learning e Deep Learning.
+Este diretório armazena os dados históricos utilizados nos
+experimentos de Machine Learning e Deep Learning.
+
+## Fonte dos dados
+
+Dataset: brasileirao
+
+Autor: William Nilson de Amorim
+
+Repositório:
+
+https://github.com/williamorim/brasileirao
+
+Arquivo original:
+
+`data-raw/csv/matches.csv`
+
+Versão utilizada:
+
+`95e92fe36aa9cef4e89c2a0b1bf5a6f2cadb3e51`
+
+A versão da fonte foi fixada para garantir a reprodutibilidade
+dos experimentos.
+
+## Período selecionado
+
+Campeonato Brasileiro Série A, temporadas de 2006 a 2025.
+
+O período foi escolhido por utilizar o formato de 20 equipes.
+
+A temporada de 2026 não faz parte desta versão do dataset.
 
 ## Estrutura
 
 | Diretório | Finalidade |
 | --- | --- |
 | `raw/` | Dados originais, sem alterações. |
-| `processed/` | Dados limpos, transformados e preparados. |
+| `processed/` | Dados limpos e padronizados. |
 
-## Fonte dos dados
+## Como obter os dados
 
-A fonte definitiva dos dados será selecionada durante a etapa
-de coleta e análise exploratória.
+Com o ambiente virtual ativado, execute:
 
-Serão priorizados datasets públicos contendo resultados
-históricos de partidas de futebol.
+```bash
+python -m football_predict.data_collection
+```
 
-## Informações desejadas
+Para realizar a limpeza:
 
-- Data da partida.
-- Campeonato e temporada.
-- Equipe mandante.
-- Equipe visitante.
-- Gols do mandante.
-- Gols do visitante.
-- Resultado final.
-- Estatísticas complementares, quando disponíveis.
+```bash
+python -m football_predict.data_preprocessing
+```
 
-## Processamento
+Para gerar os relatórios exploratórios:
 
-Os dados originais devem ser preservados.
+```bash
+python -m football_predict.data_exploration
+```
 
-As transformações realizadas deverão ser reproduzíveis por meio
-de scripts ou notebooks versionados no repositório.
+## Variáveis originais
 
-O processamento deverá considerar:
+| Variável | Tipo | Descrição |
+| --- | --- | --- |
+| id_match | Inteiro | Identificador da partida. |
+| season | Inteiro | Temporada do campeonato. |
+| date | Temporal | Data da partida. |
+| home | Categórico | Equipe mandante. |
+| away | Categórico | Equipe visitante. |
+| score | Texto | Placar final. |
 
-- Valores ausentes.
-- Registros duplicados.
-- Inconsistências nos nomes das equipes.
-- Padronização dos tipos de dados.
+## Variáveis processadas
+
+| Variável | Tipo | Descrição |
+| --- | --- | --- |
+| match_id | Inteiro | Identificador da partida. |
+| season | Inteiro | Temporada do campeonato. |
+| date | Temporal | Data real da partida. |
+| home_team | Categórico | Equipe mandante. |
+| away_team | Categórico | Equipe visitante. |
+| home_goals | Inteiro | Gols do mandante. |
+| away_goals | Inteiro | Gols do visitante. |
+| result | Categórico | Resultado H, D ou A. |
+| target | Inteiro | Classe numérica do resultado. |
+
+## Variável alvo
+
+| Classe | Resultado | Identificador |
+| --- | --- | --- |
+| H | Vitória do mandante | 0 |
+| D | Empate | 1 |
+| A | Vitória do visitante | 2 |
+
+## Tratamento realizado
+
+- Seleção do período histórico.
+- Padronização dos nomes das colunas.
+- Conversão dos tipos de dados.
+- Remoção de espaços desnecessários.
+- Separação do placar.
+- Remoção de registros duplicados.
+- Validação de registros conflitantes.
+- Construção da variável alvo.
 - Ordenação cronológica.
-- Engenharia de características.
-- Codificação de variáveis categóricas.
-- Prevenção de vazamento de dados.
+- Verificação da cobertura das temporadas.
 
-## Divisão dos dados
+## Resultado esperado do processamento
 
-A divisão entre treinamento, validação e teste deverá respeitar
-a ordem cronológica das partidas.
+| Informação | Quantidade |
+| --- | ---: |
+| Registros selecionados | 7600 |
+| Duplicatas removidas | 1 |
+| Partidas processadas | 7599 |
+| Equipes distintas | 43 |
 
-Somente informações disponíveis antes de uma partida poderão
-ser utilizadas como entrada para sua previsão.
+A temporada de 2016 possui 379 partidas únicas.
 
-## Licenciamento
+O confronto entre Fluminense e Atlético MG de 12/09/2016
+aparece duplicado na fonte.
 
-A fonte, a versão e as condições de utilização de cada dataset
-deverão ser documentadas antes da sua utilização.
+O confronto entre Chapecoense e Atlético MG da última rodada
+de 2016 não foi disputado e não recebeu um placar artificial.
 
-A licença MIT do projeto não se estende automaticamente
-aos datasets de terceiros.
+## Divisão cronológica
+
+| Conjunto | Temporadas |
+| --- | --- |
+| Treinamento | 2006–2019 |
+| Validação | 2020–2022 |
+| Teste | 2023–2025 |
+
+Somente informações conhecidas antes de uma partida poderão
+ser utilizadas para prever seu resultado.
+
+Os placares da partida atual serão utilizados para construir
+a variável alvo, nunca como entrada da própria previsão.
+
+## Licenciamento e atribuição
+
+O repositório de origem apresenta licença MIT.
+
+O mantenedor informa que os dados foram coletados de fontes
+como Chance de Gol e Globo Esporte.
+
+Os arquivos CSV não são redistribuídos neste repositório.
+O código de coleta permite obter os dados diretamente da fonte.
+
+A licença MIT do FootballPredict AI não se estende automaticamente
+aos dados de terceiros ou às suas fontes originais.
+
+## Relatórios
+
+O relatório de auditoria está disponível em:
+
+`reports/data_audit.json`
+
+Os gráficos e estatísticas exploratórias estão disponíveis em:
+
+`reports/eda/`
+
+Consulte também:
+
+[Análise dos dados](../docs/analise-dos-dados.md)

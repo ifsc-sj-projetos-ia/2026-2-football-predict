@@ -3,29 +3,63 @@
 Este diretório contém os notebooks utilizados para análise
 exploratória, preparação dos dados, treinamento e experimentação.
 
-## Notebooks planejados
+## Notebooks do projeto
 
-| Notebook | Finalidade |
-| --- | --- |
-| `01_data_exploration.ipynb` | Exploração inicial do dataset. |
-| `02_data_preprocessing.ipynb` | Limpeza e preparação dos dados. |
-| `03_feature_engineering.ipynb` | Construção das características. |
-| `04_machine_learning.ipynb` | Experimentos com modelos tradicionais. |
-| `05_deep_learning.ipynb` | Experimentos com redes neurais. |
-| `06_model_evaluation.ipynb` | Comparação e avaliação dos modelos. |
+| Notebook | Finalidade | Status |
+| --- | --- | --- |
+| `01_data_exploration.ipynb` | Exploração inicial do dataset. | Implementado |
+| `02_data_preprocessing.ipynb` | Preparação e análise dos dados limpos. | Implementado |
+| `03_feature_engineering.ipynb` | Construção das características. | Planejado |
+| `04_machine_learning.ipynb` | Experimentos com modelos tradicionais. | Planejado |
+| `05_deep_learning.ipynb` | Experimentos com redes neurais. | Planejado |
+| `06_model_evaluation.ipynb` | Comparação e avaliação dos modelos. | Planejado |
 
 ## Execução local
 
-Com o ambiente virtual ativado e as dependências instaladas:
+Ative o ambiente virtual:
+
+```bash
+source .venv/bin/activate
+```
+
+Instale as dependências de desenvolvimento, caso necessário:
+
+```bash
+python -m pip install -r requirements-dev.txt
+```
+
+Execute:
 
 ```bash
 jupyter lab
 ```
 
+## Ordem de execução
+
+1. `01_data_exploration.ipynb`
+2. `02_data_preprocessing.ipynb`
+
+O primeiro notebook realiza a inspeção dos dados originais.
+
+O segundo executa a limpeza, validação e geração dos
+relatórios exploratórios.
+
+## Dataset utilizado
+
+Campeonato Brasileiro Série A, temporadas de 2006 a 2025.
+
+Fonte: https://github.com/williamorim/brasileirao
+
+Os arquivos de dados são gerados pelos módulos de coleta
+e preparação.
+
 ## Google Colab
 
 Os notebooks poderão ser adaptados para execução no Google Colab,
 especialmente durante os experimentos de Deep Learning.
+
+Para utilizá-los no Colab será necessário clonar o repositório
+e instalar o pacote football_predict em um ambiente compatível.
 
 ## Boas práticas
 
@@ -36,6 +70,8 @@ especialmente durante os experimentos de Deep Learning.
 - Evitar caminhos absolutos específicos de um computador.
 - Manter os notebooks executáveis do início ao fim.
 - Evitar o uso de informações futuras nas previsões.
+- Evitar duplicar funcionalidades implementadas no pacote principal.
+- Limpar saídas excessivamente grandes antes dos commits.
 
 Os notebooks devem servir como documentação dos experimentos.
 

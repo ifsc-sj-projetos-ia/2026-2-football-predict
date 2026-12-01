@@ -38,13 +38,90 @@ para três resultados possíveis:
 - Disponibilizar uma interface interativa.
 - Garantir a reprodutibilidade dos experimentos.
 
-## 📊 Dados
+## 📊 Dataset
 
-O dataset definitivo será selecionado durante a etapa de
-coleta e análise exploratória.
+O projeto utiliza dados históricos do Campeonato Brasileiro Série A,
+disponibilizados no repositório brasileirao, mantido por William
+Nilson de Amorim.
 
-Serão priorizadas fontes públicas de dados históricos
-de campeonatos de futebol.
+Fonte:
+
+https://github.com/williamorim/brasileirao
+
+### Informações do dataset
+
+| Característica | Informação |
+| --- | --- |
+| Campeonato | Campeonato Brasileiro Série A |
+| Temporadas | 2006–2025 |
+| Quantidade de temporadas | 20 |
+| Registros selecionados | 7600 |
+| Partidas após a remoção da duplicata | 7599 |
+| Equipes distintas | 43 |
+| Formato | CSV |
+
+### Versão da fonte
+
+`95e92fe36aa9cef4e89c2a0b1bf5a6f2cadb3e51`
+
+A versão foi fixada para garantir a reprodutibilidade
+dos experimentos.
+
+### Coleta e preparação
+
+A coleta, a limpeza e a geração de relatórios são executadas
+automaticamente por módulos Python.
+
+Os dados originais são preservados e armazenados localmente.
+
+O processamento inclui:
+
+- Seleção do período histórico.
+- Padronização das variáveis.
+- Conversão dos tipos de dados.
+- Tratamento de duplicatas.
+- Separação dos placares.
+- Criação da variável alvo.
+- Ordenação cronológica.
+- Validação das temporadas.
+
+### Variável alvo
+
+| Classe | Identificador |
+| --- | ---: |
+| Vitória do mandante | 0 |
+| Empate | 1 |
+| Vitória do visitante | 2 |
+
+### Divisão cronológica
+
+| Conjunto | Temporadas |
+| --- | --- |
+| Treinamento | 2006–2019 |
+| Validação | 2020–2022 |
+| Teste | 2023–2025 |
+
+Mais informações:
+
+[Dados do projeto](data/README.md)
+
+[Análise dos dados](docs/analise-dos-dados.md)
+
+## 📉 Análise exploratória
+
+Os relatórios de qualidade e os gráficos de análise
+exploratória estão disponíveis no diretório reports.
+
+A análise exploratória utilizada para orientar a modelagem
+considera somente os dados destinados ao treinamento.
+
+- [Auditoria dos dados](reports/data_audit.json)
+- [Resumo estatístico](reports/eda/summary.json)
+- [Distribuição das classes](reports/eda/class_distribution.png)
+- [Partidas por temporada](reports/eda/matches_per_season.png)
+- [Distribuição dos gols](reports/eda/goals_distribution.png)
+
+## ⚙️ Engenharia de características
 
 As características planejadas incluem:
 
@@ -55,13 +132,13 @@ As características planejadas incluem:
 - Histórico de confrontos.
 - Elo Rating.
 - Posição na classificação.
-- Dias de descanso.
+- Dias desde a última partida registrada na Série A.
 
-A disponibilidade das características dependerá da fonte
-de dados escolhida.
+A construção dessas características será realizada
+nas próximas etapas do projeto.
 
-Mais informações estão disponíveis em
-[Dados do projeto](data/README.md).
+Somente informações disponíveis antes do início da partida
+poderão ser utilizadas para prever seu resultado.
 
 ## 🧠 Modelos planejados
 
@@ -103,7 +180,7 @@ evitando o uso de informações futuras durante as previsões.
 
 ### Resultados
 
-Ainda não disponíveis.
+Os resultados dos modelos ainda não estão disponíveis.
 
 As métricas serão adicionadas após a realização dos
 experimentos de treinamento e avaliação.
@@ -133,20 +210,31 @@ experimentos de treinamento e avaliação.
 ```text
 2026-2-football-predict/
 ├── .github/
-│   ├── workflows/
-│   └── pull_request_template.md
 ├── app/
 ├── data/
 │   ├── raw/
 │   ├── processed/
 │   └── README.md
 ├── docs/
+│   ├── escopo.md
+│   └── analise-dos-dados.md
 ├── models/
 ├── notebooks/
+│   ├── 01_data_exploration.ipynb
+│   ├── 02_data_preprocessing.ipynb
+│   └── README.md
 ├── reports/
+│   ├── data_audit.json
+│   └── eda/
 ├── src/
 │   └── football_predict/
+│       ├── __init__.py
+│       ├── config.py
+│       ├── data_collection.py
+│       ├── data_preprocessing.py
+│       └── data_exploration.py
 ├── tests/
+├── .editorconfig
 ├── .gitignore
 ├── .python-version
 ├── pyproject.toml
@@ -194,11 +282,6 @@ py -3.12 -m venv .venv
 ```bash
 python -m pip install --upgrade pip
 python -m pip install -r requirements-dev.txt
-```
-
-Verificar possíveis conflitos:
-
-```bash
 python -m pip check
 ```
 
@@ -208,7 +291,41 @@ python -m pip check
 python -m pip install -r requirements-deep-learning.txt
 ```
 
-### 5. Executar a aplicação
+### 5. Coletar os dados
+
+```bash
+python -m football_predict.data_collection
+```
+
+O arquivo original será armazenado em:
+
+`data/raw/matches.csv`
+
+### 6. Preparar os dados
+
+```bash
+python -m football_predict.data_preprocessing
+```
+
+O dataset processado será armazenado em:
+
+`data/processed/matches_clean.csv`
+
+O relatório de auditoria será armazenado em:
+
+`reports/data_audit.json`
+
+### 7. Gerar a análise exploratória
+
+```bash
+python -m football_predict.data_exploration
+```
+
+Os gráficos e relatórios serão armazenados em:
+
+`reports/eda/`
+
+### 8. Executar a aplicação
 
 ```bash
 python -m streamlit run app/streamlit_app.py
@@ -218,38 +335,41 @@ A aplicação estará disponível, por padrão, no endereço:
 
 http://localhost:8501
 
-Atualmente, a aplicação apresenta a interface inicial do projeto.
-As funcionalidades de previsão serão implementadas nas próximas etapas.
+Atualmente, a aplicação apresenta as informações gerais do
+projeto e do dataset selecionado.
 
 ## 🧪 Testes
 
-Para executar os testes automatizados:
+Executar os testes:
 
 ```bash
 python -m pytest
 ```
 
-Para executar os testes detalhadamente:
+Executar os testes detalhadamente:
 
 ```bash
 python -m pytest -v
 ```
 
-Para verificar a cobertura de testes do pacote principal:
+Verificar a cobertura do pacote principal:
 
 ```bash
 python -m pytest --cov=football_predict --cov-report=term-missing
 ```
 
+Os testes automatizados utilizam dados artificiais para
+evitar dependência de serviços externos durante a validação.
+
 ## ✅ Qualidade de código
 
-Verificar problemas de código:
+Verificar problemas:
 
 ```bash
 python -m ruff check .
 ```
 
-Corrigir problemas que possuem correção automática:
+Corrigir problemas automaticamente:
 
 ```bash
 python -m ruff check . --fix
@@ -269,14 +389,19 @@ python -m ruff format --check .
 
 ## 📓 Notebooks
 
-Para executar os notebooks localmente:
+Executar:
 
 ```bash
 jupyter lab
 ```
 
-Os notebooks também poderão ser utilizados no Google Colab,
-especialmente para experimentos com redes neurais.
+Ordem inicial:
+
+1. 01_data_exploration.ipynb
+2. 02_data_preprocessing.ipynb
+
+Os notebooks documentam os experimentos e reutilizam as
+funcionalidades implementadas no pacote principal.
 
 ## 🗓 Cronograma
 
@@ -290,9 +415,9 @@ especialmente para experimentos com redes neurais.
 ## 📋 Status do projeto
 
 - [x] Estrutura inicial do projeto.
-- [ ] Coleta dos dados.
-- [ ] Análise exploratória.
-- [ ] Preparação dos dados.
+- [x] Coleta dos dados.
+- [x] Análise exploratória.
+- [x] Preparação dos dados.
 - [ ] Engenharia de características.
 - [ ] Implementação dos modelos de Machine Learning.
 - [ ] Implementação dos modelos de Deep Learning.
@@ -307,6 +432,10 @@ O futebol possui um elevado grau de imprevisibilidade.
 As previsões geradas pelo sistema dependerão da qualidade,
 representatividade e disponibilidade dos dados utilizados.
 
+O dataset selecionado não contém todas as informações que
+podem influenciar o resultado de uma partida, como lesões,
+escalações e acontecimentos inesperados.
+
 O projeto possui finalidade acadêmica e experimental e não
 deve ser utilizado como garantia de resultados ou recomendação
 de apostas esportivas.
@@ -314,6 +443,7 @@ de apostas esportivas.
 ## 📚 Documentação
 
 - [Escopo do projeto](docs/escopo.md)
+- [Análise dos dados](docs/analise-dos-dados.md)
 - [Documentação dos dados](data/README.md)
 - [Documentação dos notebooks](notebooks/README.md)
 
@@ -337,5 +467,5 @@ Este projeto é disponibilizado sob a licença MIT.
 
 Consulte o arquivo [LICENSE](LICENSE) para mais informações.
 
-Os dados de terceiros permanecem sujeitos às suas
-respectivas condições de licenciamento.
+Os dados de terceiros permanecem sujeitos às suas respectivas
+condições de licenciamento e utilização.
