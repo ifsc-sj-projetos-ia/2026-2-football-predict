@@ -37,6 +37,7 @@ para três resultados possíveis:
 - Avaliar a qualidade das previsões probabilísticas.
 - Disponibilizar uma interface interativa.
 - Garantir a reprodutibilidade dos experimentos.
+- Investigar o impacto da inclusão de novas fontes de informação.
 
 ## 📊 Dataset
 
@@ -67,6 +68,18 @@ https://github.com/williamorim/brasileirao
 A versão foi fixada para garantir a reprodutibilidade
 dos experimentos.
 
+### Seleção do período histórico
+
+Foram selecionadas inicialmente as temporadas de 2006 a 2025,
+período em que o Campeonato Brasileiro Série A utiliza
+o formato de 20 equipes.
+
+Essa decisão simplifica a construção inicial de características
+relacionadas à classificação e ao desempenho das equipes.
+
+As temporadas anteriores a 2006 poderão ser incorporadas
+em experimentos futuros.
+
 ### Coleta e preparação
 
 A coleta, a limpeza e a geração de relatórios são executadas
@@ -95,17 +108,16 @@ O processamento inclui:
 
 ### Divisão cronológica
 
-| Conjunto | Temporadas |
-| --- | --- |
-| Treinamento | 2006–2019 |
-| Validação | 2020–2022 |
-| Teste | 2023–2025 |
+| Conjunto | Temporadas | Partidas |
+| --- | --- | ---: |
+| Treinamento | 2006–2019 | 5319 |
+| Validação | 2020–2022 | 1140 |
+| Teste | 2023–2025 | 1140 |
 
 Mais informações:
 
-[Dados do projeto](data/README.md)
-
-[Análise dos dados](docs/analise-dos-dados.md)
+- [Dados do projeto](data/README.md)
+- [Análise dos dados](docs/analise-dos-dados.md)
 
 ## 📉 Análise exploratória
 
@@ -115,11 +127,40 @@ exploratória estão disponíveis no diretório reports.
 A análise exploratória utilizada para orientar a modelagem
 considera somente os dados destinados ao treinamento.
 
+### Estatísticas do conjunto de treinamento
+
+| Indicador | Valor |
+| --- | ---: |
+| Partidas | 5319 |
+| Equipes distintas | 40 |
+| Total de gols | 13373 |
+| Média de gols por partida | 2,5142 |
+| Média de gols do mandante | 1,5225 |
+| Média de gols do visitante | 0,9917 |
+
+### Distribuição das classes
+
+| Resultado | Quantidade | Proporção |
+| --- | ---: | ---: |
+| Vitória do mandante | 2669 | 50,18% |
+| Empate | 1408 | 26,47% |
+| Vitória do visitante | 1242 | 23,35% |
+
+### Relatórios e gráficos
+
 - [Auditoria dos dados](reports/data_audit.json)
 - [Resumo estatístico](reports/eda/summary.json)
 - [Distribuição das classes](reports/eda/class_distribution.png)
-- [Partidas por temporada](reports/eda/matches_per_season.png)
+- [Evolução dos resultados](reports/eda/result_distribution_by_season.png)
 - [Distribuição dos gols](reports/eda/goals_distribution.png)
+- [Média de gols por temporada](reports/eda/mean_goals_by_season.png)
+- [Frequência das equipes](reports/eda/team_frequency.png)
+
+A quantidade de partidas por temporada é utilizada
+na auditoria para verificar a integridade dos dados.
+
+As análises exploratórias priorizam informações relevantes
+para a compreensão dos resultados e a construção dos modelos.
 
 ## ⚙️ Engenharia de características
 
@@ -133,6 +174,7 @@ As características planejadas incluem:
 - Elo Rating.
 - Posição na classificação.
 - Dias desde a última partida registrada na Série A.
+- Sequências históricas de desempenho.
 
 A construção dessas características será realizada
 nas próximas etapas do projeto.
@@ -177,6 +219,11 @@ de treinamento e validação.
 
 A divisão dos dados respeitará a ordem cronológica das partidas,
 evitando o uso de informações futuras durante as previsões.
+
+O conjunto de validação será utilizado para seleção de modelos
+e ajuste de hiperparâmetros.
+
+O conjunto de teste será reservado para a avaliação final.
 
 ### Resultados
 
@@ -226,6 +273,12 @@ experimentos de treinamento e avaliação.
 ├── reports/
 │   ├── data_audit.json
 │   └── eda/
+│       ├── class_distribution.png
+│       ├── goals_distribution.png
+│       ├── mean_goals_by_season.png
+│       ├── result_distribution_by_season.png
+│       ├── team_frequency.png
+│       └── summary.json
 ├── src/
 │   └── football_predict/
 │       ├── __init__.py
@@ -425,6 +478,32 @@ funcionalidades implementadas no pacote principal.
 - [ ] Interface de previsão.
 - [ ] Documentação final.
 
+## 🔮 Expansões futuras
+
+Após a conclusão do escopo principal, serão investigadas
+novas possibilidades de enriquecimento dos dados e evolução
+dos modelos.
+
+| Expansão | Objetivo |
+| --- | --- |
+| Histórico ampliado | Incluir temporadas de 2003 a 2005. |
+| Estatísticas avançadas | Incorporar finalizações, posse de bola e outros indicadores, conforme disponibilidade. |
+| Outras competições | Considerar o histórico das equipes em outros campeonatos. |
+| Dados dos elencos | Adicionar informações históricas dos jogadores e treinadores. |
+| Avaliação enriquecida | Comparar modelos utilizando diferentes conjuntos de informações. |
+| Simulação de campeonatos | Estimar possíveis classificações e resultados futuros. |
+| Visão computacional | Investigar a extração de informações de imagens e vídeos de partidas. |
+
+A integração de novas fontes dependerá da qualidade,
+disponibilidade histórica e condições de licenciamento
+dos dados.
+
+O dataset inicial será utilizado como referência para
+comparar o impacto das novas informações.
+
+As expansões não fazem parte dos requisitos obrigatórios
+da primeira versão do projeto.
+
 ## ⚠️ Limitações e ética
 
 O futebol possui um elevado grau de imprevisibilidade.
@@ -435,6 +514,9 @@ representatividade e disponibilidade dos dados utilizados.
 O dataset selecionado não contém todas as informações que
 podem influenciar o resultado de uma partida, como lesões,
 escalações e acontecimentos inesperados.
+
+A inclusão de novos dados não garante automaticamente
+uma melhoria na capacidade de previsão.
 
 O projeto possui finalidade acadêmica e experimental e não
 deve ser utilizado como garantia de resultados ou recomendação

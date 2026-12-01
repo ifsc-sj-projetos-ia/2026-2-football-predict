@@ -33,6 +33,54 @@ def select_training_matches(
     return train
 
 
+def calculate_result_percentages(
+    train: pd.DataFrame,
+) -> pd.DataFrame:
+    """Calcula o percentual de cada resultado por temporada."""
+
+    counts = pd.crosstab(
+        train["season"],
+        train["target"],
+    ).reindex(
+        columns=list(CLASS_LABELS),
+        fill_value=0,
+    )
+
+    percentages = (
+        counts.div(
+            counts.sum(axis=1),
+            axis=0,
+        )
+        * 100
+    )
+
+    return percentages.sort_index()
+
+
+def calculate_mean_goals(
+    train: pd.DataFrame,
+) -> pd.DataFrame:
+    """Calcula as médias de gols por temporada."""
+
+    return train.groupby("season")[["home_goals", "away_goals"]].mean().sort_index()
+
+
+def calculate_team_frequency(
+    train: pd.DataFrame,
+) -> pd.Series:
+    """Calcula a quantidade de partidas disputadas por equipe."""
+
+    teams = pd.concat(
+        [
+            train["home_team"],
+            train["away_team"],
+        ],
+        ignore_index=True,
+    )
+
+    return teams.value_counts()
+
+
 def build_training_summary(
     matches: pd.DataFrame,
 ) -> dict:
@@ -40,7 +88,7 @@ def build_training_summary(
 
     train = select_training_matches(matches)
 
-    teams = set(train["home_team"]) | set(train["away_team"])
+    teams = calculate_team_frequency(train)
 
     total_goals = train["home_goals"] + train["away_goals"]
 
@@ -52,8 +100,6 @@ def build_training_summary(
             fill_value=0,
         )
     )
-
-    season_counts = train.groupby("season").size().sort_index()
 
     distribution = {
         str(target): {
@@ -67,9 +113,13 @@ def build_training_summary(
         for target, count in class_counts.items()
     }
 
+    result_percentages = calculate_result_percentages(train)
+
+    mean_goals = calculate_mean_goals(train)
+
     return {
-        "first_season": FIRST_SEASON,
-        "last_season": TRAIN_END_SEASON,
+        "first_season": int(train["season"].min()),
+        "last_season": int(train["season"].max()),
         "matches": len(train),
         "unique_teams": len(teams),
         "total_goals": int(total_goals.sum()),
@@ -86,7 +136,18 @@ def build_training_summary(
             4,
         ),
         "class_distribution": distribution,
-        "matches_per_season": {str(season): int(count) for season, count in season_counts.items()},
+        "result_distribution_by_season": {
+            str(season): {str(target): round(float(value), 2) for target, value in row.items()}
+            for season, row in result_percentages.iterrows()
+        },
+        "mean_goals_by_season": {
+            str(season): {
+                "home": round(float(row["home_goals"]), 4),
+                "away": round(float(row["away_goals"]), 4),
+            }
+            for season, row in mean_goals.iterrows()
+        },
+        "team_frequency": {str(team): int(count) for team, count in teams.items()},
     }
 
 
@@ -122,54 +183,47 @@ def plot_class_distribution(
     ax.set_title("Distribuição dos resultados das partidas")
 
     ax.set_ylabel("Quantidade de partidas")
-
     ax.set_xlabel("Resultado")
-
     ax.margins(y=0.10)
 
     fig.tight_layout()
-
-    fig.savefig(
-        destination,
-        dpi=150,
-    )
-
+    fig.savefig(destination, dpi=150)
     plt.close(fig)
 
 
-def plot_matches_per_season(
+def plot_result_distribution_by_season(
     train: pd.DataFrame,
     destination: Path,
 ) -> None:
-    """Gera o gráfico de quantidade de partidas por temporada."""
+    """Gera a evolução percentual dos resultados por temporada."""
 
-    counts = train.groupby("season").size().sort_index()
+    percentages = calculate_result_percentages(train)
 
     fig, ax = plt.subplots(figsize=(12, 6))
 
-    ax.bar(
-        counts.index.astype(str),
-        counts.values,
-    )
+    for target, label in CLASS_LABELS.items():
+        ax.plot(
+            percentages.index,
+            percentages[target],
+            marker="o",
+            label=label,
+        )
 
-    ax.set_title("Quantidade de partidas por temporada")
+    ax.set_title("Evolução dos resultados por temporada")
 
     ax.set_xlabel("Temporada")
+    ax.set_ylabel("Percentual de partidas (%)")
 
-    ax.set_ylabel("Quantidade de partidas")
+    ax.set_xticks(percentages.index)
+    ax.tick_params(axis="x", rotation=45)
 
-    ax.tick_params(
-        axis="x",
-        rotation=45,
-    )
+    ax.set_ylim(0, 100)
+
+    ax.legend()
+    ax.grid(axis="y", alpha=0.3)
 
     fig.tight_layout()
-
-    fig.savefig(
-        destination,
-        dpi=150,
-    )
-
+    fig.savefig(destination, dpi=150)
     plt.close(fig)
 
 
@@ -196,18 +250,82 @@ def plot_goals_distribution(
     ax.set_title("Distribuição de gols por partida")
 
     ax.set_xlabel("Total de gols")
-
     ax.set_ylabel("Quantidade de partidas")
 
     ax.set_xticks(range(maximum + 1))
 
     fig.tight_layout()
+    fig.savefig(destination, dpi=150)
+    plt.close(fig)
 
-    fig.savefig(
-        destination,
-        dpi=150,
+
+def plot_mean_goals_by_season(
+    train: pd.DataFrame,
+    destination: Path,
+) -> None:
+    """Compara as médias de gols de mandantes e visitantes."""
+
+    means = calculate_mean_goals(train)
+
+    fig, ax = plt.subplots(figsize=(12, 6))
+
+    ax.plot(
+        means.index,
+        means["home_goals"],
+        marker="o",
+        label="Mandante",
     )
 
+    ax.plot(
+        means.index,
+        means["away_goals"],
+        marker="s",
+        label="Visitante",
+    )
+
+    ax.set_title("Média de gols por temporada")
+
+    ax.set_xlabel("Temporada")
+    ax.set_ylabel("Média de gols por equipe")
+
+    ax.set_xticks(means.index)
+    ax.tick_params(axis="x", rotation=45)
+
+    ax.legend()
+    ax.grid(axis="y", alpha=0.3)
+
+    fig.tight_layout()
+    fig.savefig(destination, dpi=150)
+    plt.close(fig)
+
+
+def plot_team_frequency(
+    train: pd.DataFrame,
+    destination: Path,
+) -> None:
+    """Gera o gráfico de frequência das equipes."""
+
+    counts = calculate_team_frequency(train).sort_values()
+
+    height = max(
+        6,
+        len(counts) * 0.3,
+    )
+
+    fig, ax = plt.subplots(figsize=(12, height))
+
+    ax.barh(
+        counts.index,
+        counts.values,
+    )
+
+    ax.set_title("Quantidade de partidas por equipe")
+
+    ax.set_xlabel("Quantidade de partidas")
+    ax.set_ylabel("Equipe")
+
+    fig.tight_layout()
+    fig.savefig(destination, dpi=150)
     plt.close(fig)
 
 
@@ -231,14 +349,24 @@ def generate_eda_reports(
         report_dir / "class_distribution.png",
     )
 
-    plot_matches_per_season(
+    plot_result_distribution_by_season(
         train,
-        report_dir / "matches_per_season.png",
+        report_dir / "result_distribution_by_season.png",
     )
 
     plot_goals_distribution(
         train,
         report_dir / "goals_distribution.png",
+    )
+
+    plot_mean_goals_by_season(
+        train,
+        report_dir / "mean_goals_by_season.png",
+    )
+
+    plot_team_frequency(
+        train,
+        report_dir / "team_frequency.png",
     )
 
     summary_path = report_dir / "summary.json"
