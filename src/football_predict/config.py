@@ -12,10 +12,25 @@ PROCESSED_DATA_DIR = DATA_DIR / "processed"
 MODELS_DIR = PROJECT_ROOT / "models"
 REPORTS_DIR = PROJECT_ROOT / "reports"
 
+# Arquivos de dados
+RAW_MATCHES_PATH = RAW_DATA_DIR / "matches.csv"
+CLEAN_MATCHES_PATH = PROCESSED_DATA_DIR / "matches_clean.csv"
+
+DATA_AUDIT_PATH = REPORTS_DIR / "data_audit.json"
+EDA_REPORT_DIR = REPORTS_DIR / "eda"
+
 # Configurações de reprodutibilidade
 RANDOM_STATE = 42
 
-# Proporções para divisão cronológica dos dados
+# Período histórico do Campeonato Brasileiro Série A
+FIRST_SEASON = 2006
+LAST_SEASON = 2025
+
+# Limites cronológicos dos conjuntos de dados
+TRAIN_END_SEASON = 2019
+VALIDATION_END_SEASON = 2022
+
+# Proporções aproximadas para divisão cronológica
 TRAIN_SIZE = 0.70
 VALIDATION_SIZE = 0.15
 TEST_SIZE = 0.15
