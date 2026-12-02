@@ -59,7 +59,7 @@ https://github.com/williamorim/brasileirao
 | Registros selecionados | 7600 |
 | Partidas após a remoção da duplicata | 7599 |
 | Equipes distintas | 43 |
-| Formato | CSV |
+| Formato original | CSV |
 
 ### Versão da fonte
 
@@ -164,23 +164,77 @@ para a compreensão dos resultados e a construção dos modelos.
 
 ## ⚙️ Engenharia de características
 
-As características planejadas incluem:
+Os dados históricos são transformados em indicadores
+esportivos calculados antes de cada partida.
 
-- Resultados recentes.
-- Gols marcados e sofridos.
-- Aproveitamento das equipes.
-- Mando de campo.
-- Histórico de confrontos.
-- Elo Rating.
-- Posição na classificação.
-- Dias desde a última partida registrada na Série A.
-- Sequências históricas de desempenho.
+### Indicadores implementados
 
-A construção dessas características será realizada
-nas próximas etapas do projeto.
+| Grupo | Características |
+| --- | --- |
+| Elo Rating | Força histórica das equipes. |
+| Desempenho recente | Últimas 3, 5 e 10 partidas. |
+| Poder ofensivo | Média de gols marcados. |
+| Poder defensivo | Média de gols sofridos. |
+| Mando de campo | Desempenho recente em casa e fora. |
+| Confrontos diretos | Últimos cinco confrontos anteriores. |
+| Classificação | Pontuação e posição esportiva acumulada. |
+| Calendário | Dias desde a última partida registrada. |
+| Comparação | Diferenças de desempenho entre as equipes. |
 
-Somente informações disponíveis antes do início da partida
-poderão ser utilizadas para prever seu resultado.
+### Dataset tabular
+
+| Informação | Quantidade |
+| --- | ---: |
+| Características numéricas | 95 |
+| Colunas de identificação | 5 |
+| Variável alvo | 1 |
+| Total de colunas | 101 |
+
+Os nomes das equipes são preservados como metadados.
+
+Somente as características definidas em FEATURE_COLUMNS
+serão utilizadas como entradas dos modelos.
+
+### Dados sequenciais
+
+Para cada partida são produzidas duas sequências históricas:
+
+- Histórico do mandante.
+- Histórico do visitante.
+
+Cada sequência possui até 10 partidas anteriores e quatro
+características por partida:
+
+- Gols marcados.
+- Gols sofridos.
+- Pontos conquistados.
+- Indicador de mando de campo.
+
+Máscaras booleanas identificam as posições que representam
+partidas reais, distinguindo-as do preenchimento artificial.
+
+Os dados sequenciais são destinados aos experimentos
+com LSTM e CNN 1D.
+
+### Prevenção de vazamento temporal
+
+Somente informações disponíveis antes da partida poderão
+ser utilizadas para prever seu resultado.
+
+Todas as partidas de uma mesma data recebem suas
+características antes da incorporação dos resultados
+daquele dia ao histórico.
+
+O conjunto de teste não será utilizado para ajuste dos
+parâmetros dos classificadores.
+
+A normalização será realizada durante o treinamento dos
+modelos, utilizando somente os dados permitidos.
+
+Mais informações:
+
+- [Engenharia de características](docs/engenharia-de-caracteristicas.md)
+- [Auditoria das características](reports/features_audit.json)
 
 ## 🧠 Modelos planejados
 
@@ -238,7 +292,7 @@ experimentos de treinamento e avaliação.
 | --- | --- |
 | Python | Linguagem principal. |
 | Pandas | Manipulação de dados. |
-| NumPy | Operações numéricas. |
+| NumPy | Operações numéricas e dados sequenciais. |
 | Scikit-learn | Machine Learning. |
 | XGBoost | Gradient Boosting. |
 | TensorFlow/Keras | Deep Learning. |
@@ -261,17 +315,21 @@ experimentos de treinamento e avaliação.
 ├── data/
 │   ├── raw/
 │   ├── processed/
+│   │   └── features/
 │   └── README.md
 ├── docs/
 │   ├── escopo.md
-│   └── analise-dos-dados.md
+│   ├── analise-dos-dados.md
+│   └── engenharia-de-caracteristicas.md
 ├── models/
 ├── notebooks/
 │   ├── 01_data_exploration.ipynb
 │   ├── 02_data_preprocessing.ipynb
+│   ├── 03_feature_engineering.ipynb
 │   └── README.md
 ├── reports/
 │   ├── data_audit.json
+│   ├── features_audit.json
 │   └── eda/
 │       ├── class_distribution.png
 │       ├── goals_distribution.png
@@ -285,7 +343,9 @@ experimentos de treinamento e avaliação.
 │       ├── config.py
 │       ├── data_collection.py
 │       ├── data_preprocessing.py
-│       └── data_exploration.py
+│       ├── data_exploration.py
+│       ├── feature_engineering.py
+│       └── feature_dataset.py
 ├── tests/
 ├── .editorconfig
 ├── .gitignore
@@ -297,6 +357,9 @@ experimentos de treinamento e avaliação.
 ├── README.md
 └── LICENSE
 ```
+
+Os arquivos de dados e modelos são gerados localmente
+e não são versionados no Git.
 
 ## 🚀 Como executar
 
@@ -378,7 +441,21 @@ Os gráficos e relatórios serão armazenados em:
 
 `reports/eda/`
 
-### 8. Executar a aplicação
+### 8. Construir as características
+
+```bash
+python -m football_predict.feature_dataset
+```
+
+Os datasets tabulares e sequenciais serão armazenados em:
+
+`data/processed/features/`
+
+O relatório das características será armazenado em:
+
+`reports/features_audit.json`
+
+### 9. Executar a aplicação
 
 ```bash
 python -m streamlit run app/streamlit_app.py
@@ -390,6 +467,9 @@ http://localhost:8501
 
 Atualmente, a aplicação apresenta as informações gerais do
 projeto e do dataset selecionado.
+
+As funcionalidades de previsão serão implementadas após
+o treinamento dos modelos.
 
 ## 🧪 Testes
 
@@ -413,6 +493,10 @@ python -m pytest --cov=football_predict --cov-report=term-missing
 
 Os testes automatizados utilizam dados artificiais para
 evitar dependência de serviços externos durante a validação.
+
+Os testes de engenharia de características verificam a
+ordenação temporal, a independência em relação a resultados
+futuros e o alinhamento dos datasets.
 
 ## ✅ Qualidade de código
 
@@ -452,6 +536,7 @@ Ordem inicial:
 
 1. 01_data_exploration.ipynb
 2. 02_data_preprocessing.ipynb
+3. 03_feature_engineering.ipynb
 
 Os notebooks documentam os experimentos e reutilizam as
 funcionalidades implementadas no pacote principal.
@@ -471,7 +556,7 @@ funcionalidades implementadas no pacote principal.
 - [x] Coleta dos dados.
 - [x] Análise exploratória.
 - [x] Preparação dos dados.
-- [ ] Engenharia de características.
+- [x] Engenharia de características.
 - [ ] Implementação dos modelos de Machine Learning.
 - [ ] Implementação dos modelos de Deep Learning.
 - [ ] Avaliação e comparação dos modelos.
@@ -515,8 +600,13 @@ O dataset selecionado não contém todas as informações que
 podem influenciar o resultado de uma partida, como lesões,
 escalações e acontecimentos inesperados.
 
-A inclusão de novos dados não garante automaticamente
-uma melhoria na capacidade de previsão.
+O histórico considera somente partidas da Série A.
+
+Os indicadores de classificação são aproximações esportivas
+e não contemplam punições administrativas.
+
+A inclusão de novos dados ou características não garante
+automaticamente uma melhoria na capacidade de previsão.
 
 O projeto possui finalidade acadêmica e experimental e não
 deve ser utilizado como garantia de resultados ou recomendação
@@ -526,6 +616,7 @@ de apostas esportivas.
 
 - [Escopo do projeto](docs/escopo.md)
 - [Análise dos dados](docs/analise-dos-dados.md)
+- [Engenharia de características](docs/engenharia-de-caracteristicas.md)
 - [Documentação dos dados](data/README.md)
 - [Documentação dos notebooks](notebooks/README.md)
 
