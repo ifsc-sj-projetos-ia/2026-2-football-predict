@@ -72,16 +72,19 @@ for coluna, descricao in zip(
 
 st.divider()
 
-st.header("Modelos planejados")
+st.header("Modelos do projeto")
 
 col1, col2 = st.columns(2)
 
 with col1:
     st.subheader("Machine Learning")
 
+    st.success("Implementado")
+
     st.markdown(
         """
-        - Dummy Classifier
+        - Dummy Classifier — most frequent
+        - Dummy Classifier — prior
         - Regressão Logística
         - Árvore de Decisão
         - Random Forest
@@ -91,6 +94,8 @@ with col1:
 
 with col2:
     st.subheader("Deep Learning")
+
+    st.info("Planejado")
 
     st.markdown(
         """
@@ -106,7 +111,15 @@ st.header("Status do projeto")
 
 st.success("Coleta, limpeza e análise exploratória dos dados implementadas.")
 
-st.warning("Projeto em desenvolvimento. Os modelos de previsão ainda não foram implementados.")
+st.success("Engenharia de características implementada.")
+
+st.success("Treinamento e avaliação preliminar de Machine Learning implementados.")
+
+st.warning(
+    "Projeto em desenvolvimento. "
+    "A interface interativa de previsão e os modelos de "
+    "Deep Learning serão implementados nas próximas etapas."
+)
 
 st.caption(
     "Projeto acadêmico e experimental. "
