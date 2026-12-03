@@ -95,13 +95,13 @@ with col1:
 with col2:
     st.subheader("Deep Learning")
 
-    st.info("Planejado")
+    st.success("Implementado")
 
     st.markdown(
         """
         - Multilayer Perceptron (MLP)
         - Long Short-Term Memory (LSTM)
-        - CNN 1D (opcional)
+        - LSTM híbrida
         """
     )
 
@@ -115,10 +115,12 @@ st.success("Engenharia de características implementada.")
 
 st.success("Treinamento e avaliação preliminar de Machine Learning implementados.")
 
+st.success("Treinamento das redes neurais implementado.")
+
 st.warning(
     "Projeto em desenvolvimento. "
-    "A interface interativa de previsão e os modelos de "
-    "Deep Learning serão implementados nas próximas etapas."
+    "A avaliação final dos modelos e a interface interativa "
+    "de previsão serão implementadas nas próximas etapas."
 )
 
 st.caption(

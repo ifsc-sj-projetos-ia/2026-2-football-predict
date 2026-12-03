@@ -6,3 +6,7 @@ keras==3.11.3
 
 # Training visualization
 tensorboard==2.20.0
+
+# TensorBoard compatibility
+# pkg_resources was removed in setuptools 82.0.0
+setuptools==80.9.0
