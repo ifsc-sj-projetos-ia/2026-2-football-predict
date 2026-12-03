@@ -1,7 +1,10 @@
 """Fixtures compartilhadas pelos testes do projeto."""
 
+import numpy as np
 import pandas as pd
 import pytest
+
+from football_predict.feature_engineering import FEATURE_COLUMNS
 
 
 @pytest.fixture
@@ -91,3 +94,67 @@ def historical_matches():
             "target",
         ],
     )
+
+
+@pytest.fixture
+def model_features_dir(tmp_path):
+    """Gera dados tabulares artificiais de treinamento e validação."""
+
+    rng = np.random.default_rng(42)
+
+    destination = tmp_path / "features"
+
+    destination.mkdir()
+
+    configurations = (
+        ("train", 2019, 1, 15),
+        ("validation", 2020, 1001, 3),
+    )
+
+    for name, season, first_id, repetitions in configurations:
+        targets = np.tile(
+            [0, 0, 1, 2],
+            repetitions,
+        )
+
+        size = len(targets)
+
+        values = rng.normal(size=(size, len(FEATURE_COLUMNS)))
+
+        values[:, 0] += targets * 2
+
+        metadata = pd.DataFrame(
+            {
+                "match_id": np.arange(
+                    first_id,
+                    first_id + size,
+                ),
+                "season": season,
+                "date": pd.date_range(
+                    start=f"{season}-04-01",
+                    periods=size,
+                    freq="D",
+                ).strftime("%Y-%m-%d"),
+                "home_team": "Time A",
+                "away_team": "Time B",
+            }
+        )
+
+        features = pd.DataFrame(
+            values,
+            columns=list(FEATURE_COLUMNS),
+        )
+
+        frame = pd.concat(
+            [metadata, features],
+            axis=1,
+        )
+
+        frame["target"] = targets
+
+        frame.to_csv(
+            destination / f"{name}_features.csv",
+            index=False,
+        )
+
+    return destination

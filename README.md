@@ -193,7 +193,7 @@ esportivos calculados antes de cada partida.
 Os nomes das equipes são preservados como metadados.
 
 Somente as características definidas em FEATURE_COLUMNS
-serão utilizadas como entradas dos modelos.
+são utilizadas como entradas dos modelos tradicionais.
 
 ### Dados sequenciais
 
@@ -216,75 +216,106 @@ partidas reais, distinguindo-as do preenchimento artificial.
 Os dados sequenciais são destinados aos experimentos
 com LSTM e CNN 1D.
 
-### Prevenção de vazamento temporal
+Mais informações:
 
-Somente informações disponíveis antes da partida poderão
+- [Engenharia de características](docs/engenharia-de-caracteristicas.md)
+- [Auditoria das características](reports/features_audit.json)
+
+## 🧠 Modelos
+
+### Machine Learning
+
+| Modelo | Finalidade | Status |
+| --- | --- | --- |
+| Dummy most frequent | Referência da classe majoritária. | Implementado |
+| Dummy prior | Referência probabilística. | Implementado |
+| Regressão Logística | Classificação probabilística. | Implementado |
+| Árvore de Decisão | Classificação interpretável. | Implementado |
+| Random Forest | Ensemble de árvores de decisão. | Implementado |
+| XGBoost | Gradient Boosting. | Implementado |
+
+São experimentadas dez configurações de modelos.
+
+A melhor configuração de cada família é selecionada
+utilizando o menor Log Loss no conjunto de validação.
+
+Os seis classificadores selecionados são armazenados
+localmente no formato Joblib.
+
+A Regressão Logística utiliza StandardScaler dentro de um
+Pipeline, preservando o normalizador junto ao classificador.
+
+### Deep Learning
+
+| Modelo | Finalidade | Status |
+| --- | --- | --- |
+| MLP | Rede neural para dados tabulares. | Planejado |
+| LSTM | Análise sequencial do desempenho das equipes. | Planejado |
+| CNN 1D | Análise convolucional de sequências. | Opcional |
+
+## 📈 Avaliação dos modelos
+
+Os modelos são comparados utilizando:
+
+- Acurácia.
+- Balanced Accuracy.
+- Precision Macro.
+- Recall Macro.
+- F1-Score Macro.
+- Log Loss.
+- Brier Score multiclasse.
+- Matriz de confusão.
+- Métricas individuais por classe.
+
+O Log Loss é utilizado como principal métrica de seleção.
+
+As redes neurais também serão avaliadas utilizando curvas
+de treinamento e validação.
+
+### Resultados preliminares
+
+Os resultados dos modelos tradicionais estão disponíveis em:
+
+[Relatório de validação](reports/ml/validation_results.json)
+
+O relatório apresenta o desempenho de todas as configurações,
+o ranking dos classificadores e a comparação com os modelos
+de referência.
+
+Os experimentos podem ser reproduzidos pelo notebook:
+
+[Experimentos de Machine Learning](notebooks/04_machine_learning.ipynb)
+
+Os resultados apresentados nesta etapa são preliminares,
+pois o conjunto de validação é utilizado para selecionar
+as configurações dos modelos.
+
+A avaliação final sobre o conjunto de teste será realizada
+após a implementação dos modelos de Deep Learning.
+
+Mais informações:
+
+[Documentação de Machine Learning](docs/machine-learning.md)
+
+## 🔒 Prevenção de vazamento de dados
+
+Somente informações disponíveis antes da partida podem
 ser utilizadas para prever seu resultado.
 
 Todas as partidas de uma mesma data recebem suas
 características antes da incorporação dos resultados
 daquele dia ao histórico.
 
-O conjunto de teste não será utilizado para ajuste dos
-parâmetros dos classificadores.
+A divisão dos dados respeita a ordem cronológica.
 
-A normalização será realizada durante o treinamento dos
-modelos, utilizando somente os dados permitidos.
+Os normalizadores são ajustados exclusivamente sobre
+o conjunto de treinamento.
 
-Mais informações:
-
-- [Engenharia de características](docs/engenharia-de-caracteristicas.md)
-- [Auditoria das características](reports/features_audit.json)
-
-## 🧠 Modelos planejados
-
-### Machine Learning
-
-| Modelo | Finalidade |
-| --- | --- |
-| Dummy Classifier | Baseline estatístico. |
-| Regressão Logística | Classificação probabilística. |
-| Árvore de Decisão | Classificação interpretável. |
-| Random Forest | Ensemble de árvores de decisão. |
-| XGBoost | Gradient Boosting. |
-
-### Deep Learning
-
-| Modelo | Finalidade |
-| --- | --- |
-| MLP | Rede neural para dados tabulares. |
-| LSTM | Análise sequencial do desempenho das equipes. |
-| CNN 1D | Análise convolucional de sequências, opcional. |
-
-## 📈 Avaliação dos modelos
-
-Os modelos serão comparados utilizando:
-
-- Acurácia.
-- Precision.
-- Recall.
-- F1-Score Macro.
-- Log Loss.
-- Brier Score multiclasse.
-- Matriz de confusão.
-
-As redes neurais também serão avaliadas utilizando curvas
-de treinamento e validação.
-
-A divisão dos dados respeitará a ordem cronológica das partidas,
-evitando o uso de informações futuras durante as previsões.
-
-O conjunto de validação será utilizado para seleção de modelos
+O conjunto de validação é utilizado para seleção de modelos
 e ajuste de hiperparâmetros.
 
-O conjunto de teste será reservado para a avaliação final.
-
-### Resultados
-
-Os resultados dos modelos ainda não estão disponíveis.
-
-As métricas serão adicionadas após a realização dos
-experimentos de treinamento e avaliação.
+O conjunto de teste não é carregado durante o treinamento
+dos classificadores tradicionais.
 
 ## 🛠 Tecnologias
 
@@ -312,6 +343,7 @@ experimentos de treinamento e avaliação.
 2026-2-football-predict/
 ├── .github/
 ├── app/
+│   └── streamlit_app.py
 ├── data/
 │   ├── raw/
 │   ├── processed/
@@ -320,23 +352,22 @@ experimentos de treinamento e avaliação.
 ├── docs/
 │   ├── escopo.md
 │   ├── analise-dos-dados.md
-│   └── engenharia-de-caracteristicas.md
+│   ├── engenharia-de-caracteristicas.md
+│   └── machine-learning.md
 ├── models/
+│   └── ml/
 ├── notebooks/
 │   ├── 01_data_exploration.ipynb
 │   ├── 02_data_preprocessing.ipynb
 │   ├── 03_feature_engineering.ipynb
+│   ├── 04_machine_learning.ipynb
 │   └── README.md
 ├── reports/
 │   ├── data_audit.json
 │   ├── features_audit.json
-│   └── eda/
-│       ├── class_distribution.png
-│       ├── goals_distribution.png
-│       ├── mean_goals_by_season.png
-│       ├── result_distribution_by_season.png
-│       ├── team_frequency.png
-│       └── summary.json
+│   ├── eda/
+│   └── ml/
+│       └── validation_results.json
 ├── src/
 │   └── football_predict/
 │       ├── __init__.py
@@ -345,7 +376,10 @@ experimentos de treinamento e avaliação.
 │       ├── data_preprocessing.py
 │       ├── data_exploration.py
 │       ├── feature_engineering.py
-│       └── feature_dataset.py
+│       ├── feature_dataset.py
+│       ├── model_data.py
+│       ├── model_metrics.py
+│       └── ml_training.py
 ├── tests/
 ├── .editorconfig
 ├── .gitignore
@@ -455,7 +489,24 @@ O relatório das características será armazenado em:
 
 `reports/features_audit.json`
 
-### 9. Executar a aplicação
+### 9. Treinar os modelos de Machine Learning
+
+```bash
+python -m football_predict.ml_training
+```
+
+Os modelos selecionados serão armazenados em:
+
+`models/ml/`
+
+Os resultados da validação serão armazenados em:
+
+`reports/ml/validation_results.json`
+
+O treinamento considera exclusivamente os conjuntos
+de treinamento e validação.
+
+### 10. Executar a aplicação
 
 ```bash
 python -m streamlit run app/streamlit_app.py
@@ -466,10 +517,10 @@ A aplicação estará disponível, por padrão, no endereço:
 http://localhost:8501
 
 Atualmente, a aplicação apresenta as informações gerais do
-projeto e do dataset selecionado.
+projeto, do dataset e dos modelos implementados.
 
-As funcionalidades de previsão serão implementadas após
-o treinamento dos modelos.
+A interface interativa de previsão será implementada
+nas próximas etapas.
 
 ## 🧪 Testes
 
@@ -485,18 +536,38 @@ Executar os testes detalhadamente:
 python -m pytest -v
 ```
 
-Verificar a cobertura do pacote principal:
+Verificar a cobertura de instruções:
 
 ```bash
 python -m pytest --cov=football_predict --cov-report=term-missing
 ```
 
+Verificar a cobertura de instruções e decisões:
+
+```bash
+python -m pytest --cov=football_predict --cov-branch --cov-report=term-missing
+```
+
+Gerar relatório HTML de cobertura:
+
+```bash
+python -m pytest --cov=football_predict --cov-branch --cov-report=html
+```
+
 Os testes automatizados utilizam dados artificiais para
 evitar dependência de serviços externos durante a validação.
 
-Os testes de engenharia de características verificam a
-ordenação temporal, a independência em relação a resultados
-futuros e o alinhamento dos datasets.
+As validações incluem:
+
+- Integridade dos dados.
+- Ordenação cronológica.
+- Prevenção de vazamento temporal.
+- Alinhamento dos datasets.
+- Consistência das métricas.
+- Treinamento dos classificadores.
+- Persistência e carregamento dos modelos.
+- Ordenação das probabilidades.
+- Independência em relação ao conjunto de teste.
 
 ## ✅ Qualidade de código
 
@@ -537,6 +608,7 @@ Ordem inicial:
 1. 01_data_exploration.ipynb
 2. 02_data_preprocessing.ipynb
 3. 03_feature_engineering.ipynb
+4. 04_machine_learning.ipynb
 
 Os notebooks documentam os experimentos e reutilizam as
 funcionalidades implementadas no pacote principal.
@@ -557,9 +629,9 @@ funcionalidades implementadas no pacote principal.
 - [x] Análise exploratória.
 - [x] Preparação dos dados.
 - [x] Engenharia de características.
-- [ ] Implementação dos modelos de Machine Learning.
+- [x] Implementação dos modelos de Machine Learning.
 - [ ] Implementação dos modelos de Deep Learning.
-- [ ] Avaliação e comparação dos modelos.
+- [ ] Avaliação e comparação final dos modelos.
 - [ ] Interface de previsão.
 - [ ] Documentação final.
 
@@ -593,7 +665,7 @@ da primeira versão do projeto.
 
 O futebol possui um elevado grau de imprevisibilidade.
 
-As previsões geradas pelo sistema dependerão da qualidade,
+As previsões geradas pelo sistema dependem da qualidade,
 representatividade e disponibilidade dos dados utilizados.
 
 O dataset selecionado não contém todas as informações que
@@ -605,8 +677,14 @@ O histórico considera somente partidas da Série A.
 Os indicadores de classificação são aproximações esportivas
 e não contemplam punições administrativas.
 
+As probabilidades ainda não passaram por uma etapa
+específica de calibração.
+
 A inclusão de novos dados ou características não garante
 automaticamente uma melhoria na capacidade de previsão.
+
+Os resultados da validação não representam uma estimativa
+independente do desempenho final dos modelos.
 
 O projeto possui finalidade acadêmica e experimental e não
 deve ser utilizado como garantia de resultados ou recomendação
@@ -617,6 +695,7 @@ de apostas esportivas.
 - [Escopo do projeto](docs/escopo.md)
 - [Análise dos dados](docs/analise-dos-dados.md)
 - [Engenharia de características](docs/engenharia-de-caracteristicas.md)
+- [Machine Learning](docs/machine-learning.md)
 - [Documentação dos dados](data/README.md)
 - [Documentação dos notebooks](notebooks/README.md)
 
