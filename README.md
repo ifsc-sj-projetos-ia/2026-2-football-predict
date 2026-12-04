@@ -9,49 +9,178 @@
 
 Projeto acadêmico desenvolvido na disciplina de Introdução à
 Ciência de Dados e Aprendizado de Máquina (ICD), do curso de
-Análise e Desenvolvimento de Sistemas do IFSC - Campus São José.
+Análise e Desenvolvimento de Sistemas do IFSC — Campus São José.
 
 ## 📌 Sobre o projeto
 
 O FootballPredict AI é um sistema de Inteligência Artificial
-voltado à previsão de resultados de partidas de futebol,
-utilizando dados históricos e estatísticas das equipes.
+voltado à previsão de resultados de partidas de futebol.
 
-O projeto compara modelos tradicionais de Machine Learning,
-redes neurais e estratégias adicionais de melhoria das
-previsões probabilísticas.
+O projeto utiliza dados históricos do Campeonato Brasileiro
+Série A para construir indicadores esportivos e comparar
+algoritmos tradicionais de Machine Learning, redes neurais
+e estratégias adicionais de melhoria das previsões.
 
-As classes de classificação são:
+O sistema estima probabilidades para três resultados:
 
 - Vitória do mandante.
 - Empate.
 - Vitória do visitante.
 
+A aplicação permite realizar previsões retrospectivas,
+simulações hipotéticas, análises esportivas e comparações
+entre os modelos avaliados.
+
 ## 🎯 Objetivos
 
-- Analisar dados históricos de futebol.
-- Construir indicadores esportivos.
-- Implementar algoritmos de classificação.
-- Comparar Machine Learning e Deep Learning.
-- Investigar estratégias de melhoria das previsões.
-- Avaliar a qualidade das probabilidades.
+- Explorar e preparar dados históricos de futebol.
+- Construir características esportivas sem vazamento temporal.
+- Implementar e comparar modelos de Machine Learning.
+- Investigar modelos de Deep Learning.
+- Avaliar estratégias de calibração e balanceamento.
+- Investigar a dificuldade de classificação dos empates.
+- Disponibilizar um protótipo interativo.
 - Garantir a reprodutibilidade dos experimentos.
-- Disponibilizar uma interface interativa.
-- Investigar o impacto de novas fontes de informação.
+
+### Pergunta de pesquisa
+
+Modelos de Deep Learning que consideram informações
+históricas e sequenciais conseguem prever resultados
+de futebol com melhor desempenho que os modelos
+tradicionais de Machine Learning?
+
+## 🚀 Executar o protótipo
+
+A aplicação utiliza os modelos congelados durante
+a avaliação final.
+
+Não é necessário repetir o treinamento para utilizar
+a interface.
+
+### 1. Pré-requisitos
+
+- Python 3.12.
+- Git.
+- pip.
+
+### 2. Clonar o repositório
+
+```bash
+git clone https://github.com/ifsc-sj-projetos-ia/2026-2-football-predict.git
+
+cd 2026-2-football-predict
+```
+
+### 3. Criar o ambiente virtual
+
+Linux ou macOS:
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+```
+
+Windows:
+
+```powershell
+py -3.12 -m venv .venv
+.venv\Scripts\Activate.ps1
+```
+
+### 4. Instalar as dependências
+
+```bash
+python -m pip install --upgrade pip
+python -m pip install -r requirements-dev.txt
+python -m pip install -r requirements-deep-learning.txt
+python -m pip check
+```
+
+### 5. Preparar o histórico esportivo
+
+```bash
+python -m football_predict.data_collection
+python -m football_predict.data_preprocessing
+```
+
+O dataset processado será armazenado em:
+
+`data/processed/matches_clean.csv`
+
+A versão da fonte permanece fixada para garantir
+a consistência do histórico.
+
+### 6. Instalar os modelos treinados
+
+Obtenha o arquivo `footballpredict-models-v1.zip` na
+área de Releases do repositório:
+
+https://github.com/ifsc-sj-projetos-ia/2026-2-football-predict/releases
+
+Armazene o arquivo no diretório `tmp/`.
+
+Execute:
+
+```bash
+python -m football_predict.model_bundle \
+    install tmp/footballpredict-models-v1.zip
+```
+
+O pacote contém os artefatos utilizados na avaliação final.
+
+Os identificadores SHA-256 são verificados antes da instalação.
+
+Caso os modelos originais já estejam disponíveis localmente,
+essa etapa pode ser ignorada.
+
+Os modelos devem ser obtidos exclusivamente de uma
+fonte confiável.
+
+### 7. Iniciar a aplicação
+
+```bash
+python -m streamlit run app/streamlit_app.py
+```
+
+Endereço padrão:
+
+http://localhost:8501
+
+## 🖥 Interface
+
+| Página | Funcionalidades |
+| --- | --- |
+| Início | Apresentação do projeto e métricas gerais. |
+| Previsão de partidas | Seleção das equipes, probabilidades e comparação dos modelos. |
+| Análise das equipes | Elo, histórico, aproveitamento e confrontos diretos. |
+| Desempenho da IA | Métricas, matrizes de confusão e gráficos dos experimentos. |
+
+### Modalidades
+
+- Partida histórica registrada entre 2023 e 2025.
+- Simulação hipotética dentro de uma temporada histórica.
+
+As características são calculadas antes da data selecionada.
+
+O placar verdadeiro não é utilizado como entrada do modelo.
+
+O histórico termina em dezembro de 2025. A aplicação
+não apresenta previsões atualizadas de partidas de 2026.
+
+Mais informações:
+
+[Documentação do dashboard](docs/dashboard.md)
 
 ## 📊 Dataset
 
-O projeto utiliza dados históricos do Campeonato Brasileiro
-Série A, disponibilizados no repositório brasileirao,
-mantido por William Nilson de Amorim.
+O projeto utiliza dados históricos disponibilizados no
+repositório brasileirao, mantido por William Nilson de Amorim.
 
 Fonte:
 
 https://github.com/williamorim/brasileirao
 
-### Informações do dataset
-
-| Característica | Informação |
+| Informação | Valor |
 | --- | --- |
 | Campeonato | Campeonato Brasileiro Série A |
 | Temporadas | 2006–2025 |
@@ -65,28 +194,22 @@ https://github.com/williamorim/brasileirao
 
 `95e92fe36aa9cef4e89c2a0b1bf5a6f2cadb3e51`
 
-A versão da fonte foi fixada para garantir a reprodutibilidade.
-
-### Seleção do período
-
 O período de 2006 a 2025 foi escolhido por considerar
-o formato de 20 equipes do Campeonato Brasileiro Série A.
+o formato de 20 equipes da competição.
 
-As temporadas anteriores poderão ser incorporadas
+As temporadas anteriores poderão ser investigadas
 em experimentos futuros.
 
 ### Preparação dos dados
 
-O processamento inclui:
-
 - Seleção do período histórico.
 - Padronização das variáveis.
 - Conversão dos tipos de dados.
-- Tratamento de duplicatas.
+- Remoção de duplicatas.
 - Separação dos placares.
 - Criação da variável alvo.
 - Ordenação cronológica.
-- Validação das temporadas.
+- Validação da integridade das temporadas.
 
 ### Variável alvo
 
@@ -104,10 +227,14 @@ O processamento inclui:
 | Validação | 2020–2022 | 1140 |
 | Teste | 2023–2025 | 1140 |
 
-Nos experimentos adicionais, a validação é subdividida:
+Nos experimentos adicionais, a validação foi subdividida:
 
-- Ajustes: temporadas de 2020 e 2021.
-- Seleção: temporada de 2022.
+- Ajustes adicionais: 2020 e 2021.
+- Seleção: 2022.
+
+Os modelos originais já utilizaram a validação completa.
+Portanto, a seleção de 2022 não representa uma avaliação
+completamente independente.
 
 Mais informações:
 
@@ -116,10 +243,8 @@ Mais informações:
 
 ## 📉 Análise exploratória
 
-A análise exploratória que orientou a modelagem considera
+A análise utilizada para orientar a modelagem considera
 somente os dados de treinamento.
-
-### Estatísticas do treinamento
 
 | Indicador | Valor |
 | --- | ---: |
@@ -150,8 +275,7 @@ somente os dados de treinamento.
 
 ## ⚙️ Engenharia de características
 
-Os dados históricos são transformados em indicadores
-calculados antes de cada partida.
+Os indicadores são calculados antes de cada partida.
 
 | Grupo | Características |
 | --- | --- |
@@ -163,7 +287,7 @@ calculados antes de cada partida.
 | Confrontos diretos | Últimos cinco confrontos. |
 | Classificação | Pontuação e posição acumulada. |
 | Calendário | Intervalo desde a última partida registrada. |
-| Comparação | Diferenças de desempenho entre equipes. |
+| Comparação | Diferenças de desempenho entre as equipes. |
 
 ### Dados tabulares
 
@@ -173,8 +297,6 @@ calculados antes de cada partida.
 | Colunas de identificação | 5 |
 | Variável alvo | 1 |
 | Total de colunas | 101 |
-
-Os nomes das equipes são preservados como metadados.
 
 ### Dados sequenciais
 
@@ -207,10 +329,8 @@ Mais informações:
 | Random Forest | Ensemble de árvores. |
 | XGBoost | Gradient Boosting. |
 
-São experimentadas dez configurações originais.
-
-A melhor configuração de cada família é selecionada
-utilizando o menor Log Loss na validação.
+Os hiperparâmetros foram selecionados pelo menor
+Log Loss no conjunto de validação.
 
 ### Deep Learning
 
@@ -220,38 +340,25 @@ utilizando o menor Log Loss na validação.
 | LSTM | Sequências históricas das equipes. |
 | LSTM híbrida | Características tabulares e sequenciais. |
 
-As redes utilizam TensorFlow e Keras.
-
-O treinamento considera:
-
-- Otimizador Adam.
-- Sparse Categorical Crossentropy.
-- Dropout.
-- Regularização L2.
-- Early Stopping.
-- TensorBoard.
+As redes utilizam TensorFlow e Keras, com otimizador
+Adam, Dropout, regularização L2 e Early Stopping.
 
 ### Experimentos adicionais
 
-| Experimento | Objetivo |
-| --- | --- |
-| Baseline Elo | Comparar com uma referência esportiva. |
-| Pesos balanceados | Investigar o desempenho por classe. |
-| Redução de características | Avaliar a contribuição dos confrontos diretos. |
-| Ensemble | Combinar probabilidades de três modelos. |
-| Calibração por temperatura | Investigar a qualidade probabilística. |
-| Política de decisão | Investigar a classificação de empates. |
-| Importância por permutação | Avaliar grupos de características. |
+- Baseline baseado em Elo Rating.
+- Pesos balanceados para as classes.
+- Redução das características de confrontos diretos.
+- Ensemble de classificadores.
+- Calibração por temperatura.
+- Política alternativa de decisão.
+- Importância por permutação de grupos.
 
-São avaliados 22 candidatos, incluindo modelos originais,
-modelos adicionais e transformações de probabilidades.
+Ao todo, foram avaliados 22 candidatos derivados
+de 14 modelos físicos.
 
 ## 📈 Resultados
 
-### Resultados preliminares
-
-Os resultados abaixo correspondem à validação original
-das temporadas de 2020 a 2022.
+### Validação original — 2020 a 2022
 
 | Modelo | Accuracy | F1 Macro | Log Loss | Brier Score |
 | --- | ---: | ---: | ---: | ---: |
@@ -272,37 +379,14 @@ O XGBoost apresentou a maior acurácia e F1 Macro.
 
 A LSTM híbrida apresentou o menor Brier Score.
 
-Os experimentos identificaram dificuldades relevantes
-na classificação de partidas empatadas.
+### Seleção final — 2022
 
-### Avaliação final
+Após os experimentos adicionais, o XGBoost foi
+selecionado pelo menor Log Loss na temporada de 2022.
 
-Os candidatos adicionais foram avaliados antes da abertura
-do conjunto de teste.
+A seleção foi congelada antes do acesso ao conjunto de teste.
 
-A escolha final foi congelada na temporada de 2022.
-
-Os modelos foram avaliados nas temporadas de 2023 a 2025
-sem realizar novos treinamentos.
-
-Os resultados completos estão disponíveis em:
-
-- [Validação de Machine Learning](reports/ml/validation_results.json)
-- [Validação de Deep Learning](reports/dl/validation_results.json)
-- [Seleção dos modelos](reports/evaluation/selection.json)
-- [Resultados finais](reports/evaluation/test_results.json)
-
-O modelo selecionado é identificado no relatório de seleção.
-
-Os resultados do teste não alteram essa escolha.
-
-### Principais resultados do teste final
-
-O XGBoost foi selecionado pelo menor Log Loss na temporada
-de 2022, antes do acesso ao conjunto de teste.
-
-A avaliação final considerou 1140 partidas das temporadas
-de 2023 a 2025.
+### Avaliação final — 2023 a 2025
 
 | Modelo | Accuracy | F1 Macro | Log Loss |
 | --- | ---: | ---: | ---: |
@@ -310,77 +394,61 @@ de 2023 a 2025.
 | Baseline Elo | 0,4991 | 0,3079 | 1,0213 |
 | XGBoost selecionado | 0,4965 | 0,3512 | 1,0246 |
 
-O XGBoost apresentou uma redução de aproximadamente 2,73%
+O XGBoost apresentou redução de aproximadamente 2,73%
 no Log Loss em relação ao Dummy prior.
 
-Entretanto, o baseline baseado exclusivamente na diferença
-de Elo apresentou um Log Loss ligeiramente inferior ao
-XGBoost no teste final.
+Entretanto, o baseline Elo apresentou menor Log Loss
+no conjunto de teste.
 
-O XGBoost foi preservado como modelo selecionado, respeitando
-a decisão registrada antes da abertura do conjunto de teste.
+O XGBoost foi mantido como modelo principal, respeitando
+a seleção realizada antes da avaliação final.
 
-As diferenças observadas não foram submetidas a testes
-formais de significância estatística.
+As diferenças não foram submetidas a testes formais
+de significância estatística.
 
 ### Política de decisão
 
-O multiplicador de empate selecionado na validação foi 1,5.
+O multiplicador de empate selecionado foi 1,5.
 
-| Indicador | Original | Ajustado |
+| Indicador | Original | Alternativa |
 | --- | ---: | ---: |
-| Accuracy | 49,65% | 48,16% |
+| Acurácia | 49,65% | 48,16% |
 | F1 Macro | 0,3512 | 0,4086 |
 | Precisão de empates | 33,33% | 31,78% |
 | Recall de empates | 2,01% | 27,52% |
 | Empates acertados | 6 | 82 |
 | Log Loss | 1,0246 | 1,0246 |
 
-A política alternativa melhorou o F1 Macro e a identificação
-de empates, com uma redução na acurácia geral.
-
-As probabilidades originais permanecem inalteradas.
+A política alternativa melhorou o equilíbrio da classificação
+sem modificar as probabilidades originais.
 
 ### Desempenho por temporada
 
 Resultados do XGBoost utilizando a política padrão:
 
-| Temporada | Accuracy | F1 Macro | Log Loss |
+| Temporada | Acurácia | F1 Macro | Log Loss |
 | --- | ---: | ---: | ---: |
 | 2023 | 46,05% | 0,3257 | 1,0442 |
 | 2024 | 50,26% | 0,3548 | 1,0256 |
 | 2025 | 52,63% | 0,3721 | 1,0040 |
 
-O desempenho apresentou melhora nas temporadas avaliadas,
-mas isso não garante uma evolução semelhante em períodos
-futuros.
-
-### Conclusões experimentais
+### Conclusões
 
 - Os modelos aprenderam informações úteis em relação ao Dummy prior.
-- Modelos mais complexos não garantem melhores resultados.
-- O baseline Elo apresentou desempenho probabilístico competitivo.
-- As redes neurais experimentadas não superaram os melhores
-  classificadores tradicionais em Log Loss.
-- A política alternativa melhorou o equilíbrio entre as classes.
-- Os resultados indicam a necessidade de investigar novas fontes
-  de dados e características esportivas.
-- O conjunto de teste não foi utilizado para novos ajustes.
+- Modelos mais complexos não garantem melhores previsões.
+- O Elo apresentou desempenho probabilístico competitivo.
+- As redes neurais não superaram os melhores classificadores
+  tradicionais nos experimentos realizados.
+- A política alternativa melhorou o recall de empates
+  e o F1 Macro.
+- Novas fontes de dados poderão ser investigadas futuramente.
 
-### Métricas
+### Relatórios
 
-- Accuracy.
-- Balanced Accuracy.
-- Precision Macro.
-- Recall Macro.
-- F1 Macro.
-- Log Loss.
-- Brier Score multiclasse.
-- Matriz de confusão.
-- Métricas individuais por classe.
-
-O Log Loss é utilizado como métrica principal
-de seleção probabilística.
+- [Validação de Machine Learning](reports/ml/validation_results.json)
+- [Validação de Deep Learning](reports/dl/validation_results.json)
+- [Seleção dos modelos](reports/evaluation/selection.json)
+- [Avaliação final](reports/evaluation/test_results.json)
 
 ### Visualizações finais
 
@@ -391,54 +459,47 @@ de seleção probabilística.
 - [Calibração](reports/evaluation/figures/calibration.png)
 - [Desempenho por temporada](reports/evaluation/figures/season_performance.png)
 
-O notebook de avaliação reúne as tabelas e visualizações:
-
-[Avaliação final dos modelos](notebooks/06_model_evaluation.ipynb)
+As visualizações também estão disponíveis no dashboard.
 
 ## 🔒 Prevenção de vazamento de dados
 
-Somente informações disponíveis antes da partida podem
-ser utilizadas para prever seu resultado.
+Somente resultados anteriores à data de referência
+são utilizados na construção das características.
 
-As características de todas as partidas de uma mesma data
-são calculadas antes da incorporação dos resultados daquele dia.
+Os resultados de uma mesma data são incorporados somente
+após a construção das características daquele dia.
 
-A divisão respeita a ordem cronológica.
+A divisão dos dados respeita a ordem cronológica.
 
-Os normalizadores são ajustados somente sobre o treinamento.
+Os normalizadores são ajustados exclusivamente
+sobre os dados de treinamento.
 
-O conjunto de validação é utilizado para desenvolvimento
-e seleção dos modelos.
+O conjunto de teste foi acessado após o congelamento
+da seleção dos modelos.
 
-O conjunto de teste é acessado somente após congelar
-os candidatos e estratégias.
+Não foram realizados novos ajustes com base no teste.
 
-Os modelos originais utilizaram a validação completa de
-2020 a 2022. Portanto, a seleção adicional de 2022 não
-representa uma avaliação independente.
-
-Os identificadores SHA-256 são utilizados para verificar
-a correspondência entre dados, relatórios e modelos.
+A aplicação reutiliza os mesmos contratos de características
+e os modelos congelados.
 
 ## 🛠 Tecnologias
 
 | Tecnologia | Finalidade |
 | --- | --- |
 | Python | Linguagem principal. |
-| Pandas | Manipulação de dados. |
+| Pandas | Manipulação dos dados. |
 | NumPy | Operações numéricas. |
-| Scikit-learn | Machine Learning e avaliação. |
+| Scikit-learn | Machine Learning e métricas. |
 | XGBoost | Gradient Boosting. |
 | TensorFlow/Keras | Deep Learning. |
-| TensorBoard | Monitoramento de treinamentos. |
-| Matplotlib | Visualização de dados. |
-| Seaborn | Gráficos estatísticos. |
+| TensorBoard | Monitoramento dos treinamentos. |
+| Matplotlib e Seaborn | Visualizações estatísticas. |
 | Plotly | Gráficos interativos. |
 | Streamlit | Interface web. |
-| Joblib | Persistência de classificadores. |
+| Joblib | Persistência dos modelos tradicionais. |
 | Jupyter | Documentação dos experimentos. |
 | Pytest | Testes automatizados. |
-| Ruff | Qualidade e formatação de código. |
+| Ruff | Qualidade e formatação. |
 | GitHub Actions | Integração contínua. |
 
 ## 📂 Estrutura do projeto
@@ -447,23 +508,17 @@ a correspondência entre dados, relatórios e modelos.
 2026-2-football-predict/
 ├── .github/
 ├── app/
+│   └── streamlit_app.py
 ├── data/
 │   ├── raw/
 │   └── processed/
 ├── docs/
 ├── logs/
-│   └── tensorboard/
 ├── models/
 │   ├── ml/
 │   ├── dl/
 │   └── evaluation/
 ├── notebooks/
-│   ├── 01_data_exploration.ipynb
-│   ├── 02_data_preprocessing.ipynb
-│   ├── 03_feature_engineering.ipynb
-│   ├── 04_machine_learning.ipynb
-│   ├── 05_deep_learning.ipynb
-│   └── 06_model_evaluation.ipynb
 ├── reports/
 │   ├── eda/
 │   ├── ml/
@@ -484,7 +539,10 @@ a correspondência entre dados, relatórios e modelos.
 │       ├── dl_data.py
 │       ├── dl_training.py
 │       ├── evaluation_methods.py
-│       └── model_evaluation.py
+│       ├── model_evaluation.py
+│       ├── prediction_features.py
+│       ├── prediction_service.py
+│       └── model_bundle.py
 ├── tests/
 ├── pyproject.toml
 ├── requirements.txt
@@ -494,53 +552,18 @@ a correspondência entre dados, relatórios e modelos.
 └── LICENSE
 ```
 
-Datasets, modelos treinados e logs são gerados localmente
-e não são versionados no Git.
+Os datasets, modelos e logs não são versionados diretamente.
 
-Relatórios e gráficos são versionados.
+Os relatórios e gráficos são versionados.
 
-## 🚀 Como executar
+Os modelos congelados são distribuídos separadamente.
 
-### Pré-requisitos
+## 🔁 Reproduzir os experimentos
 
-- Python 3.12.
-- Git.
-- pip.
+A execução do protótipo não exige novos treinamentos.
 
-### 1. Clonar o repositório
-
-```bash
-git clone https://github.com/ifsc-sj-projetos-ia/2026-2-football-predict.git
-
-cd 2026-2-football-predict
-```
-
-### 2. Criar um ambiente virtual
-
-Linux ou macOS:
-
-```bash
-python3.12 -m venv .venv
-source .venv/bin/activate
-```
-
-Windows:
-
-```powershell
-py -3.12 -m venv .venv
-.venv\Scripts\Activate.ps1
-```
-
-### 3. Instalar as dependências
-
-```bash
-python -m pip install --upgrade pip
-python -m pip install -r requirements-dev.txt
-python -m pip install -r requirements-deep-learning.txt
-python -m pip check
-```
-
-### 4. Coletar e preparar os dados
+Para reproduzir os experimentos acadêmicos, prepare
+os dados e características:
 
 ```bash
 python -m football_predict.data_collection
@@ -549,50 +572,13 @@ python -m football_predict.data_exploration
 python -m football_predict.feature_dataset
 ```
 
-### 5. Treinamento original
-
-Os experimentos originais foram realizados com:
-
-```bash
-python -m football_predict.ml_training
-python -m football_predict.dl_training
-```
-
-Esses comandos produzem os modelos e relatórios originais.
-
-Não execute esses comandos sobre os artefatos congelados
-após concluir a avaliação final.
-
-### 6. Seleção e avaliação original
-
-A seleção foi realizada com:
-
-```bash
-python -m football_predict.model_evaluation select
-```
-
-O relatório de seleção foi registrado antes do acesso ao teste.
-
-A avaliação final foi realizada com:
-
-```bash
-python -m football_predict.model_evaluation test
-```
-
-A implementação impede uma nova seleção ou sobrescrita
-quando o relatório final já existe.
-
-### 7. Reproduzir os experimentos separadamente
-
-Para reproduzir os experimentos sem modificar os relatórios
-versionados ou os artefatos originais, utilize um novo
-diretório temporário.
-
-Com os datasets já preparados:
+Os experimentos devem ser executados em diretórios
+separados para preservar os modelos e relatórios originais.
 
 ```bash
 python - <<'PY'
 from pathlib import Path
+from tempfile import mkdtemp
 
 from football_predict.ml_training import train_models
 from football_predict.dl_training import train_deep_learning_models
@@ -601,7 +587,14 @@ from football_predict.model_evaluation import (
     evaluate_frozen_models,
 )
 
-root = Path("tmp/reproduction")
+Path("tmp").mkdir(exist_ok=True)
+
+root = Path(
+    mkdtemp(
+        prefix="reproduction-",
+        dir="tmp",
+    )
+)
 
 models = root / "models"
 reports = root / "reports"
@@ -635,40 +628,40 @@ evaluate_frozen_models(
     selection_path=selection,
     final_path=final,
 )
+
+print("Experimentos reproduzidos em:", root)
 PY
 ```
 
-A reprodução não deve ser utilizada para escolher novas
-estratégias com base nos resultados do teste reservado.
+A reprodução não modifica os modelos congelados.
 
-Diferenças entre ambientes podem produzir pequenas
-variações numéricas ou arquivos serializados diferentes.
+Diferenças entre ambientes computacionais podem produzir
+pequenas variações numéricas ou artefatos diferentes.
 
-Os artefatos originais são necessários para reproduzir
-exatamente a avaliação congelada.
+A reprodução não deve ser utilizada para selecionar
+novas estratégias com base nos resultados do teste.
 
-### 8. Executar o TensorBoard
+### Exportar os modelos congelados
+
+```bash
+python -m football_predict.model_bundle \
+    export tmp/footballpredict-models-v1.zip
+```
+
+O pacote inclui somente os arquivos correspondentes
+aos identificadores registrados no relatório de seleção.
+
+### TensorBoard
+
+Para visualizar os logs do treinamento original:
 
 ```bash
 python -m tensorboard.main --logdir logs/tensorboard
 ```
 
-Disponível por padrão em:
+Endereço padrão:
 
 http://localhost:6006
-
-### 9. Executar a aplicação
-
-```bash
-python -m streamlit run app/streamlit_app.py
-```
-
-Disponível por padrão em:
-
-http://localhost:8501
-
-A interface interativa de previsão será implementada
-na próxima etapa.
 
 ## 🧪 Testes
 
@@ -688,21 +681,21 @@ python -m pytest \
     --cov-report=html
 ```
 
-Os testes utilizam dados artificiais e não dependem de
-downloads externos ou dos modelos reais.
+Os testes automatizados utilizam dados artificiais
+e modelos temporários.
 
 As validações incluem:
 
-- Integridade dos dados.
+- Integridade e preparação dos dados.
+- Engenharia de características.
 - Prevenção de vazamento temporal.
-- Alinhamento dos datasets.
-- Métricas e probabilidades.
-- Treinamento e persistência dos modelos.
-- Máscaras e normalização das redes neurais.
-- Calibração e ensemble.
-- Políticas de decisão.
-- Integridade dos artefatos.
-- Independência da avaliação final.
+- Métricas e treinamento dos classificadores.
+- Redes neurais, máscaras e persistência.
+- Seleção e avaliação dos modelos.
+- Geração de características para previsão.
+- Integridade e distribuição dos artefatos.
+- Inferência de modelos.
+- Funcionamento da interface.
 
 ## ✅ Qualidade de código
 
@@ -720,14 +713,23 @@ python -m ruff format .
 
 ## 📓 Notebooks
 
-Os seis notebooks documentam os experimentos do projeto.
+Os seis notebooks documentam a exploração,
+preparação e experimentação do projeto.
 
-O notebook de avaliação final preserva as tabelas e gráficos
-para facilitar a consulta diretamente pelo GitHub.
+| Notebook | Finalidade |
+| --- | --- |
+| 01_data_exploration.ipynb | Exploração inicial. |
+| 02_data_preprocessing.ipynb | Preparação dos dados. |
+| 03_feature_engineering.ipynb | Construção das características. |
+| 04_machine_learning.ipynb | Modelos tradicionais. |
+| 05_deep_learning.ipynb | Redes neurais. |
+| 06_model_evaluation.ipynb | Avaliação final. |
 
-Mais informações:
+O notebook de avaliação preserva as tabelas e gráficos
+para consulta diretamente pelo GitHub.
 
-[Documentação dos notebooks](notebooks/README.md)
+- [Documentação dos notebooks](notebooks/README.md)
+- [Notebook de avaliação final](notebooks/06_model_evaluation.ipynb)
 
 ## 🗓 Cronograma
 
@@ -740,7 +742,7 @@ Mais informações:
 
 ## 📋 Status do projeto
 
-- [x] Estrutura inicial do projeto.
+- [x] Estrutura inicial.
 - [x] Coleta dos dados.
 - [x] Análise exploratória.
 - [x] Preparação dos dados.
@@ -748,8 +750,11 @@ Mais informações:
 - [x] Modelos de Machine Learning.
 - [x] Modelos de Deep Learning.
 - [x] Experimentos adicionais.
-- [x] Avaliação final dos modelos.
-- [ ] Interface de previsão.
+- [x] Avaliação final.
+- [x] Interface de previsão.
+- [x] Análise interativa das equipes.
+- [x] Comparação visual dos modelos.
+- [x] Mecanismo de distribuição dos modelos.
 - [ ] Relatório acadêmico final.
 - [ ] Apresentação.
 
@@ -757,21 +762,23 @@ Mais informações:
 
 | Expansão | Objetivo |
 | --- | --- |
-| Histórico ampliado | Incluir temporadas de 2003 a 2005. |
-| Estatísticas avançadas | Incorporar finalizações, posse de bola e outros indicadores. |
-| Outras competições | Considerar o histórico em outros campeonatos. |
-| Dados dos elencos | Adicionar informações de jogadores e treinadores. |
-| Avaliação enriquecida | Comparar modelos com novas fontes de informação. |
+| Histórico atualizado | Incorporar temporadas mais recentes. |
+| Estatísticas avançadas | Adicionar finalizações, posse de bola e outros indicadores. |
+| Outras competições | Ampliar o histórico das equipes. |
+| Aperfeiçoamento do Elo | Investigar novas configurações do rating. |
+| Seleção de características | Investigar redundâncias entre variáveis. |
+| Elencos e jogadores | Considerar informações individuais. |
+| Histórico ampliado | Incorporar temporadas de 2003 a 2005. |
 | Modelo de Poisson | Estimar probabilidades a partir da distribuição de gols. |
-| Simulação | Estimar classificações e resultados futuros. |
-| CNN 1D | Investigar outra arquitetura sequencial. |
+| Simulação de campeonatos | Investigar possíveis classificações futuras. |
+| CNN 1D | Experimentar outra arquitetura sequencial. |
 | Visão computacional | Extrair informações de imagens e vídeos. |
 
 A integração depende da qualidade, disponibilidade
 e condições de licenciamento das fontes.
 
-As expansões não fazem parte dos requisitos obrigatórios
-da primeira versão.
+Novos experimentos deverão utilizar uma estratégia
+de avaliação independente dos resultados de teste já conhecidos.
 
 ## ⚠️ Limitações e ética
 
@@ -783,26 +790,26 @@ dos dados disponíveis.
 O dataset não contém todas as informações relevantes,
 como lesões, escalações e acontecimentos inesperados.
 
-O histórico considera somente partidas da Série A.
+O histórico considera exclusivamente partidas da Série A
+e termina em dezembro de 2025.
+
+Os indicadores de classificação não contemplam
+eventuais punições administrativas.
 
 A quantidade de exemplos limita a complexidade dos modelos.
 
-O desempenho pode variar entre temporadas.
+A política alternativa de decisão pode selecionar uma
+classe diferente da classe com maior probabilidade.
 
-A calibração não garante probabilidades perfeitas.
+O baseline Elo apresentou melhor Log Loss no teste final.
 
-A política de decisão pode apresentar uma classe diferente
-daquela que possui a maior probabilidade.
+As diferenças entre modelos não foram submetidas
+a testes formais de significância estatística.
 
-As probabilidades devem ser apresentadas sem alterações
-indevidas e com suas respectivas limitações.
+O projeto possui finalidade acadêmica e experimental.
 
-As diferenças entre modelos não foram submetidas a uma
-análise formal de significância estatística.
-
-O projeto possui finalidade acadêmica e experimental e não
-deve ser utilizado como garantia de resultados ou recomendação
-de apostas esportivas.
+As previsões não representam garantias de resultados
+nem recomendações de apostas esportivas.
 
 ## 📚 Documentação
 
@@ -812,6 +819,7 @@ de apostas esportivas.
 - [Machine Learning](docs/machine-learning.md)
 - [Deep Learning](docs/deep-learning.md)
 - [Avaliação dos modelos](docs/avaliacao-dos-modelos.md)
+- [Dashboard](docs/dashboard.md)
 - [Documentação dos dados](data/README.md)
 - [Documentação dos notebooks](notebooks/README.md)
 
