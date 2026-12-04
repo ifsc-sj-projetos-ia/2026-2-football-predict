@@ -1,0 +1,3389 @@
+{
+    "schema_version": 1,
+    "test_used": false,
+    "selection_metric": "log_loss",
+    "class_ids": [
+        0,
+        1,
+        2
+    ],
+    "feature_columns": [
+        "home_elo",
+        "home_history_matches",
+        "home_days_since_last_match",
+        "home_season_matches",
+        "home_season_points",
+        "home_season_points_per_game",
+        "home_season_goal_difference_per_game",
+        "home_season_win_rate",
+        "home_season_position",
+        "home_season_position_relative",
+        "home_last_3_matches",
+        "home_last_3_avg_goals_for",
+        "home_last_3_avg_goals_against",
+        "home_last_3_win_rate",
+        "home_last_3_draw_rate",
+        "home_last_3_loss_rate",
+        "home_last_3_points_rate",
+        "home_last_5_matches",
+        "home_last_5_avg_goals_for",
+        "home_last_5_avg_goals_against",
+        "home_last_5_win_rate",
+        "home_last_5_draw_rate",
+        "home_last_5_loss_rate",
+        "home_last_5_points_rate",
+        "home_last_10_matches",
+        "home_last_10_avg_goals_for",
+        "home_last_10_avg_goals_against",
+        "home_last_10_win_rate",
+        "home_last_10_draw_rate",
+        "home_last_10_loss_rate",
+        "home_last_10_points_rate",
+        "home_venue_last_5_matches",
+        "home_venue_last_5_avg_goals_for",
+        "home_venue_last_5_avg_goals_against",
+        "home_venue_last_5_win_rate",
+        "home_venue_last_5_draw_rate",
+        "home_venue_last_5_loss_rate",
+        "home_venue_last_5_points_rate",
+        "home_h2h_last_5_matches",
+        "home_h2h_last_5_avg_goals_for",
+        "home_h2h_last_5_avg_goals_against",
+        "home_h2h_last_5_win_rate",
+        "home_h2h_last_5_draw_rate",
+        "home_h2h_last_5_loss_rate",
+        "home_h2h_last_5_points_rate",
+        "away_elo",
+        "away_history_matches",
+        "away_days_since_last_match",
+        "away_season_matches",
+        "away_season_points",
+        "away_season_points_per_game",
+        "away_season_goal_difference_per_game",
+        "away_season_win_rate",
+        "away_season_position",
+        "away_season_position_relative",
+        "away_last_3_matches",
+        "away_last_3_avg_goals_for",
+        "away_last_3_avg_goals_against",
+        "away_last_3_win_rate",
+        "away_last_3_draw_rate",
+        "away_last_3_loss_rate",
+        "away_last_3_points_rate",
+        "away_last_5_matches",
+        "away_last_5_avg_goals_for",
+        "away_last_5_avg_goals_against",
+        "away_last_5_win_rate",
+        "away_last_5_draw_rate",
+        "away_last_5_loss_rate",
+        "away_last_5_points_rate",
+        "away_last_10_matches",
+        "away_last_10_avg_goals_for",
+        "away_last_10_avg_goals_against",
+        "away_last_10_win_rate",
+        "away_last_10_draw_rate",
+        "away_last_10_loss_rate",
+        "away_last_10_points_rate",
+        "away_venue_last_5_matches",
+        "away_venue_last_5_avg_goals_for",
+        "away_venue_last_5_avg_goals_against",
+        "away_venue_last_5_win_rate",
+        "away_venue_last_5_draw_rate",
+        "away_venue_last_5_loss_rate",
+        "away_venue_last_5_points_rate",
+        "away_h2h_last_5_matches",
+        "away_h2h_last_5_avg_goals_for",
+        "away_h2h_last_5_avg_goals_against",
+        "away_h2h_last_5_win_rate",
+        "away_h2h_last_5_draw_rate",
+        "away_h2h_last_5_loss_rate",
+        "away_h2h_last_5_points_rate",
+        "elo_diff",
+        "rest_days_diff",
+        "season_points_per_game_diff",
+        "season_position_relative_diff",
+        "recent_points_rate_diff"
+    ],
+    "adjustment_seasons": [
+        2020,
+        2021
+    ],
+    "selection_season": 2022,
+    "adjustment_matches": 760,
+    "selection_matches": 380,
+    "source_reports": {
+        "ml": "697ae0686a0a07a4d9cc88e08483752855ec36c4d93179eeee240fa845102a0e",
+        "dl": "9d7d3636816824f385e11dbe21e2ff040f3f3a96c55a8103cf5d86bafc4cc407"
+    },
+    "data": {
+        "train": {
+            "matches": 5319,
+            "sha256": "e7a7f01be2316f29c5534e98ac795b2ecc6dc2c4cfc9dccd031751cc50a36345",
+            "first_season": 2006,
+            "last_season": 2019,
+            "first_date": "2006-04-15",
+            "last_date": "2019-12-08",
+            "sequence_sha256": "8bb0b403f2bbedd5f2750e7c7d6f32c690953f76e1a221c5ed688a66ff01bc59"
+        },
+        "validation": {
+            "matches": 1140,
+            "sha256": "7c807691c8893ee4126a1f59785befcdf1f974436e3b19a1d3dc7436b64dd4de",
+            "first_season": 2020,
+            "last_season": 2022,
+            "first_date": "2020-08-08",
+            "last_date": "2022-11-13",
+            "sequence_sha256": "3f70b64bd907ad4ef06a3524e51d554dbf885be65677046a2288d5f35229b873"
+        }
+    },
+    "candidates": {
+        "dummy_most_frequent": {
+            "kind": "ml",
+            "file": "ml/dummy_most_frequent.joblib",
+            "sha256": "bccbf9dfab62e36ecf562f32e381f7ad6db7b48f236aa42c21471747dcac28be",
+            "columns": [
+                "home_elo",
+                "home_history_matches",
+                "home_days_since_last_match",
+                "home_season_matches",
+                "home_season_points",
+                "home_season_points_per_game",
+                "home_season_goal_difference_per_game",
+                "home_season_win_rate",
+                "home_season_position",
+                "home_season_position_relative",
+                "home_last_3_matches",
+                "home_last_3_avg_goals_for",
+                "home_last_3_avg_goals_against",
+                "home_last_3_win_rate",
+                "home_last_3_draw_rate",
+                "home_last_3_loss_rate",
+                "home_last_3_points_rate",
+                "home_last_5_matches",
+                "home_last_5_avg_goals_for",
+                "home_last_5_avg_goals_against",
+                "home_last_5_win_rate",
+                "home_last_5_draw_rate",
+                "home_last_5_loss_rate",
+                "home_last_5_points_rate",
+                "home_last_10_matches",
+                "home_last_10_avg_goals_for",
+                "home_last_10_avg_goals_against",
+                "home_last_10_win_rate",
+                "home_last_10_draw_rate",
+                "home_last_10_loss_rate",
+                "home_last_10_points_rate",
+                "home_venue_last_5_matches",
+                "home_venue_last_5_avg_goals_for",
+                "home_venue_last_5_avg_goals_against",
+                "home_venue_last_5_win_rate",
+                "home_venue_last_5_draw_rate",
+                "home_venue_last_5_loss_rate",
+                "home_venue_last_5_points_rate",
+                "home_h2h_last_5_matches",
+                "home_h2h_last_5_avg_goals_for",
+                "home_h2h_last_5_avg_goals_against",
+                "home_h2h_last_5_win_rate",
+                "home_h2h_last_5_draw_rate",
+                "home_h2h_last_5_loss_rate",
+                "home_h2h_last_5_points_rate",
+                "away_elo",
+                "away_history_matches",
+                "away_days_since_last_match",
+                "away_season_matches",
+                "away_season_points",
+                "away_season_points_per_game",
+                "away_season_goal_difference_per_game",
+                "away_season_win_rate",
+                "away_season_position",
+                "away_season_position_relative",
+                "away_last_3_matches",
+                "away_last_3_avg_goals_for",
+                "away_last_3_avg_goals_against",
+                "away_last_3_win_rate",
+                "away_last_3_draw_rate",
+                "away_last_3_loss_rate",
+                "away_last_3_points_rate",
+                "away_last_5_matches",
+                "away_last_5_avg_goals_for",
+                "away_last_5_avg_goals_against",
+                "away_last_5_win_rate",
+                "away_last_5_draw_rate",
+                "away_last_5_loss_rate",
+                "away_last_5_points_rate",
+                "away_last_10_matches",
+                "away_last_10_avg_goals_for",
+                "away_last_10_avg_goals_against",
+                "away_last_10_win_rate",
+                "away_last_10_draw_rate",
+                "away_last_10_loss_rate",
+                "away_last_10_points_rate",
+                "away_venue_last_5_matches",
+                "away_venue_last_5_avg_goals_for",
+                "away_venue_last_5_avg_goals_against",
+                "away_venue_last_5_win_rate",
+                "away_venue_last_5_draw_rate",
+                "away_venue_last_5_loss_rate",
+                "away_venue_last_5_points_rate",
+                "away_h2h_last_5_matches",
+                "away_h2h_last_5_avg_goals_for",
+                "away_h2h_last_5_avg_goals_against",
+                "away_h2h_last_5_win_rate",
+                "away_h2h_last_5_draw_rate",
+                "away_h2h_last_5_loss_rate",
+                "away_h2h_last_5_points_rate",
+                "elo_diff",
+                "rest_days_diff",
+                "season_points_per_game_diff",
+                "season_position_relative_diff",
+                "recent_points_rate_diff"
+            ]
+        },
+        "dummy_prior": {
+            "kind": "ml",
+            "file": "ml/dummy_prior.joblib",
+            "sha256": "b73edc4c9c6b0d3a707c9d530aa0b0cea0bb344ddeb551aa31227317ada39303",
+            "columns": [
+                "home_elo",
+                "home_history_matches",
+                "home_days_since_last_match",
+                "home_season_matches",
+                "home_season_points",
+                "home_season_points_per_game",
+                "home_season_goal_difference_per_game",
+                "home_season_win_rate",
+                "home_season_position",
+                "home_season_position_relative",
+                "home_last_3_matches",
+                "home_last_3_avg_goals_for",
+                "home_last_3_avg_goals_against",
+                "home_last_3_win_rate",
+                "home_last_3_draw_rate",
+                "home_last_3_loss_rate",
+                "home_last_3_points_rate",
+                "home_last_5_matches",
+                "home_last_5_avg_goals_for",
+                "home_last_5_avg_goals_against",
+                "home_last_5_win_rate",
+                "home_last_5_draw_rate",
+                "home_last_5_loss_rate",
+                "home_last_5_points_rate",
+                "home_last_10_matches",
+                "home_last_10_avg_goals_for",
+                "home_last_10_avg_goals_against",
+                "home_last_10_win_rate",
+                "home_last_10_draw_rate",
+                "home_last_10_loss_rate",
+                "home_last_10_points_rate",
+                "home_venue_last_5_matches",
+                "home_venue_last_5_avg_goals_for",
+                "home_venue_last_5_avg_goals_against",
+                "home_venue_last_5_win_rate",
+                "home_venue_last_5_draw_rate",
+                "home_venue_last_5_loss_rate",
+                "home_venue_last_5_points_rate",
+                "home_h2h_last_5_matches",
+                "home_h2h_last_5_avg_goals_for",
+                "home_h2h_last_5_avg_goals_against",
+                "home_h2h_last_5_win_rate",
+                "home_h2h_last_5_draw_rate",
+                "home_h2h_last_5_loss_rate",
+                "home_h2h_last_5_points_rate",
+                "away_elo",
+                "away_history_matches",
+                "away_days_since_last_match",
+                "away_season_matches",
+                "away_season_points",
+                "away_season_points_per_game",
+                "away_season_goal_difference_per_game",
+                "away_season_win_rate",
+                "away_season_position",
+                "away_season_position_relative",
+                "away_last_3_matches",
+                "away_last_3_avg_goals_for",
+                "away_last_3_avg_goals_against",
+                "away_last_3_win_rate",
+                "away_last_3_draw_rate",
+                "away_last_3_loss_rate",
+                "away_last_3_points_rate",
+                "away_last_5_matches",
+                "away_last_5_avg_goals_for",
+                "away_last_5_avg_goals_against",
+                "away_last_5_win_rate",
+                "away_last_5_draw_rate",
+                "away_last_5_loss_rate",
+                "away_last_5_points_rate",
+                "away_last_10_matches",
+                "away_last_10_avg_goals_for",
+                "away_last_10_avg_goals_against",
+                "away_last_10_win_rate",
+                "away_last_10_draw_rate",
+                "away_last_10_loss_rate",
+                "away_last_10_points_rate",
+                "away_venue_last_5_matches",
+                "away_venue_last_5_avg_goals_for",
+                "away_venue_last_5_avg_goals_against",
+                "away_venue_last_5_win_rate",
+                "away_venue_last_5_draw_rate",
+                "away_venue_last_5_loss_rate",
+                "away_venue_last_5_points_rate",
+                "away_h2h_last_5_matches",
+                "away_h2h_last_5_avg_goals_for",
+                "away_h2h_last_5_avg_goals_against",
+                "away_h2h_last_5_win_rate",
+                "away_h2h_last_5_draw_rate",
+                "away_h2h_last_5_loss_rate",
+                "away_h2h_last_5_points_rate",
+                "elo_diff",
+                "rest_days_diff",
+                "season_points_per_game_diff",
+                "season_position_relative_diff",
+                "recent_points_rate_diff"
+            ]
+        },
+        "logistic_regression": {
+            "kind": "ml",
+            "file": "ml/logistic_regression.joblib",
+            "sha256": "995f2ba022c646a0e1c05446d306579438d50c79424d2236b6a42754de33540c",
+            "columns": [
+                "home_elo",
+                "home_history_matches",
+                "home_days_since_last_match",
+                "home_season_matches",
+                "home_season_points",
+                "home_season_points_per_game",
+                "home_season_goal_difference_per_game",
+                "home_season_win_rate",
+                "home_season_position",
+                "home_season_position_relative",
+                "home_last_3_matches",
+                "home_last_3_avg_goals_for",
+                "home_last_3_avg_goals_against",
+                "home_last_3_win_rate",
+                "home_last_3_draw_rate",
+                "home_last_3_loss_rate",
+                "home_last_3_points_rate",
+                "home_last_5_matches",
+                "home_last_5_avg_goals_for",
+                "home_last_5_avg_goals_against",
+                "home_last_5_win_rate",
+                "home_last_5_draw_rate",
+                "home_last_5_loss_rate",
+                "home_last_5_points_rate",
+                "home_last_10_matches",
+                "home_last_10_avg_goals_for",
+                "home_last_10_avg_goals_against",
+                "home_last_10_win_rate",
+                "home_last_10_draw_rate",
+                "home_last_10_loss_rate",
+                "home_last_10_points_rate",
+                "home_venue_last_5_matches",
+                "home_venue_last_5_avg_goals_for",
+                "home_venue_last_5_avg_goals_against",
+                "home_venue_last_5_win_rate",
+                "home_venue_last_5_draw_rate",
+                "home_venue_last_5_loss_rate",
+                "home_venue_last_5_points_rate",
+                "home_h2h_last_5_matches",
+                "home_h2h_last_5_avg_goals_for",
+                "home_h2h_last_5_avg_goals_against",
+                "home_h2h_last_5_win_rate",
+                "home_h2h_last_5_draw_rate",
+                "home_h2h_last_5_loss_rate",
+                "home_h2h_last_5_points_rate",
+                "away_elo",
+                "away_history_matches",
+                "away_days_since_last_match",
+                "away_season_matches",
+                "away_season_points",
+                "away_season_points_per_game",
+                "away_season_goal_difference_per_game",
+                "away_season_win_rate",
+                "away_season_position",
+                "away_season_position_relative",
+                "away_last_3_matches",
+                "away_last_3_avg_goals_for",
+                "away_last_3_avg_goals_against",
+                "away_last_3_win_rate",
+                "away_last_3_draw_rate",
+                "away_last_3_loss_rate",
+                "away_last_3_points_rate",
+                "away_last_5_matches",
+                "away_last_5_avg_goals_for",
+                "away_last_5_avg_goals_against",
+                "away_last_5_win_rate",
+                "away_last_5_draw_rate",
+                "away_last_5_loss_rate",
+                "away_last_5_points_rate",
+                "away_last_10_matches",
+                "away_last_10_avg_goals_for",
+                "away_last_10_avg_goals_against",
+                "away_last_10_win_rate",
+                "away_last_10_draw_rate",
+                "away_last_10_loss_rate",
+                "away_last_10_points_rate",
+                "away_venue_last_5_matches",
+                "away_venue_last_5_avg_goals_for",
+                "away_venue_last_5_avg_goals_against",
+                "away_venue_last_5_win_rate",
+                "away_venue_last_5_draw_rate",
+                "away_venue_last_5_loss_rate",
+                "away_venue_last_5_points_rate",
+                "away_h2h_last_5_matches",
+                "away_h2h_last_5_avg_goals_for",
+                "away_h2h_last_5_avg_goals_against",
+                "away_h2h_last_5_win_rate",
+                "away_h2h_last_5_draw_rate",
+                "away_h2h_last_5_loss_rate",
+                "away_h2h_last_5_points_rate",
+                "elo_diff",
+                "rest_days_diff",
+                "season_points_per_game_diff",
+                "season_position_relative_diff",
+                "recent_points_rate_diff"
+            ]
+        },
+        "decision_tree": {
+            "kind": "ml",
+            "file": "ml/decision_tree.joblib",
+            "sha256": "e962aefa08eb727162fe464b8da302235ad99db3f3469ae389fa35cf26a42f29",
+            "columns": [
+                "home_elo",
+                "home_history_matches",
+                "home_days_since_last_match",
+                "home_season_matches",
+                "home_season_points",
+                "home_season_points_per_game",
+                "home_season_goal_difference_per_game",
+                "home_season_win_rate",
+                "home_season_position",
+                "home_season_position_relative",
+                "home_last_3_matches",
+                "home_last_3_avg_goals_for",
+                "home_last_3_avg_goals_against",
+                "home_last_3_win_rate",
+                "home_last_3_draw_rate",
+                "home_last_3_loss_rate",
+                "home_last_3_points_rate",
+                "home_last_5_matches",
+                "home_last_5_avg_goals_for",
+                "home_last_5_avg_goals_against",
+                "home_last_5_win_rate",
+                "home_last_5_draw_rate",
+                "home_last_5_loss_rate",
+                "home_last_5_points_rate",
+                "home_last_10_matches",
+                "home_last_10_avg_goals_for",
+                "home_last_10_avg_goals_against",
+                "home_last_10_win_rate",
+                "home_last_10_draw_rate",
+                "home_last_10_loss_rate",
+                "home_last_10_points_rate",
+                "home_venue_last_5_matches",
+                "home_venue_last_5_avg_goals_for",
+                "home_venue_last_5_avg_goals_against",
+                "home_venue_last_5_win_rate",
+                "home_venue_last_5_draw_rate",
+                "home_venue_last_5_loss_rate",
+                "home_venue_last_5_points_rate",
+                "home_h2h_last_5_matches",
+                "home_h2h_last_5_avg_goals_for",
+                "home_h2h_last_5_avg_goals_against",
+                "home_h2h_last_5_win_rate",
+                "home_h2h_last_5_draw_rate",
+                "home_h2h_last_5_loss_rate",
+                "home_h2h_last_5_points_rate",
+                "away_elo",
+                "away_history_matches",
+                "away_days_since_last_match",
+                "away_season_matches",
+                "away_season_points",
+                "away_season_points_per_game",
+                "away_season_goal_difference_per_game",
+                "away_season_win_rate",
+                "away_season_position",
+                "away_season_position_relative",
+                "away_last_3_matches",
+                "away_last_3_avg_goals_for",
+                "away_last_3_avg_goals_against",
+                "away_last_3_win_rate",
+                "away_last_3_draw_rate",
+                "away_last_3_loss_rate",
+                "away_last_3_points_rate",
+                "away_last_5_matches",
+                "away_last_5_avg_goals_for",
+                "away_last_5_avg_goals_against",
+                "away_last_5_win_rate",
+                "away_last_5_draw_rate",
+                "away_last_5_loss_rate",
+                "away_last_5_points_rate",
+                "away_last_10_matches",
+                "away_last_10_avg_goals_for",
+                "away_last_10_avg_goals_against",
+                "away_last_10_win_rate",
+                "away_last_10_draw_rate",
+                "away_last_10_loss_rate",
+                "away_last_10_points_rate",
+                "away_venue_last_5_matches",
+                "away_venue_last_5_avg_goals_for",
+                "away_venue_last_5_avg_goals_against",
+                "away_venue_last_5_win_rate",
+                "away_venue_last_5_draw_rate",
+                "away_venue_last_5_loss_rate",
+                "away_venue_last_5_points_rate",
+                "away_h2h_last_5_matches",
+                "away_h2h_last_5_avg_goals_for",
+                "away_h2h_last_5_avg_goals_against",
+                "away_h2h_last_5_win_rate",
+                "away_h2h_last_5_draw_rate",
+                "away_h2h_last_5_loss_rate",
+                "away_h2h_last_5_points_rate",
+                "elo_diff",
+                "rest_days_diff",
+                "season_points_per_game_diff",
+                "season_position_relative_diff",
+                "recent_points_rate_diff"
+            ]
+        },
+        "random_forest": {
+            "kind": "ml",
+            "file": "ml/random_forest.joblib",
+            "sha256": "afe73d7d8eae0e31552dbf32159d367ac044f77e4a5cc6f06eca030bbaebaca6",
+            "columns": [
+                "home_elo",
+                "home_history_matches",
+                "home_days_since_last_match",
+                "home_season_matches",
+                "home_season_points",
+                "home_season_points_per_game",
+                "home_season_goal_difference_per_game",
+                "home_season_win_rate",
+                "home_season_position",
+                "home_season_position_relative",
+                "home_last_3_matches",
+                "home_last_3_avg_goals_for",
+                "home_last_3_avg_goals_against",
+                "home_last_3_win_rate",
+                "home_last_3_draw_rate",
+                "home_last_3_loss_rate",
+                "home_last_3_points_rate",
+                "home_last_5_matches",
+                "home_last_5_avg_goals_for",
+                "home_last_5_avg_goals_against",
+                "home_last_5_win_rate",
+                "home_last_5_draw_rate",
+                "home_last_5_loss_rate",
+                "home_last_5_points_rate",
+                "home_last_10_matches",
+                "home_last_10_avg_goals_for",
+                "home_last_10_avg_goals_against",
+                "home_last_10_win_rate",
+                "home_last_10_draw_rate",
+                "home_last_10_loss_rate",
+                "home_last_10_points_rate",
+                "home_venue_last_5_matches",
+                "home_venue_last_5_avg_goals_for",
+                "home_venue_last_5_avg_goals_against",
+                "home_venue_last_5_win_rate",
+                "home_venue_last_5_draw_rate",
+                "home_venue_last_5_loss_rate",
+                "home_venue_last_5_points_rate",
+                "home_h2h_last_5_matches",
+                "home_h2h_last_5_avg_goals_for",
+                "home_h2h_last_5_avg_goals_against",
+                "home_h2h_last_5_win_rate",
+                "home_h2h_last_5_draw_rate",
+                "home_h2h_last_5_loss_rate",
+                "home_h2h_last_5_points_rate",
+                "away_elo",
+                "away_history_matches",
+                "away_days_since_last_match",
+                "away_season_matches",
+                "away_season_points",
+                "away_season_points_per_game",
+                "away_season_goal_difference_per_game",
+                "away_season_win_rate",
+                "away_season_position",
+                "away_season_position_relative",
+                "away_last_3_matches",
+                "away_last_3_avg_goals_for",
+                "away_last_3_avg_goals_against",
+                "away_last_3_win_rate",
+                "away_last_3_draw_rate",
+                "away_last_3_loss_rate",
+                "away_last_3_points_rate",
+                "away_last_5_matches",
+                "away_last_5_avg_goals_for",
+                "away_last_5_avg_goals_against",
+                "away_last_5_win_rate",
+                "away_last_5_draw_rate",
+                "away_last_5_loss_rate",
+                "away_last_5_points_rate",
+                "away_last_10_matches",
+                "away_last_10_avg_goals_for",
+                "away_last_10_avg_goals_against",
+                "away_last_10_win_rate",
+                "away_last_10_draw_rate",
+                "away_last_10_loss_rate",
+                "away_last_10_points_rate",
+                "away_venue_last_5_matches",
+                "away_venue_last_5_avg_goals_for",
+                "away_venue_last_5_avg_goals_against",
+                "away_venue_last_5_win_rate",
+                "away_venue_last_5_draw_rate",
+                "away_venue_last_5_loss_rate",
+                "away_venue_last_5_points_rate",
+                "away_h2h_last_5_matches",
+                "away_h2h_last_5_avg_goals_for",
+                "away_h2h_last_5_avg_goals_against",
+                "away_h2h_last_5_win_rate",
+                "away_h2h_last_5_draw_rate",
+                "away_h2h_last_5_loss_rate",
+                "away_h2h_last_5_points_rate",
+                "elo_diff",
+                "rest_days_diff",
+                "season_points_per_game_diff",
+                "season_position_relative_diff",
+                "recent_points_rate_diff"
+            ]
+        },
+        "xgboost": {
+            "kind": "ml",
+            "file": "ml/xgboost.joblib",
+            "sha256": "c103b2d31e0304c57e321c4a8d037fe04d1d9204beb54727b6110f1fa16dddf7",
+            "columns": [
+                "home_elo",
+                "home_history_matches",
+                "home_days_since_last_match",
+                "home_season_matches",
+                "home_season_points",
+                "home_season_points_per_game",
+                "home_season_goal_difference_per_game",
+                "home_season_win_rate",
+                "home_season_position",
+                "home_season_position_relative",
+                "home_last_3_matches",
+                "home_last_3_avg_goals_for",
+                "home_last_3_avg_goals_against",
+                "home_last_3_win_rate",
+                "home_last_3_draw_rate",
+                "home_last_3_loss_rate",
+                "home_last_3_points_rate",
+                "home_last_5_matches",
+                "home_last_5_avg_goals_for",
+                "home_last_5_avg_goals_against",
+                "home_last_5_win_rate",
+                "home_last_5_draw_rate",
+                "home_last_5_loss_rate",
+                "home_last_5_points_rate",
+                "home_last_10_matches",
+                "home_last_10_avg_goals_for",
+                "home_last_10_avg_goals_against",
+                "home_last_10_win_rate",
+                "home_last_10_draw_rate",
+                "home_last_10_loss_rate",
+                "home_last_10_points_rate",
+                "home_venue_last_5_matches",
+                "home_venue_last_5_avg_goals_for",
+                "home_venue_last_5_avg_goals_against",
+                "home_venue_last_5_win_rate",
+                "home_venue_last_5_draw_rate",
+                "home_venue_last_5_loss_rate",
+                "home_venue_last_5_points_rate",
+                "home_h2h_last_5_matches",
+                "home_h2h_last_5_avg_goals_for",
+                "home_h2h_last_5_avg_goals_against",
+                "home_h2h_last_5_win_rate",
+                "home_h2h_last_5_draw_rate",
+                "home_h2h_last_5_loss_rate",
+                "home_h2h_last_5_points_rate",
+                "away_elo",
+                "away_history_matches",
+                "away_days_since_last_match",
+                "away_season_matches",
+                "away_season_points",
+                "away_season_points_per_game",
+                "away_season_goal_difference_per_game",
+                "away_season_win_rate",
+                "away_season_position",
+                "away_season_position_relative",
+                "away_last_3_matches",
+                "away_last_3_avg_goals_for",
+                "away_last_3_avg_goals_against",
+                "away_last_3_win_rate",
+                "away_last_3_draw_rate",
+                "away_last_3_loss_rate",
+                "away_last_3_points_rate",
+                "away_last_5_matches",
+                "away_last_5_avg_goals_for",
+                "away_last_5_avg_goals_against",
+                "away_last_5_win_rate",
+                "away_last_5_draw_rate",
+                "away_last_5_loss_rate",
+                "away_last_5_points_rate",
+                "away_last_10_matches",
+                "away_last_10_avg_goals_for",
+                "away_last_10_avg_goals_against",
+                "away_last_10_win_rate",
+                "away_last_10_draw_rate",
+                "away_last_10_loss_rate",
+                "away_last_10_points_rate",
+                "away_venue_last_5_matches",
+                "away_venue_last_5_avg_goals_for",
+                "away_venue_last_5_avg_goals_against",
+                "away_venue_last_5_win_rate",
+                "away_venue_last_5_draw_rate",
+                "away_venue_last_5_loss_rate",
+                "away_venue_last_5_points_rate",
+                "away_h2h_last_5_matches",
+                "away_h2h_last_5_avg_goals_for",
+                "away_h2h_last_5_avg_goals_against",
+                "away_h2h_last_5_win_rate",
+                "away_h2h_last_5_draw_rate",
+                "away_h2h_last_5_loss_rate",
+                "away_h2h_last_5_points_rate",
+                "elo_diff",
+                "rest_days_diff",
+                "season_points_per_game_diff",
+                "season_position_relative_diff",
+                "recent_points_rate_diff"
+            ]
+        },
+        "mlp": {
+            "kind": "dl",
+            "file": "dl/mlp.keras",
+            "sha256": "b0859d589d8753be05a881c7d4872850aaaea4101ba838cfc82160e63b76235e",
+            "columns": [
+                "home_elo",
+                "home_history_matches",
+                "home_days_since_last_match",
+                "home_season_matches",
+                "home_season_points",
+                "home_season_points_per_game",
+                "home_season_goal_difference_per_game",
+                "home_season_win_rate",
+                "home_season_position",
+                "home_season_position_relative",
+                "home_last_3_matches",
+                "home_last_3_avg_goals_for",
+                "home_last_3_avg_goals_against",
+                "home_last_3_win_rate",
+                "home_last_3_draw_rate",
+                "home_last_3_loss_rate",
+                "home_last_3_points_rate",
+                "home_last_5_matches",
+                "home_last_5_avg_goals_for",
+                "home_last_5_avg_goals_against",
+                "home_last_5_win_rate",
+                "home_last_5_draw_rate",
+                "home_last_5_loss_rate",
+                "home_last_5_points_rate",
+                "home_last_10_matches",
+                "home_last_10_avg_goals_for",
+                "home_last_10_avg_goals_against",
+                "home_last_10_win_rate",
+                "home_last_10_draw_rate",
+                "home_last_10_loss_rate",
+                "home_last_10_points_rate",
+                "home_venue_last_5_matches",
+                "home_venue_last_5_avg_goals_for",
+                "home_venue_last_5_avg_goals_against",
+                "home_venue_last_5_win_rate",
+                "home_venue_last_5_draw_rate",
+                "home_venue_last_5_loss_rate",
+                "home_venue_last_5_points_rate",
+                "home_h2h_last_5_matches",
+                "home_h2h_last_5_avg_goals_for",
+                "home_h2h_last_5_avg_goals_against",
+                "home_h2h_last_5_win_rate",
+                "home_h2h_last_5_draw_rate",
+                "home_h2h_last_5_loss_rate",
+                "home_h2h_last_5_points_rate",
+                "away_elo",
+                "away_history_matches",
+                "away_days_since_last_match",
+                "away_season_matches",
+                "away_season_points",
+                "away_season_points_per_game",
+                "away_season_goal_difference_per_game",
+                "away_season_win_rate",
+                "away_season_position",
+                "away_season_position_relative",
+                "away_last_3_matches",
+                "away_last_3_avg_goals_for",
+                "away_last_3_avg_goals_against",
+                "away_last_3_win_rate",
+                "away_last_3_draw_rate",
+                "away_last_3_loss_rate",
+                "away_last_3_points_rate",
+                "away_last_5_matches",
+                "away_last_5_avg_goals_for",
+                "away_last_5_avg_goals_against",
+                "away_last_5_win_rate",
+                "away_last_5_draw_rate",
+                "away_last_5_loss_rate",
+                "away_last_5_points_rate",
+                "away_last_10_matches",
+                "away_last_10_avg_goals_for",
+                "away_last_10_avg_goals_against",
+                "away_last_10_win_rate",
+                "away_last_10_draw_rate",
+                "away_last_10_loss_rate",
+                "away_last_10_points_rate",
+                "away_venue_last_5_matches",
+                "away_venue_last_5_avg_goals_for",
+                "away_venue_last_5_avg_goals_against",
+                "away_venue_last_5_win_rate",
+                "away_venue_last_5_draw_rate",
+                "away_venue_last_5_loss_rate",
+                "away_venue_last_5_points_rate",
+                "away_h2h_last_5_matches",
+                "away_h2h_last_5_avg_goals_for",
+                "away_h2h_last_5_avg_goals_against",
+                "away_h2h_last_5_win_rate",
+                "away_h2h_last_5_draw_rate",
+                "away_h2h_last_5_loss_rate",
+                "away_h2h_last_5_points_rate",
+                "elo_diff",
+                "rest_days_diff",
+                "season_points_per_game_diff",
+                "season_position_relative_diff",
+                "recent_points_rate_diff"
+            ]
+        },
+        "lstm": {
+            "kind": "dl",
+            "file": "dl/lstm.keras",
+            "sha256": "b5844d20c7d1f413f3784aca7491560fabfe3f383372ef90019a00212d51c9c0",
+            "columns": [
+                "home_elo",
+                "home_history_matches",
+                "home_days_since_last_match",
+                "home_season_matches",
+                "home_season_points",
+                "home_season_points_per_game",
+                "home_season_goal_difference_per_game",
+                "home_season_win_rate",
+                "home_season_position",
+                "home_season_position_relative",
+                "home_last_3_matches",
+                "home_last_3_avg_goals_for",
+                "home_last_3_avg_goals_against",
+                "home_last_3_win_rate",
+                "home_last_3_draw_rate",
+                "home_last_3_loss_rate",
+                "home_last_3_points_rate",
+                "home_last_5_matches",
+                "home_last_5_avg_goals_for",
+                "home_last_5_avg_goals_against",
+                "home_last_5_win_rate",
+                "home_last_5_draw_rate",
+                "home_last_5_loss_rate",
+                "home_last_5_points_rate",
+                "home_last_10_matches",
+                "home_last_10_avg_goals_for",
+                "home_last_10_avg_goals_against",
+                "home_last_10_win_rate",
+                "home_last_10_draw_rate",
+                "home_last_10_loss_rate",
+                "home_last_10_points_rate",
+                "home_venue_last_5_matches",
+                "home_venue_last_5_avg_goals_for",
+                "home_venue_last_5_avg_goals_against",
+                "home_venue_last_5_win_rate",
+                "home_venue_last_5_draw_rate",
+                "home_venue_last_5_loss_rate",
+                "home_venue_last_5_points_rate",
+                "home_h2h_last_5_matches",
+                "home_h2h_last_5_avg_goals_for",
+                "home_h2h_last_5_avg_goals_against",
+                "home_h2h_last_5_win_rate",
+                "home_h2h_last_5_draw_rate",
+                "home_h2h_last_5_loss_rate",
+                "home_h2h_last_5_points_rate",
+                "away_elo",
+                "away_history_matches",
+                "away_days_since_last_match",
+                "away_season_matches",
+                "away_season_points",
+                "away_season_points_per_game",
+                "away_season_goal_difference_per_game",
+                "away_season_win_rate",
+                "away_season_position",
+                "away_season_position_relative",
+                "away_last_3_matches",
+                "away_last_3_avg_goals_for",
+                "away_last_3_avg_goals_against",
+                "away_last_3_win_rate",
+                "away_last_3_draw_rate",
+                "away_last_3_loss_rate",
+                "away_last_3_points_rate",
+                "away_last_5_matches",
+                "away_last_5_avg_goals_for",
+                "away_last_5_avg_goals_against",
+                "away_last_5_win_rate",
+                "away_last_5_draw_rate",
+                "away_last_5_loss_rate",
+                "away_last_5_points_rate",
+                "away_last_10_matches",
+                "away_last_10_avg_goals_for",
+                "away_last_10_avg_goals_against",
+                "away_last_10_win_rate",
+                "away_last_10_draw_rate",
+                "away_last_10_loss_rate",
+                "away_last_10_points_rate",
+                "away_venue_last_5_matches",
+                "away_venue_last_5_avg_goals_for",
+                "away_venue_last_5_avg_goals_against",
+                "away_venue_last_5_win_rate",
+                "away_venue_last_5_draw_rate",
+                "away_venue_last_5_loss_rate",
+                "away_venue_last_5_points_rate",
+                "away_h2h_last_5_matches",
+                "away_h2h_last_5_avg_goals_for",
+                "away_h2h_last_5_avg_goals_against",
+                "away_h2h_last_5_win_rate",
+                "away_h2h_last_5_draw_rate",
+                "away_h2h_last_5_loss_rate",
+                "away_h2h_last_5_points_rate",
+                "elo_diff",
+                "rest_days_diff",
+                "season_points_per_game_diff",
+                "season_position_relative_diff",
+                "recent_points_rate_diff"
+            ]
+        },
+        "hybrid_lstm": {
+            "kind": "dl",
+            "file": "dl/hybrid_lstm.keras",
+            "sha256": "da73239151a4a5c93405e06fec3235acb72a38d553ba73ad0c13be45cb66bd3a",
+            "columns": [
+                "home_elo",
+                "home_history_matches",
+                "home_days_since_last_match",
+                "home_season_matches",
+                "home_season_points",
+                "home_season_points_per_game",
+                "home_season_goal_difference_per_game",
+                "home_season_win_rate",
+                "home_season_position",
+                "home_season_position_relative",
+                "home_last_3_matches",
+                "home_last_3_avg_goals_for",
+                "home_last_3_avg_goals_against",
+                "home_last_3_win_rate",
+                "home_last_3_draw_rate",
+                "home_last_3_loss_rate",
+                "home_last_3_points_rate",
+                "home_last_5_matches",
+                "home_last_5_avg_goals_for",
+                "home_last_5_avg_goals_against",
+                "home_last_5_win_rate",
+                "home_last_5_draw_rate",
+                "home_last_5_loss_rate",
+                "home_last_5_points_rate",
+                "home_last_10_matches",
+                "home_last_10_avg_goals_for",
+                "home_last_10_avg_goals_against",
+                "home_last_10_win_rate",
+                "home_last_10_draw_rate",
+                "home_last_10_loss_rate",
+                "home_last_10_points_rate",
+                "home_venue_last_5_matches",
+                "home_venue_last_5_avg_goals_for",
+                "home_venue_last_5_avg_goals_against",
+                "home_venue_last_5_win_rate",
+                "home_venue_last_5_draw_rate",
+                "home_venue_last_5_loss_rate",
+                "home_venue_last_5_points_rate",
+                "home_h2h_last_5_matches",
+                "home_h2h_last_5_avg_goals_for",
+                "home_h2h_last_5_avg_goals_against",
+                "home_h2h_last_5_win_rate",
+                "home_h2h_last_5_draw_rate",
+                "home_h2h_last_5_loss_rate",
+                "home_h2h_last_5_points_rate",
+                "away_elo",
+                "away_history_matches",
+                "away_days_since_last_match",
+                "away_season_matches",
+                "away_season_points",
+                "away_season_points_per_game",
+                "away_season_goal_difference_per_game",
+                "away_season_win_rate",
+                "away_season_position",
+                "away_season_position_relative",
+                "away_last_3_matches",
+                "away_last_3_avg_goals_for",
+                "away_last_3_avg_goals_against",
+                "away_last_3_win_rate",
+                "away_last_3_draw_rate",
+                "away_last_3_loss_rate",
+                "away_last_3_points_rate",
+                "away_last_5_matches",
+                "away_last_5_avg_goals_for",
+                "away_last_5_avg_goals_against",
+                "away_last_5_win_rate",
+                "away_last_5_draw_rate",
+                "away_last_5_loss_rate",
+                "away_last_5_points_rate",
+                "away_last_10_matches",
+                "away_last_10_avg_goals_for",
+                "away_last_10_avg_goals_against",
+                "away_last_10_win_rate",
+                "away_last_10_draw_rate",
+                "away_last_10_loss_rate",
+                "away_last_10_points_rate",
+                "away_venue_last_5_matches",
+                "away_venue_last_5_avg_goals_for",
+                "away_venue_last_5_avg_goals_against",
+                "away_venue_last_5_win_rate",
+                "away_venue_last_5_draw_rate",
+                "away_venue_last_5_loss_rate",
+                "away_venue_last_5_points_rate",
+                "away_h2h_last_5_matches",
+                "away_h2h_last_5_avg_goals_for",
+                "away_h2h_last_5_avg_goals_against",
+                "away_h2h_last_5_win_rate",
+                "away_h2h_last_5_draw_rate",
+                "away_h2h_last_5_loss_rate",
+                "away_h2h_last_5_points_rate",
+                "elo_diff",
+                "rest_days_diff",
+                "season_points_per_game_diff",
+                "season_position_relative_diff",
+                "recent_points_rate_diff"
+            ]
+        },
+        "elo_baseline": {
+            "kind": "ml",
+            "family": "logistic_regression",
+            "file": "evaluation/elo_baseline.joblib",
+            "sha256": "1aaed946b6fabc46425452b14bf0adc44d8aeb8b4b479a318b9da740747b8b5c",
+            "columns": [
+                "elo_diff"
+            ],
+            "parameters": {
+                "C": 1.0
+            },
+            "balanced": false
+        },
+        "logistic_without_h2h": {
+            "kind": "ml",
+            "family": "logistic_regression",
+            "file": "evaluation/logistic_without_h2h.joblib",
+            "sha256": "0574b412288e446296e7b802ee4493f339a87e34b81ca8fb01d8e667774dcc2b",
+            "columns": [
+                "home_elo",
+                "home_history_matches",
+                "home_days_since_last_match",
+                "home_season_matches",
+                "home_season_points",
+                "home_season_points_per_game",
+                "home_season_goal_difference_per_game",
+                "home_season_win_rate",
+                "home_season_position",
+                "home_season_position_relative",
+                "home_last_3_matches",
+                "home_last_3_avg_goals_for",
+                "home_last_3_avg_goals_against",
+                "home_last_3_win_rate",
+                "home_last_3_draw_rate",
+                "home_last_3_loss_rate",
+                "home_last_3_points_rate",
+                "home_last_5_matches",
+                "home_last_5_avg_goals_for",
+                "home_last_5_avg_goals_against",
+                "home_last_5_win_rate",
+                "home_last_5_draw_rate",
+                "home_last_5_loss_rate",
+                "home_last_5_points_rate",
+                "home_last_10_matches",
+                "home_last_10_avg_goals_for",
+                "home_last_10_avg_goals_against",
+                "home_last_10_win_rate",
+                "home_last_10_draw_rate",
+                "home_last_10_loss_rate",
+                "home_last_10_points_rate",
+                "home_venue_last_5_matches",
+                "home_venue_last_5_avg_goals_for",
+                "home_venue_last_5_avg_goals_against",
+                "home_venue_last_5_win_rate",
+                "home_venue_last_5_draw_rate",
+                "home_venue_last_5_loss_rate",
+                "home_venue_last_5_points_rate",
+                "away_elo",
+                "away_history_matches",
+                "away_days_since_last_match",
+                "away_season_matches",
+                "away_season_points",
+                "away_season_points_per_game",
+                "away_season_goal_difference_per_game",
+                "away_season_win_rate",
+                "away_season_position",
+                "away_season_position_relative",
+                "away_last_3_matches",
+                "away_last_3_avg_goals_for",
+                "away_last_3_avg_goals_against",
+                "away_last_3_win_rate",
+                "away_last_3_draw_rate",
+                "away_last_3_loss_rate",
+                "away_last_3_points_rate",
+                "away_last_5_matches",
+                "away_last_5_avg_goals_for",
+                "away_last_5_avg_goals_against",
+                "away_last_5_win_rate",
+                "away_last_5_draw_rate",
+                "away_last_5_loss_rate",
+                "away_last_5_points_rate",
+                "away_last_10_matches",
+                "away_last_10_avg_goals_for",
+                "away_last_10_avg_goals_against",
+                "away_last_10_win_rate",
+                "away_last_10_draw_rate",
+                "away_last_10_loss_rate",
+                "away_last_10_points_rate",
+                "away_venue_last_5_matches",
+                "away_venue_last_5_avg_goals_for",
+                "away_venue_last_5_avg_goals_against",
+                "away_venue_last_5_win_rate",
+                "away_venue_last_5_draw_rate",
+                "away_venue_last_5_loss_rate",
+                "away_venue_last_5_points_rate",
+                "elo_diff",
+                "rest_days_diff",
+                "season_points_per_game_diff",
+                "season_position_relative_diff",
+                "recent_points_rate_diff"
+            ],
+            "parameters": {
+                "C": 0.1
+            },
+            "balanced": false
+        },
+        "logistic_regression_balanced": {
+            "kind": "ml",
+            "family": "logistic_regression",
+            "file": "evaluation/logistic_regression_balanced.joblib",
+            "sha256": "5081b85831e2c331054391ccbce478c08ea69e4f573c451282a75f4e04c847af",
+            "columns": [
+                "home_elo",
+                "home_history_matches",
+                "home_days_since_last_match",
+                "home_season_matches",
+                "home_season_points",
+                "home_season_points_per_game",
+                "home_season_goal_difference_per_game",
+                "home_season_win_rate",
+                "home_season_position",
+                "home_season_position_relative",
+                "home_last_3_matches",
+                "home_last_3_avg_goals_for",
+                "home_last_3_avg_goals_against",
+                "home_last_3_win_rate",
+                "home_last_3_draw_rate",
+                "home_last_3_loss_rate",
+                "home_last_3_points_rate",
+                "home_last_5_matches",
+                "home_last_5_avg_goals_for",
+                "home_last_5_avg_goals_against",
+                "home_last_5_win_rate",
+                "home_last_5_draw_rate",
+                "home_last_5_loss_rate",
+                "home_last_5_points_rate",
+                "home_last_10_matches",
+                "home_last_10_avg_goals_for",
+                "home_last_10_avg_goals_against",
+                "home_last_10_win_rate",
+                "home_last_10_draw_rate",
+                "home_last_10_loss_rate",
+                "home_last_10_points_rate",
+                "home_venue_last_5_matches",
+                "home_venue_last_5_avg_goals_for",
+                "home_venue_last_5_avg_goals_against",
+                "home_venue_last_5_win_rate",
+                "home_venue_last_5_draw_rate",
+                "home_venue_last_5_loss_rate",
+                "home_venue_last_5_points_rate",
+                "home_h2h_last_5_matches",
+                "home_h2h_last_5_avg_goals_for",
+                "home_h2h_last_5_avg_goals_against",
+                "home_h2h_last_5_win_rate",
+                "home_h2h_last_5_draw_rate",
+                "home_h2h_last_5_loss_rate",
+                "home_h2h_last_5_points_rate",
+                "away_elo",
+                "away_history_matches",
+                "away_days_since_last_match",
+                "away_season_matches",
+                "away_season_points",
+                "away_season_points_per_game",
+                "away_season_goal_difference_per_game",
+                "away_season_win_rate",
+                "away_season_position",
+                "away_season_position_relative",
+                "away_last_3_matches",
+                "away_last_3_avg_goals_for",
+                "away_last_3_avg_goals_against",
+                "away_last_3_win_rate",
+                "away_last_3_draw_rate",
+                "away_last_3_loss_rate",
+                "away_last_3_points_rate",
+                "away_last_5_matches",
+                "away_last_5_avg_goals_for",
+                "away_last_5_avg_goals_against",
+                "away_last_5_win_rate",
+                "away_last_5_draw_rate",
+                "away_last_5_loss_rate",
+                "away_last_5_points_rate",
+                "away_last_10_matches",
+                "away_last_10_avg_goals_for",
+                "away_last_10_avg_goals_against",
+                "away_last_10_win_rate",
+                "away_last_10_draw_rate",
+                "away_last_10_loss_rate",
+                "away_last_10_points_rate",
+                "away_venue_last_5_matches",
+                "away_venue_last_5_avg_goals_for",
+                "away_venue_last_5_avg_goals_against",
+                "away_venue_last_5_win_rate",
+                "away_venue_last_5_draw_rate",
+                "away_venue_last_5_loss_rate",
+                "away_venue_last_5_points_rate",
+                "away_h2h_last_5_matches",
+                "away_h2h_last_5_avg_goals_for",
+                "away_h2h_last_5_avg_goals_against",
+                "away_h2h_last_5_win_rate",
+                "away_h2h_last_5_draw_rate",
+                "away_h2h_last_5_loss_rate",
+                "away_h2h_last_5_points_rate",
+                "elo_diff",
+                "rest_days_diff",
+                "season_points_per_game_diff",
+                "season_position_relative_diff",
+                "recent_points_rate_diff"
+            ],
+            "parameters": {
+                "C": 0.1
+            },
+            "balanced": true
+        },
+        "random_forest_balanced": {
+            "kind": "ml",
+            "family": "random_forest",
+            "file": "evaluation/random_forest_balanced.joblib",
+            "sha256": "7787baca59537b0ce33e4c77c0abaee4dc47b4bb5bfbca848cd9dc285d77020b",
+            "columns": [
+                "home_elo",
+                "home_history_matches",
+                "home_days_since_last_match",
+                "home_season_matches",
+                "home_season_points",
+                "home_season_points_per_game",
+                "home_season_goal_difference_per_game",
+                "home_season_win_rate",
+                "home_season_position",
+                "home_season_position_relative",
+                "home_last_3_matches",
+                "home_last_3_avg_goals_for",
+                "home_last_3_avg_goals_against",
+                "home_last_3_win_rate",
+                "home_last_3_draw_rate",
+                "home_last_3_loss_rate",
+                "home_last_3_points_rate",
+                "home_last_5_matches",
+                "home_last_5_avg_goals_for",
+                "home_last_5_avg_goals_against",
+                "home_last_5_win_rate",
+                "home_last_5_draw_rate",
+                "home_last_5_loss_rate",
+                "home_last_5_points_rate",
+                "home_last_10_matches",
+                "home_last_10_avg_goals_for",
+                "home_last_10_avg_goals_against",
+                "home_last_10_win_rate",
+                "home_last_10_draw_rate",
+                "home_last_10_loss_rate",
+                "home_last_10_points_rate",
+                "home_venue_last_5_matches",
+                "home_venue_last_5_avg_goals_for",
+                "home_venue_last_5_avg_goals_against",
+                "home_venue_last_5_win_rate",
+                "home_venue_last_5_draw_rate",
+                "home_venue_last_5_loss_rate",
+                "home_venue_last_5_points_rate",
+                "home_h2h_last_5_matches",
+                "home_h2h_last_5_avg_goals_for",
+                "home_h2h_last_5_avg_goals_against",
+                "home_h2h_last_5_win_rate",
+                "home_h2h_last_5_draw_rate",
+                "home_h2h_last_5_loss_rate",
+                "home_h2h_last_5_points_rate",
+                "away_elo",
+                "away_history_matches",
+                "away_days_since_last_match",
+                "away_season_matches",
+                "away_season_points",
+                "away_season_points_per_game",
+                "away_season_goal_difference_per_game",
+                "away_season_win_rate",
+                "away_season_position",
+                "away_season_position_relative",
+                "away_last_3_matches",
+                "away_last_3_avg_goals_for",
+                "away_last_3_avg_goals_against",
+                "away_last_3_win_rate",
+                "away_last_3_draw_rate",
+                "away_last_3_loss_rate",
+                "away_last_3_points_rate",
+                "away_last_5_matches",
+                "away_last_5_avg_goals_for",
+                "away_last_5_avg_goals_against",
+                "away_last_5_win_rate",
+                "away_last_5_draw_rate",
+                "away_last_5_loss_rate",
+                "away_last_5_points_rate",
+                "away_last_10_matches",
+                "away_last_10_avg_goals_for",
+                "away_last_10_avg_goals_against",
+                "away_last_10_win_rate",
+                "away_last_10_draw_rate",
+                "away_last_10_loss_rate",
+                "away_last_10_points_rate",
+                "away_venue_last_5_matches",
+                "away_venue_last_5_avg_goals_for",
+                "away_venue_last_5_avg_goals_against",
+                "away_venue_last_5_win_rate",
+                "away_venue_last_5_draw_rate",
+                "away_venue_last_5_loss_rate",
+                "away_venue_last_5_points_rate",
+                "away_h2h_last_5_matches",
+                "away_h2h_last_5_avg_goals_for",
+                "away_h2h_last_5_avg_goals_against",
+                "away_h2h_last_5_win_rate",
+                "away_h2h_last_5_draw_rate",
+                "away_h2h_last_5_loss_rate",
+                "away_h2h_last_5_points_rate",
+                "elo_diff",
+                "rest_days_diff",
+                "season_points_per_game_diff",
+                "season_position_relative_diff",
+                "recent_points_rate_diff"
+            ],
+            "parameters": {
+                "max_depth": 10
+            },
+            "balanced": true
+        },
+        "xgboost_balanced": {
+            "kind": "ml",
+            "family": "xgboost",
+            "file": "evaluation/xgboost_balanced.joblib",
+            "sha256": "4187b8a97e7e9387d77061d78cc8edd0a7e5ec2127ef0361c663909f13d3276a",
+            "columns": [
+                "home_elo",
+                "home_history_matches",
+                "home_days_since_last_match",
+                "home_season_matches",
+                "home_season_points",
+                "home_season_points_per_game",
+                "home_season_goal_difference_per_game",
+                "home_season_win_rate",
+                "home_season_position",
+                "home_season_position_relative",
+                "home_last_3_matches",
+                "home_last_3_avg_goals_for",
+                "home_last_3_avg_goals_against",
+                "home_last_3_win_rate",
+                "home_last_3_draw_rate",
+                "home_last_3_loss_rate",
+                "home_last_3_points_rate",
+                "home_last_5_matches",
+                "home_last_5_avg_goals_for",
+                "home_last_5_avg_goals_against",
+                "home_last_5_win_rate",
+                "home_last_5_draw_rate",
+                "home_last_5_loss_rate",
+                "home_last_5_points_rate",
+                "home_last_10_matches",
+                "home_last_10_avg_goals_for",
+                "home_last_10_avg_goals_against",
+                "home_last_10_win_rate",
+                "home_last_10_draw_rate",
+                "home_last_10_loss_rate",
+                "home_last_10_points_rate",
+                "home_venue_last_5_matches",
+                "home_venue_last_5_avg_goals_for",
+                "home_venue_last_5_avg_goals_against",
+                "home_venue_last_5_win_rate",
+                "home_venue_last_5_draw_rate",
+                "home_venue_last_5_loss_rate",
+                "home_venue_last_5_points_rate",
+                "home_h2h_last_5_matches",
+                "home_h2h_last_5_avg_goals_for",
+                "home_h2h_last_5_avg_goals_against",
+                "home_h2h_last_5_win_rate",
+                "home_h2h_last_5_draw_rate",
+                "home_h2h_last_5_loss_rate",
+                "home_h2h_last_5_points_rate",
+                "away_elo",
+                "away_history_matches",
+                "away_days_since_last_match",
+                "away_season_matches",
+                "away_season_points",
+                "away_season_points_per_game",
+                "away_season_goal_difference_per_game",
+                "away_season_win_rate",
+                "away_season_position",
+                "away_season_position_relative",
+                "away_last_3_matches",
+                "away_last_3_avg_goals_for",
+                "away_last_3_avg_goals_against",
+                "away_last_3_win_rate",
+                "away_last_3_draw_rate",
+                "away_last_3_loss_rate",
+                "away_last_3_points_rate",
+                "away_last_5_matches",
+                "away_last_5_avg_goals_for",
+                "away_last_5_avg_goals_against",
+                "away_last_5_win_rate",
+                "away_last_5_draw_rate",
+                "away_last_5_loss_rate",
+                "away_last_5_points_rate",
+                "away_last_10_matches",
+                "away_last_10_avg_goals_for",
+                "away_last_10_avg_goals_against",
+                "away_last_10_win_rate",
+                "away_last_10_draw_rate",
+                "away_last_10_loss_rate",
+                "away_last_10_points_rate",
+                "away_venue_last_5_matches",
+                "away_venue_last_5_avg_goals_for",
+                "away_venue_last_5_avg_goals_against",
+                "away_venue_last_5_win_rate",
+                "away_venue_last_5_draw_rate",
+                "away_venue_last_5_loss_rate",
+                "away_venue_last_5_points_rate",
+                "away_h2h_last_5_matches",
+                "away_h2h_last_5_avg_goals_for",
+                "away_h2h_last_5_avg_goals_against",
+                "away_h2h_last_5_win_rate",
+                "away_h2h_last_5_draw_rate",
+                "away_h2h_last_5_loss_rate",
+                "away_h2h_last_5_points_rate",
+                "elo_diff",
+                "rest_days_diff",
+                "season_points_per_game_diff",
+                "season_position_relative_diff",
+                "recent_points_rate_diff"
+            ],
+            "parameters": {
+                "max_depth": 2
+            },
+            "balanced": true
+        },
+        "ensemble": {
+            "kind": "ensemble",
+            "members": [
+                "random_forest",
+                "xgboost",
+                "hybrid_lstm"
+            ]
+        },
+        "random_forest_calibrated": {
+            "kind": "temperature",
+            "base": "random_forest",
+            "temperature": 1.1
+        },
+        "xgboost_calibrated": {
+            "kind": "temperature",
+            "base": "xgboost",
+            "temperature": 1.25
+        },
+        "hybrid_lstm_calibrated": {
+            "kind": "temperature",
+            "base": "hybrid_lstm",
+            "temperature": 1.1
+        },
+        "logistic_regression_balanced_calibrated": {
+            "kind": "temperature",
+            "base": "logistic_regression_balanced",
+            "temperature": 1.5
+        },
+        "random_forest_balanced_calibrated": {
+            "kind": "temperature",
+            "base": "random_forest_balanced",
+            "temperature": 0.75
+        },
+        "xgboost_balanced_calibrated": {
+            "kind": "temperature",
+            "base": "xgboost_balanced",
+            "temperature": 1.25
+        },
+        "ensemble_calibrated": {
+            "kind": "temperature",
+            "base": "ensemble",
+            "temperature": 1.1
+        }
+    },
+    "calibration": {
+        "random_forest": {
+            "temperature": 1.1,
+            "candidates": [
+                {
+                    "temperature": 0.75,
+                    "log_loss": 1.052257159427452
+                },
+                {
+                    "temperature": 0.9,
+                    "log_loss": 1.0405357864587974
+                },
+                {
+                    "temperature": 1.0,
+                    "log_loss": 1.0374036854022217
+                },
+                {
+                    "temperature": 1.1,
+                    "log_loss": 1.0362530353184347
+                },
+                {
+                    "temperature": 1.25,
+                    "log_loss": 1.0365931400946586
+                },
+                {
+                    "temperature": 1.5,
+                    "log_loss": 1.0396142555668175
+                },
+                {
+                    "temperature": 2.0,
+                    "log_loss": 1.0474951378018147
+                }
+            ]
+        },
+        "xgboost": {
+            "temperature": 1.25,
+            "candidates": [
+                {
+                    "temperature": 0.75,
+                    "log_loss": 1.0696346336759481
+                },
+                {
+                    "temperature": 0.9,
+                    "log_loss": 1.0517565749435107
+                },
+                {
+                    "temperature": 1.0,
+                    "log_loss": 1.0459166999842688
+                },
+                {
+                    "temperature": 1.1,
+                    "log_loss": 1.0427627834062063
+                },
+                {
+                    "temperature": 1.25,
+                    "log_loss": 1.0409754974228609
+                },
+                {
+                    "temperature": 1.5,
+                    "log_loss": 1.041842974896578
+                },
+                {
+                    "temperature": 2.0,
+                    "log_loss": 1.04778473994686
+                }
+            ]
+        },
+        "hybrid_lstm": {
+            "temperature": 1.1,
+            "candidates": [
+                {
+                    "temperature": 0.75,
+                    "log_loss": 1.0561071998619005
+                },
+                {
+                    "temperature": 0.9,
+                    "log_loss": 1.047218328231097
+                },
+                {
+                    "temperature": 1.0,
+                    "log_loss": 1.0450013458222778
+                },
+                {
+                    "temperature": 1.1,
+                    "log_loss": 1.044340328819021
+                },
+                {
+                    "temperature": 1.25,
+                    "log_loss": 1.044954044258484
+                },
+                {
+                    "temperature": 1.5,
+                    "log_loss": 1.0478394453954414
+                },
+                {
+                    "temperature": 2.0,
+                    "log_loss": 1.0548242618225818
+                }
+            ]
+        },
+        "logistic_regression_balanced": {
+            "temperature": 1.5,
+            "candidates": [
+                {
+                    "temperature": 0.75,
+                    "log_loss": 1.1022606604642404
+                },
+                {
+                    "temperature": 0.9,
+                    "log_loss": 1.0882264710942269
+                },
+                {
+                    "temperature": 1.0,
+                    "log_loss": 1.0830203198138422
+                },
+                {
+                    "temperature": 1.1,
+                    "log_loss": 1.0797073569550386
+                },
+                {
+                    "temperature": 1.25,
+                    "log_loss": 1.0768970095567232
+                },
+                {
+                    "temperature": 1.5,
+                    "log_loss": 1.0752491795349532
+                },
+                {
+                    "temperature": 2.0,
+                    "log_loss": 1.0760583513314719
+                }
+            ]
+        },
+        "random_forest_balanced": {
+            "temperature": 0.75,
+            "candidates": [
+                {
+                    "temperature": 0.75,
+                    "log_loss": 1.0515647662208276
+                },
+                {
+                    "temperature": 0.9,
+                    "log_loss": 1.0527479478797168
+                },
+                {
+                    "temperature": 1.0,
+                    "log_loss": 1.0543071666169517
+                },
+                {
+                    "temperature": 1.1,
+                    "log_loss": 1.0560722299307355
+                },
+                {
+                    "temperature": 1.25,
+                    "log_loss": 1.0587785364001316
+                },
+                {
+                    "temperature": 1.5,
+                    "log_loss": 1.0629666176391785
+                },
+                {
+                    "temperature": 2.0,
+                    "log_loss": 1.06957589904528
+                }
+            ]
+        },
+        "xgboost_balanced": {
+            "temperature": 1.25,
+            "candidates": [
+                {
+                    "temperature": 0.75,
+                    "log_loss": 1.0889764903435608
+                },
+                {
+                    "temperature": 0.9,
+                    "log_loss": 1.0794677712903638
+                },
+                {
+                    "temperature": 1.0,
+                    "log_loss": 1.0762655201773836
+                },
+                {
+                    "temperature": 1.1,
+                    "log_loss": 1.0744463586132666
+                },
+                {
+                    "temperature": 1.25,
+                    "log_loss": 1.0732392558868837
+                },
+                {
+                    "temperature": 1.5,
+                    "log_loss": 1.0732438659265773
+                },
+                {
+                    "temperature": 2.0,
+                    "log_loss": 1.0755920559413579
+                }
+            ]
+        },
+        "ensemble": {
+            "temperature": 1.1,
+            "candidates": [
+                {
+                    "temperature": 0.75,
+                    "log_loss": 1.049746412638089
+                },
+                {
+                    "temperature": 0.9,
+                    "log_loss": 1.0396339657073728
+                },
+                {
+                    "temperature": 1.0,
+                    "log_loss": 1.0371473566777083
+                },
+                {
+                    "temperature": 1.1,
+                    "log_loss": 1.0364404397025186
+                },
+                {
+                    "temperature": 1.25,
+                    "log_loss": 1.0372084224825162
+                },
+                {
+                    "temperature": 1.5,
+                    "log_loss": 1.0405916099581722
+                },
+                {
+                    "temperature": 2.0,
+                    "log_loss": 1.0486675167185715
+                }
+            ]
+        }
+    },
+    "selection_metrics": {
+        "dummy_most_frequent": {
+            "accuracy": 0.4421052631578947,
+            "balanced_accuracy": 0.3333333333333333,
+            "precision_macro": 0.14736842105263157,
+            "recall_macro": 0.3333333333333333,
+            "f1_macro": 0.20437956204379562,
+            "log_loss": 20.108564522349567,
+            "brier_score": 1.1157894736842104,
+            "confusion_matrix": [
+                [
+                    168,
+                    0,
+                    0
+                ],
+                [
+                    108,
+                    0,
+                    0
+                ],
+                [
+                    104,
+                    0,
+                    0
+                ]
+            ],
+            "per_class": {
+                "0": {
+                    "label": "Vitória do mandante",
+                    "precision": 0.4421052631578947,
+                    "recall": 1.0,
+                    "f1": 0.6131386861313869,
+                    "support": 168
+                },
+                "1": {
+                    "label": "Empate",
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "support": 108
+                },
+                "2": {
+                    "label": "Vitória do visitante",
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "support": 104
+                }
+            }
+        },
+        "dummy_prior": {
+            "accuracy": 0.4421052631578947,
+            "balanced_accuracy": 0.3333333333333333,
+            "precision_macro": 0.14736842105263157,
+            "recall_macro": 0.3333333333333333,
+            "f1_macro": 0.20437956204379562,
+            "log_loss": 1.0807068200980576,
+            "brier_score": 0.6544208445107318,
+            "confusion_matrix": [
+                [
+                    168,
+                    0,
+                    0
+                ],
+                [
+                    108,
+                    0,
+                    0
+                ],
+                [
+                    104,
+                    0,
+                    0
+                ]
+            ],
+            "per_class": {
+                "0": {
+                    "label": "Vitória do mandante",
+                    "precision": 0.4421052631578947,
+                    "recall": 1.0,
+                    "f1": 0.6131386861313869,
+                    "support": 168
+                },
+                "1": {
+                    "label": "Empate",
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "support": 108
+                },
+                "2": {
+                    "label": "Vitória do visitante",
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "support": 104
+                }
+            }
+        },
+        "logistic_regression": {
+            "accuracy": 0.4921052631578947,
+            "balanced_accuracy": 0.4159713743047077,
+            "precision_macro": 0.5297024427928287,
+            "recall_macro": 0.4159713743047077,
+            "f1_macro": 0.35268395330314833,
+            "log_loss": 1.0263540197310006,
+            "brier_score": 0.6163149982489701,
+            "confusion_matrix": [
+                [
+                    150,
+                    0,
+                    18
+                ],
+                [
+                    73,
+                    2,
+                    33
+                ],
+                [
+                    68,
+                    1,
+                    35
+                ]
+            ],
+            "per_class": {
+                "0": {
+                    "label": "Vitória do mandante",
+                    "precision": 0.5154639175257731,
+                    "recall": 0.8928571428571429,
+                    "f1": 0.6535947712418301,
+                    "support": 168
+                },
+                "1": {
+                    "label": "Empate",
+                    "precision": 0.6666666666666666,
+                    "recall": 0.018518518518518517,
+                    "f1": 0.036036036036036036,
+                    "support": 108
+                },
+                "2": {
+                    "label": "Vitória do visitante",
+                    "precision": 0.4069767441860465,
+                    "recall": 0.33653846153846156,
+                    "f1": 0.3684210526315789,
+                    "support": 104
+                }
+            }
+        },
+        "decision_tree": {
+            "accuracy": 0.4710526315789474,
+            "balanced_accuracy": 0.3830043413376747,
+            "precision_macro": 0.37606784354447903,
+            "recall_macro": 0.3830043413376747,
+            "f1_macro": 0.31498403891041926,
+            "log_loss": 1.0435958011310447,
+            "brier_score": 0.6278281389868441,
+            "confusion_matrix": [
+                [
+                    156,
+                    2,
+                    10
+                ],
+                [
+                    87,
+                    2,
+                    19
+                ],
+                [
+                    78,
+                    5,
+                    21
+                ]
+            ],
+            "per_class": {
+                "0": {
+                    "label": "Vitória do mandante",
+                    "precision": 0.48598130841121495,
+                    "recall": 0.9285714285714286,
+                    "f1": 0.6380368098159509,
+                    "support": 168
+                },
+                "1": {
+                    "label": "Empate",
+                    "precision": 0.2222222222222222,
+                    "recall": 0.018518518518518517,
+                    "f1": 0.03418803418803419,
+                    "support": 108
+                },
+                "2": {
+                    "label": "Vitória do visitante",
+                    "precision": 0.42,
+                    "recall": 0.20192307692307693,
+                    "f1": 0.2727272727272727,
+                    "support": 104
+                }
+            }
+        },
+        "random_forest": {
+            "accuracy": 0.4605263157894737,
+            "balanced_accuracy": 0.36309523809523814,
+            "precision_macro": 0.2914860308285164,
+            "recall_macro": 0.36309523809523814,
+            "f1_macro": 0.27384222171358813,
+            "log_loss": 1.0317544811637014,
+            "brier_score": 0.6192220507507538,
+            "confusion_matrix": [
+                [
+                    162,
+                    0,
+                    6
+                ],
+                [
+                    95,
+                    0,
+                    13
+                ],
+                [
+                    89,
+                    2,
+                    13
+                ]
+            ],
+            "per_class": {
+                "0": {
+                    "label": "Vitória do mandante",
+                    "precision": 0.4682080924855491,
+                    "recall": 0.9642857142857143,
+                    "f1": 0.6303501945525292,
+                    "support": 168
+                },
+                "1": {
+                    "label": "Empate",
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "support": 108
+                },
+                "2": {
+                    "label": "Vitória do visitante",
+                    "precision": 0.40625,
+                    "recall": 0.125,
+                    "f1": 0.19117647058823528,
+                    "support": 104
+                }
+            }
+        },
+        "xgboost": {
+            "accuracy": 0.49473684210526314,
+            "balanced_accuracy": 0.4191765025098359,
+            "precision_macro": 0.5368685626861186,
+            "recall_macro": 0.4191765025098359,
+            "f1_macro": 0.35680447445153324,
+            "log_loss": 1.0182400761620398,
+            "brier_score": 0.6111875490725961,
+            "confusion_matrix": [
+                [
+                    150,
+                    1,
+                    17
+                ],
+                [
+                    76,
+                    2,
+                    30
+                ],
+                [
+                    68,
+                    0,
+                    36
+                ]
+            ],
+            "per_class": {
+                "0": {
+                    "label": "Vitória do mandante",
+                    "precision": 0.5102040816326531,
+                    "recall": 0.8928571428571429,
+                    "f1": 0.6493506493506493,
+                    "support": 168
+                },
+                "1": {
+                    "label": "Empate",
+                    "precision": 0.6666666666666666,
+                    "recall": 0.018518518518518517,
+                    "f1": 0.036036036036036036,
+                    "support": 108
+                },
+                "2": {
+                    "label": "Vitória do visitante",
+                    "precision": 0.43373493975903615,
+                    "recall": 0.34615384615384615,
+                    "f1": 0.3850267379679144,
+                    "support": 104
+                }
+            }
+        },
+        "mlp": {
+            "accuracy": 0.45526315789473687,
+            "balanced_accuracy": 0.3675552842219509,
+            "precision_macro": 0.3463562753036437,
+            "recall_macro": 0.3675552842219509,
+            "f1_macro": 0.29483559374697205,
+            "log_loss": 1.0294598518620404,
+            "brier_score": 0.6168311233403614,
+            "confusion_matrix": [
+                [
+                    153,
+                    2,
+                    13
+                ],
+                [
+                    87,
+                    1,
+                    20
+                ],
+                [
+                    83,
+                    2,
+                    19
+                ]
+            ],
+            "per_class": {
+                "0": {
+                    "label": "Vitória do mandante",
+                    "precision": 0.47368421052631576,
+                    "recall": 0.9107142857142857,
+                    "f1": 0.6232179226069247,
+                    "support": 168
+                },
+                "1": {
+                    "label": "Empate",
+                    "precision": 0.2,
+                    "recall": 0.009259259259259259,
+                    "f1": 0.017699115044247787,
+                    "support": 108
+                },
+                "2": {
+                    "label": "Vitória do visitante",
+                    "precision": 0.36538461538461536,
+                    "recall": 0.18269230769230768,
+                    "f1": 0.24358974358974358,
+                    "support": 104
+                }
+            }
+        },
+        "lstm": {
+            "accuracy": 0.4473684210526316,
+            "balanced_accuracy": 0.34462759462759457,
+            "precision_macro": 0.31521739130434784,
+            "recall_macro": 0.34462759462759457,
+            "f1_macro": 0.23846285812317722,
+            "log_loss": 1.0408737109865271,
+            "brier_score": 0.6252899546145034,
+            "confusion_matrix": [
+                [
+                    164,
+                    0,
+                    4
+                ],
+                [
+                    106,
+                    0,
+                    2
+                ],
+                [
+                    98,
+                    0,
+                    6
+                ]
+            ],
+            "per_class": {
+                "0": {
+                    "label": "Vitória do mandante",
+                    "precision": 0.44565217391304346,
+                    "recall": 0.9761904761904762,
+                    "f1": 0.6119402985074627,
+                    "support": 168
+                },
+                "1": {
+                    "label": "Empate",
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "support": 108
+                },
+                "2": {
+                    "label": "Vitória do visitante",
+                    "precision": 0.5,
+                    "recall": 0.057692307692307696,
+                    "f1": 0.10344827586206896,
+                    "support": 104
+                }
+            }
+        },
+        "hybrid_lstm": {
+            "accuracy": 0.47368421052631576,
+            "balanced_accuracy": 0.3886514719848053,
+            "precision_macro": 0.6377146073740501,
+            "recall_macro": 0.3886514719848053,
+            "f1_macro": 0.3218472237263306,
+            "log_loss": 1.020967794375949,
+            "brier_score": 0.6105103310302438,
+            "confusion_matrix": [
+                [
+                    154,
+                    0,
+                    14
+                ],
+                [
+                    89,
+                    2,
+                    17
+                ],
+                [
+                    80,
+                    0,
+                    24
+                ]
+            ],
+            "per_class": {
+                "0": {
+                    "label": "Vitória do mandante",
+                    "precision": 0.47678018575851394,
+                    "recall": 0.9166666666666666,
+                    "f1": 0.6272912423625254,
+                    "support": 168
+                },
+                "1": {
+                    "label": "Empate",
+                    "precision": 1.0,
+                    "recall": 0.018518518518518517,
+                    "f1": 0.03636363636363636,
+                    "support": 108
+                },
+                "2": {
+                    "label": "Vitória do visitante",
+                    "precision": 0.43636363636363634,
+                    "recall": 0.23076923076923078,
+                    "f1": 0.3018867924528302,
+                    "support": 104
+                }
+            }
+        },
+        "elo_baseline": {
+            "accuracy": 0.46842105263157896,
+            "balanced_accuracy": 0.3775946275946276,
+            "precision_macro": 0.302612166970407,
+            "recall_macro": 0.3775946275946276,
+            "f1_macro": 0.2987162461266047,
+            "log_loss": 1.039383435096197,
+            "brier_score": 0.62284316303084,
+            "confusion_matrix": [
+                [
+                    158,
+                    0,
+                    10
+                ],
+                [
+                    92,
+                    0,
+                    16
+                ],
+                [
+                    84,
+                    0,
+                    20
+                ]
+            ],
+            "per_class": {
+                "0": {
+                    "label": "Vitória do mandante",
+                    "precision": 0.47305389221556887,
+                    "recall": 0.9404761904761905,
+                    "f1": 0.6294820717131474,
+                    "support": 168
+                },
+                "1": {
+                    "label": "Empate",
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "support": 108
+                },
+                "2": {
+                    "label": "Vitória do visitante",
+                    "precision": 0.43478260869565216,
+                    "recall": 0.19230769230769232,
+                    "f1": 0.26666666666666666,
+                    "support": 104
+                }
+            }
+        },
+        "logistic_without_h2h": {
+            "accuracy": 0.48947368421052634,
+            "balanced_accuracy": 0.41776895943562614,
+            "precision_macro": 0.4746601654846336,
+            "recall_macro": 0.41776895943562614,
+            "f1_macro": 0.35235690235690237,
+            "log_loss": 1.025179868164424,
+            "brier_score": 0.6158789029141342,
+            "confusion_matrix": [
+                [
+                    146,
+                    0,
+                    22
+                ],
+                [
+                    72,
+                    1,
+                    35
+                ],
+                [
+                    64,
+                    1,
+                    39
+                ]
+            ],
+            "per_class": {
+                "0": {
+                    "label": "Vitória do mandante",
+                    "precision": 0.5177304964539007,
+                    "recall": 0.8690476190476191,
+                    "f1": 0.6488888888888888,
+                    "support": 168
+                },
+                "1": {
+                    "label": "Empate",
+                    "precision": 0.5,
+                    "recall": 0.009259259259259259,
+                    "f1": 0.01818181818181818,
+                    "support": 108
+                },
+                "2": {
+                    "label": "Vitória do visitante",
+                    "precision": 0.40625,
+                    "recall": 0.375,
+                    "f1": 0.39,
+                    "support": 104
+                }
+            }
+        },
+        "logistic_regression_balanced": {
+            "accuracy": 0.46578947368421053,
+            "balanced_accuracy": 0.4408662325328992,
+            "precision_macro": 0.4376510446075663,
+            "recall_macro": 0.4408662325328992,
+            "f1_macro": 0.4168538404154398,
+            "log_loss": 1.0398727167082824,
+            "brier_score": 0.6283667194605697,
+            "confusion_matrix": [
+                [
+                    102,
+                    16,
+                    50
+                ],
+                [
+                    40,
+                    16,
+                    52
+                ],
+                [
+                    33,
+                    12,
+                    59
+                ]
+            ],
+            "per_class": {
+                "0": {
+                    "label": "Vitória do mandante",
+                    "precision": 0.5828571428571429,
+                    "recall": 0.6071428571428571,
+                    "f1": 0.5947521865889213,
+                    "support": 168
+                },
+                "1": {
+                    "label": "Empate",
+                    "precision": 0.36363636363636365,
+                    "recall": 0.14814814814814814,
+                    "f1": 0.21052631578947367,
+                    "support": 108
+                },
+                "2": {
+                    "label": "Vitória do visitante",
+                    "precision": 0.36645962732919257,
+                    "recall": 0.5673076923076923,
+                    "f1": 0.44528301886792454,
+                    "support": 104
+                }
+            }
+        },
+        "random_forest_balanced": {
+            "accuracy": 0.45263157894736844,
+            "balanced_accuracy": 0.41385158051824716,
+            "precision_macro": 0.40832632265504626,
+            "recall_macro": 0.41385158051824716,
+            "f1_macro": 0.3967354130699108,
+            "log_loss": 1.0455989239693966,
+            "brier_score": 0.6310935153350142,
+            "confusion_matrix": [
+                [
+                    111,
+                    18,
+                    39
+                ],
+                [
+                    49,
+                    16,
+                    43
+                ],
+                [
+                    44,
+                    15,
+                    45
+                ]
+            ],
+            "per_class": {
+                "0": {
+                    "label": "Vitória do mandante",
+                    "precision": 0.5441176470588235,
+                    "recall": 0.6607142857142857,
+                    "f1": 0.5967741935483871,
+                    "support": 168
+                },
+                "1": {
+                    "label": "Empate",
+                    "precision": 0.32653061224489793,
+                    "recall": 0.14814814814814814,
+                    "f1": 0.20382165605095542,
+                    "support": 108
+                },
+                "2": {
+                    "label": "Vitória do visitante",
+                    "precision": 0.3543307086614173,
+                    "recall": 0.4326923076923077,
+                    "f1": 0.38961038961038963,
+                    "support": 104
+                }
+            }
+        },
+        "xgboost_balanced": {
+            "accuracy": 0.4473684210526316,
+            "balanced_accuracy": 0.42489146655813315,
+            "precision_macro": 0.4069849812240091,
+            "recall_macro": 0.42489146655813315,
+            "f1_macro": 0.39744327508677957,
+            "log_loss": 1.0498794888747836,
+            "brier_score": 0.6355248140632085,
+            "confusion_matrix": [
+                [
+                    97,
+                    17,
+                    54
+                ],
+                [
+                    40,
+                    13,
+                    55
+                ],
+                [
+                    26,
+                    18,
+                    60
+                ]
+            ],
+            "per_class": {
+                "0": {
+                    "label": "Vitória do mandante",
+                    "precision": 0.5950920245398773,
+                    "recall": 0.5773809523809523,
+                    "f1": 0.5861027190332326,
+                    "support": 168
+                },
+                "1": {
+                    "label": "Empate",
+                    "precision": 0.2708333333333333,
+                    "recall": 0.12037037037037036,
+                    "f1": 0.16666666666666666,
+                    "support": 108
+                },
+                "2": {
+                    "label": "Vitória do visitante",
+                    "precision": 0.35502958579881655,
+                    "recall": 0.5769230769230769,
+                    "f1": 0.43956043956043955,
+                    "support": 104
+                }
+            }
+        },
+        "ensemble": {
+            "accuracy": 0.49473684210526314,
+            "balanced_accuracy": 0.4095272011938678,
+            "precision_macro": 0.6690070765148164,
+            "recall_macro": 0.4095272011938678,
+            "f1_macro": 0.3414777150793799,
+            "log_loss": 1.0195938129440774,
+            "brier_score": 0.610632525299971,
+            "confusion_matrix": [
+                [
+                    158,
+                    0,
+                    10
+                ],
+                [
+                    90,
+                    1,
+                    17
+                ],
+                [
+                    75,
+                    0,
+                    29
+                ]
+            ],
+            "per_class": {
+                "0": {
+                    "label": "Vitória do mandante",
+                    "precision": 0.4891640866873065,
+                    "recall": 0.9404761904761905,
+                    "f1": 0.6435845213849287,
+                    "support": 168
+                },
+                "1": {
+                    "label": "Empate",
+                    "precision": 1.0,
+                    "recall": 0.009259259259259259,
+                    "f1": 0.01834862385321101,
+                    "support": 108
+                },
+                "2": {
+                    "label": "Vitória do visitante",
+                    "precision": 0.5178571428571429,
+                    "recall": 0.27884615384615385,
+                    "f1": 0.3625,
+                    "support": 104
+                }
+            }
+        },
+        "random_forest_calibrated": {
+            "accuracy": 0.4605263157894737,
+            "balanced_accuracy": 0.36309523809523814,
+            "precision_macro": 0.2914860308285164,
+            "recall_macro": 0.36309523809523814,
+            "f1_macro": 0.27384222171358813,
+            "log_loss": 1.0309577948294537,
+            "brier_score": 0.6186351626177876,
+            "confusion_matrix": [
+                [
+                    162,
+                    0,
+                    6
+                ],
+                [
+                    95,
+                    0,
+                    13
+                ],
+                [
+                    89,
+                    2,
+                    13
+                ]
+            ],
+            "per_class": {
+                "0": {
+                    "label": "Vitória do mandante",
+                    "precision": 0.4682080924855491,
+                    "recall": 0.9642857142857143,
+                    "f1": 0.6303501945525292,
+                    "support": 168
+                },
+                "1": {
+                    "label": "Empate",
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "support": 108
+                },
+                "2": {
+                    "label": "Vitória do visitante",
+                    "precision": 0.40625,
+                    "recall": 0.125,
+                    "f1": 0.19117647058823528,
+                    "support": 104
+                }
+            }
+        },
+        "xgboost_calibrated": {
+            "accuracy": 0.49473684210526314,
+            "balanced_accuracy": 0.4191765025098359,
+            "precision_macro": 0.5368685626861186,
+            "recall_macro": 0.4191765025098359,
+            "f1_macro": 0.35680447445153324,
+            "log_loss": 1.0189309157679696,
+            "brier_score": 0.6112235147566317,
+            "confusion_matrix": [
+                [
+                    150,
+                    1,
+                    17
+                ],
+                [
+                    76,
+                    2,
+                    30
+                ],
+                [
+                    68,
+                    0,
+                    36
+                ]
+            ],
+            "per_class": {
+                "0": {
+                    "label": "Vitória do mandante",
+                    "precision": 0.5102040816326531,
+                    "recall": 0.8928571428571429,
+                    "f1": 0.6493506493506493,
+                    "support": 168
+                },
+                "1": {
+                    "label": "Empate",
+                    "precision": 0.6666666666666666,
+                    "recall": 0.018518518518518517,
+                    "f1": 0.036036036036036036,
+                    "support": 108
+                },
+                "2": {
+                    "label": "Vitória do visitante",
+                    "precision": 0.43373493975903615,
+                    "recall": 0.34615384615384615,
+                    "f1": 0.3850267379679144,
+                    "support": 104
+                }
+            }
+        },
+        "hybrid_lstm_calibrated": {
+            "accuracy": 0.47368421052631576,
+            "balanced_accuracy": 0.3886514719848053,
+            "precision_macro": 0.6377146073740501,
+            "recall_macro": 0.3886514719848053,
+            "f1_macro": 0.3218472237263306,
+            "log_loss": 1.022211514408883,
+            "brier_score": 0.6115503398978829,
+            "confusion_matrix": [
+                [
+                    154,
+                    0,
+                    14
+                ],
+                [
+                    89,
+                    2,
+                    17
+                ],
+                [
+                    80,
+                    0,
+                    24
+                ]
+            ],
+            "per_class": {
+                "0": {
+                    "label": "Vitória do mandante",
+                    "precision": 0.47678018575851394,
+                    "recall": 0.9166666666666666,
+                    "f1": 0.6272912423625254,
+                    "support": 168
+                },
+                "1": {
+                    "label": "Empate",
+                    "precision": 1.0,
+                    "recall": 0.018518518518518517,
+                    "f1": 0.03636363636363636,
+                    "support": 108
+                },
+                "2": {
+                    "label": "Vitória do visitante",
+                    "precision": 0.43636363636363634,
+                    "recall": 0.23076923076923078,
+                    "f1": 0.3018867924528302,
+                    "support": 104
+                }
+            }
+        },
+        "logistic_regression_balanced_calibrated": {
+            "accuracy": 0.46578947368421053,
+            "balanced_accuracy": 0.4408662325328992,
+            "precision_macro": 0.4376510446075663,
+            "recall_macro": 0.4408662325328992,
+            "f1_macro": 0.4168538404154398,
+            "log_loss": 1.0437562875151136,
+            "brier_score": 0.6303165560945992,
+            "confusion_matrix": [
+                [
+                    102,
+                    16,
+                    50
+                ],
+                [
+                    40,
+                    16,
+                    52
+                ],
+                [
+                    33,
+                    12,
+                    59
+                ]
+            ],
+            "per_class": {
+                "0": {
+                    "label": "Vitória do mandante",
+                    "precision": 0.5828571428571429,
+                    "recall": 0.6071428571428571,
+                    "f1": 0.5947521865889213,
+                    "support": 168
+                },
+                "1": {
+                    "label": "Empate",
+                    "precision": 0.36363636363636365,
+                    "recall": 0.14814814814814814,
+                    "f1": 0.21052631578947367,
+                    "support": 108
+                },
+                "2": {
+                    "label": "Vitória do visitante",
+                    "precision": 0.36645962732919257,
+                    "recall": 0.5673076923076923,
+                    "f1": 0.44528301886792454,
+                    "support": 104
+                }
+            }
+        },
+        "random_forest_balanced_calibrated": {
+            "accuracy": 0.45263157894736844,
+            "balanced_accuracy": 0.41385158051824716,
+            "precision_macro": 0.40832632265504626,
+            "recall_macro": 0.41385158051824716,
+            "f1_macro": 0.3967354130699108,
+            "log_loss": 1.0406437035430034,
+            "brier_score": 0.6282152484481959,
+            "confusion_matrix": [
+                [
+                    111,
+                    18,
+                    39
+                ],
+                [
+                    49,
+                    16,
+                    43
+                ],
+                [
+                    44,
+                    15,
+                    45
+                ]
+            ],
+            "per_class": {
+                "0": {
+                    "label": "Vitória do mandante",
+                    "precision": 0.5441176470588235,
+                    "recall": 0.6607142857142857,
+                    "f1": 0.5967741935483871,
+                    "support": 168
+                },
+                "1": {
+                    "label": "Empate",
+                    "precision": 0.32653061224489793,
+                    "recall": 0.14814814814814814,
+                    "f1": 0.20382165605095542,
+                    "support": 108
+                },
+                "2": {
+                    "label": "Vitória do visitante",
+                    "precision": 0.3543307086614173,
+                    "recall": 0.4326923076923077,
+                    "f1": 0.38961038961038963,
+                    "support": 104
+                }
+            }
+        },
+        "xgboost_balanced_calibrated": {
+            "accuracy": 0.4473684210526316,
+            "balanced_accuracy": 0.42489146655813315,
+            "precision_macro": 0.4069849812240091,
+            "recall_macro": 0.42489146655813315,
+            "f1_macro": 0.39744327508677957,
+            "log_loss": 1.0520015004014471,
+            "brier_score": 0.6364068166759911,
+            "confusion_matrix": [
+                [
+                    97,
+                    17,
+                    54
+                ],
+                [
+                    40,
+                    13,
+                    55
+                ],
+                [
+                    26,
+                    18,
+                    60
+                ]
+            ],
+            "per_class": {
+                "0": {
+                    "label": "Vitória do mandante",
+                    "precision": 0.5950920245398773,
+                    "recall": 0.5773809523809523,
+                    "f1": 0.5861027190332326,
+                    "support": 168
+                },
+                "1": {
+                    "label": "Empate",
+                    "precision": 0.2708333333333333,
+                    "recall": 0.12037037037037036,
+                    "f1": 0.16666666666666666,
+                    "support": 108
+                },
+                "2": {
+                    "label": "Vitória do visitante",
+                    "precision": 0.35502958579881655,
+                    "recall": 0.5769230769230769,
+                    "f1": 0.43956043956043955,
+                    "support": 104
+                }
+            }
+        },
+        "ensemble_calibrated": {
+            "accuracy": 0.49473684210526314,
+            "balanced_accuracy": 0.4095272011938678,
+            "precision_macro": 0.6690070765148164,
+            "recall_macro": 0.4095272011938678,
+            "f1_macro": 0.3414777150793799,
+            "log_loss": 1.0202981491199454,
+            "brier_score": 0.6110738527679,
+            "confusion_matrix": [
+                [
+                    158,
+                    0,
+                    10
+                ],
+                [
+                    90,
+                    1,
+                    17
+                ],
+                [
+                    75,
+                    0,
+                    29
+                ]
+            ],
+            "per_class": {
+                "0": {
+                    "label": "Vitória do mandante",
+                    "precision": 0.4891640866873065,
+                    "recall": 0.9404761904761905,
+                    "f1": 0.6435845213849287,
+                    "support": 168
+                },
+                "1": {
+                    "label": "Empate",
+                    "precision": 1.0,
+                    "recall": 0.009259259259259259,
+                    "f1": 0.01834862385321101,
+                    "support": 108
+                },
+                "2": {
+                    "label": "Vitória do visitante",
+                    "precision": 0.5178571428571429,
+                    "recall": 0.27884615384615385,
+                    "f1": 0.3625,
+                    "support": 104
+                }
+            }
+        }
+    },
+    "ranking": [
+        "xgboost",
+        "xgboost_calibrated",
+        "ensemble",
+        "ensemble_calibrated",
+        "hybrid_lstm",
+        "hybrid_lstm_calibrated",
+        "logistic_without_h2h",
+        "logistic_regression",
+        "mlp",
+        "random_forest_calibrated",
+        "random_forest",
+        "elo_baseline",
+        "logistic_regression_balanced",
+        "random_forest_balanced_calibrated",
+        "lstm",
+        "decision_tree",
+        "logistic_regression_balanced_calibrated",
+        "random_forest_balanced",
+        "xgboost_balanced",
+        "xgboost_balanced_calibrated",
+        "dummy_prior",
+        "dummy_most_frequent"
+    ],
+    "selected_model": "xgboost",
+    "decision_policy": {
+        "draw_multiplier": 1.5,
+        "adjustment_candidates": [
+            {
+                "multiplier": 1.0,
+                "accuracy": 0.4723684210526316,
+                "f1_macro": 0.33548539889741474,
+                "draw_precision": 0.125,
+                "draw_recall": 0.004524886877828055,
+                "confusion_matrix": [
+                    [
+                        291,
+                        3,
+                        51
+                    ],
+                    [
+                        173,
+                        1,
+                        47
+                    ],
+                    [
+                        123,
+                        4,
+                        67
+                    ]
+                ]
+            },
+            {
+                "multiplier": 1.15,
+                "accuracy": 0.4710526315789474,
+                "f1_macro": 0.3545182515317291,
+                "draw_precision": 0.3,
+                "draw_recall": 0.04072398190045249,
+                "confusion_matrix": [
+                    [
+                        283,
+                        11,
+                        51
+                    ],
+                    [
+                        170,
+                        9,
+                        42
+                    ],
+                    [
+                        118,
+                        10,
+                        66
+                    ]
+                ]
+            },
+            {
+                "multiplier": 1.3,
+                "accuracy": 0.46710526315789475,
+                "f1_macro": 0.3803719131533701,
+                "draw_precision": 0.30864197530864196,
+                "draw_recall": 0.11312217194570136,
+                "confusion_matrix": [
+                    [
+                        269,
+                        34,
+                        42
+                    ],
+                    [
+                        163,
+                        25,
+                        33
+                    ],
+                    [
+                        111,
+                        22,
+                        61
+                    ]
+                ]
+            },
+            {
+                "multiplier": 1.5,
+                "accuracy": 0.45,
+                "f1_macro": 0.38280423280423276,
+                "draw_precision": 0.2875816993464052,
+                "draw_recall": 0.19909502262443438,
+                "confusion_matrix": [
+                    [
+                        249,
+                        62,
+                        34
+                    ],
+                    [
+                        148,
+                        44,
+                        29
+                    ],
+                    [
+                        98,
+                        47,
+                        49
+                    ]
+                ]
+            },
+            {
+                "multiplier": 1.75,
+                "accuracy": 0.4355263157894737,
+                "f1_macro": 0.3792682941414496,
+                "draw_precision": 0.2948207171314741,
+                "draw_recall": 0.334841628959276,
+                "confusion_matrix": [
+                    [
+                        223,
+                        97,
+                        25
+                    ],
+                    [
+                        125,
+                        74,
+                        22
+                    ],
+                    [
+                        80,
+                        80,
+                        34
+                    ]
+                ]
+            },
+            {
+                "multiplier": 2.0,
+                "accuracy": 0.4039473684210526,
+                "f1_macro": 0.3574176458791844,
+                "draw_precision": 0.2857142857142857,
+                "draw_recall": 0.4796380090497738,
+                "confusion_matrix": [
+                    [
+                        177,
+                        152,
+                        16
+                    ],
+                    [
+                        97,
+                        106,
+                        18
+                    ],
+                    [
+                        57,
+                        113,
+                        24
+                    ]
+                ]
+            }
+        ],
+        "default_selection_metrics": {
+            "accuracy": 0.49473684210526314,
+            "f1_macro": 0.35680447445153324,
+            "draw_precision": 0.6666666666666666,
+            "draw_recall": 0.018518518518518517,
+            "confusion_matrix": [
+                [
+                    150,
+                    1,
+                    17
+                ],
+                [
+                    76,
+                    2,
+                    30
+                ],
+                [
+                    68,
+                    0,
+                    36
+                ]
+            ]
+        },
+        "adjusted_selection_metrics": {
+            "accuracy": 0.4763157894736842,
+            "f1_macro": 0.3931709457507037,
+            "draw_precision": 0.296875,
+            "draw_recall": 0.17592592592592593,
+            "confusion_matrix": [
+                [
+                    136,
+                    20,
+                    12
+                ],
+                [
+                    67,
+                    19,
+                    22
+                ],
+                [
+                    53,
+                    25,
+                    26
+                ]
+            ]
+        },
+        "selected_policy_metrics": {
+            "accuracy": 0.4763157894736842,
+            "f1_macro": 0.3931709457507037,
+            "draw_precision": 0.296875,
+            "draw_recall": 0.17592592592592593,
+            "confusion_matrix": [
+                [
+                    136,
+                    20,
+                    12
+                ],
+                [
+                    67,
+                    19,
+                    22
+                ],
+                [
+                    53,
+                    25,
+                    26
+                ]
+            ]
+        }
+    },
+    "selected_validation_by_season": {
+        "2020": {
+            "accuracy": 0.4710526315789474,
+            "balanced_accuracy": 0.39216026865844483,
+            "precision_macro": 0.29722778333889444,
+            "recall_macro": 0.39216026865844483,
+            "f1_macro": 0.3270662242824984,
+            "log_loss": 1.0507343711116963,
+            "brier_score": 0.6351246617533479,
+            "confusion_matrix": [
+                [
+                    147,
+                    1,
+                    23
+                ],
+                [
+                    82,
+                    0,
+                    26
+                ],
+                [
+                    67,
+                    2,
+                    32
+                ]
+            ],
+            "per_class": {
+                "0": {
+                    "label": "Vitória do mandante",
+                    "precision": 0.4966216216216216,
+                    "recall": 0.8596491228070176,
+                    "f1": 0.6295503211991434,
+                    "support": 171
+                },
+                "1": {
+                    "label": "Empate",
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "support": 108
+                },
+                "2": {
+                    "label": "Vitória do visitante",
+                    "precision": 0.3950617283950617,
+                    "recall": 0.31683168316831684,
+                    "f1": 0.3516483516483517,
+                    "support": 101
+                }
+            }
+        },
+        "2021": {
+            "accuracy": 0.47368421052631576,
+            "balanced_accuracy": 0.404259950146727,
+            "precision_macro": 0.370504009163803,
+            "recall_macro": 0.404259950146727,
+            "f1_macro": 0.3439280724135836,
+            "log_loss": 1.0410990288568414,
+            "brier_score": 0.6293714686486912,
+            "confusion_matrix": [
+                [
+                    144,
+                    2,
+                    28
+                ],
+                [
+                    91,
+                    1,
+                    21
+                ],
+                [
+                    56,
+                    2,
+                    35
+                ]
+            ],
+            "per_class": {
+                "0": {
+                    "label": "Vitória do mandante",
+                    "precision": 0.4948453608247423,
+                    "recall": 0.8275862068965517,
+                    "f1": 0.6193548387096774,
+                    "support": 174
+                },
+                "1": {
+                    "label": "Empate",
+                    "precision": 0.2,
+                    "recall": 0.008849557522123894,
+                    "f1": 0.01694915254237288,
+                    "support": 113
+                },
+                "2": {
+                    "label": "Vitória do visitante",
+                    "precision": 0.4166666666666667,
+                    "recall": 0.3763440860215054,
+                    "f1": 0.3954802259887006,
+                    "support": 93
+                }
+            }
+        },
+        "2022": {
+            "accuracy": 0.49473684210526314,
+            "balanced_accuracy": 0.4191765025098359,
+            "precision_macro": 0.5368685626861186,
+            "recall_macro": 0.4191765025098359,
+            "f1_macro": 0.35680447445153324,
+            "log_loss": 1.0182400761620398,
+            "brier_score": 0.6111875490725961,
+            "confusion_matrix": [
+                [
+                    150,
+                    1,
+                    17
+                ],
+                [
+                    76,
+                    2,
+                    30
+                ],
+                [
+                    68,
+                    0,
+                    36
+                ]
+            ],
+            "per_class": {
+                "0": {
+                    "label": "Vitória do mandante",
+                    "precision": 0.5102040816326531,
+                    "recall": 0.8928571428571429,
+                    "f1": 0.6493506493506493,
+                    "support": 168
+                },
+                "1": {
+                    "label": "Empate",
+                    "precision": 0.6666666666666666,
+                    "recall": 0.018518518518518517,
+                    "f1": 0.036036036036036036,
+                    "support": 108
+                },
+                "2": {
+                    "label": "Vitória do visitante",
+                    "precision": 0.43373493975903615,
+                    "recall": 0.34615384615384615,
+                    "f1": 0.3850267379679144,
+                    "support": 104
+                }
+            }
+        }
+    },
+    "feature_importance": {
+        "model": "random_forest",
+        "season": 2022,
+        "groups": {
+            "elo": {
+                "columns": [
+                    "home_elo",
+                    "away_elo",
+                    "elo_diff"
+                ],
+                "feature_count": 3,
+                "mean_log_loss_increase": 0.02301840465209411,
+                "std": 0.00237707390562966
+            },
+            "season": {
+                "columns": [
+                    "home_season_matches",
+                    "home_season_points",
+                    "home_season_points_per_game",
+                    "home_season_goal_difference_per_game",
+                    "home_season_win_rate",
+                    "home_season_position",
+                    "home_season_position_relative",
+                    "away_season_matches",
+                    "away_season_points",
+                    "away_season_points_per_game",
+                    "away_season_goal_difference_per_game",
+                    "away_season_win_rate",
+                    "away_season_position",
+                    "away_season_position_relative",
+                    "season_points_per_game_diff",
+                    "season_position_relative_diff"
+                ],
+                "feature_count": 16,
+                "mean_log_loss_increase": 0.011693349901412317,
+                "std": 0.005812987616774202
+            },
+            "history": {
+                "columns": [
+                    "home_history_matches",
+                    "away_history_matches"
+                ],
+                "feature_count": 2,
+                "mean_log_loss_increase": 0.0044443315290239776,
+                "std": 0.0009864056475460165
+            },
+            "recent_form": {
+                "columns": [
+                    "home_last_3_matches",
+                    "home_last_3_avg_goals_for",
+                    "home_last_3_avg_goals_against",
+                    "home_last_3_win_rate",
+                    "home_last_3_draw_rate",
+                    "home_last_3_loss_rate",
+                    "home_last_3_points_rate",
+                    "home_last_5_matches",
+                    "home_last_5_avg_goals_for",
+                    "home_last_5_avg_goals_against",
+                    "home_last_5_win_rate",
+                    "home_last_5_draw_rate",
+                    "home_last_5_loss_rate",
+                    "home_last_5_points_rate",
+                    "home_last_10_matches",
+                    "home_last_10_avg_goals_for",
+                    "home_last_10_avg_goals_against",
+                    "home_last_10_win_rate",
+                    "home_last_10_draw_rate",
+                    "home_last_10_loss_rate",
+                    "home_last_10_points_rate",
+                    "away_last_3_matches",
+                    "away_last_3_avg_goals_for",
+                    "away_last_3_avg_goals_against",
+                    "away_last_3_win_rate",
+                    "away_last_3_draw_rate",
+                    "away_last_3_loss_rate",
+                    "away_last_3_points_rate",
+                    "away_last_5_matches",
+                    "away_last_5_avg_goals_for",
+                    "away_last_5_avg_goals_against",
+                    "away_last_5_win_rate",
+                    "away_last_5_draw_rate",
+                    "away_last_5_loss_rate",
+                    "away_last_5_points_rate",
+                    "away_last_10_matches",
+                    "away_last_10_avg_goals_for",
+                    "away_last_10_avg_goals_against",
+                    "away_last_10_win_rate",
+                    "away_last_10_draw_rate",
+                    "away_last_10_loss_rate",
+                    "away_last_10_points_rate",
+                    "recent_points_rate_diff"
+                ],
+                "feature_count": 43,
+                "mean_log_loss_increase": 0.0022536669814866204,
+                "std": 0.0016908120906355606
+            },
+            "calendar": {
+                "columns": [
+                    "home_days_since_last_match",
+                    "away_days_since_last_match",
+                    "rest_days_diff"
+                ],
+                "feature_count": 3,
+                "mean_log_loss_increase": 0.000617494144774818,
+                "std": 0.0006698531009025134
+            },
+            "venue": {
+                "columns": [
+                    "home_venue_last_5_matches",
+                    "home_venue_last_5_avg_goals_for",
+                    "home_venue_last_5_avg_goals_against",
+                    "home_venue_last_5_win_rate",
+                    "home_venue_last_5_draw_rate",
+                    "home_venue_last_5_loss_rate",
+                    "home_venue_last_5_points_rate",
+                    "away_venue_last_5_matches",
+                    "away_venue_last_5_avg_goals_for",
+                    "away_venue_last_5_avg_goals_against",
+                    "away_venue_last_5_win_rate",
+                    "away_venue_last_5_draw_rate",
+                    "away_venue_last_5_loss_rate",
+                    "away_venue_last_5_points_rate"
+                ],
+                "feature_count": 14,
+                "mean_log_loss_increase": 0.0006117211357461461,
+                "std": 0.00073065797387481
+            },
+            "head_to_head": {
+                "columns": [
+                    "home_h2h_last_5_matches",
+                    "home_h2h_last_5_avg_goals_for",
+                    "home_h2h_last_5_avg_goals_against",
+                    "home_h2h_last_5_win_rate",
+                    "home_h2h_last_5_draw_rate",
+                    "home_h2h_last_5_loss_rate",
+                    "home_h2h_last_5_points_rate",
+                    "away_h2h_last_5_matches",
+                    "away_h2h_last_5_avg_goals_for",
+                    "away_h2h_last_5_avg_goals_against",
+                    "away_h2h_last_5_win_rate",
+                    "away_h2h_last_5_draw_rate",
+                    "away_h2h_last_5_loss_rate",
+                    "away_h2h_last_5_points_rate"
+                ],
+                "feature_count": 14,
+                "mean_log_loss_increase": 0.00045204127943088146,
+                "std": 0.002047754795256645
+            }
+        }
+    },
+    "limitations": [
+        "Os modelos originais já utilizaram a validação completa.",
+        "A seleção de 2022 não representa avaliação independente.",
+        "O ajuste da decisão não modifica as probabilidades.",
+        "A importância por permutação não demonstra causalidade."
+    ]
+}
