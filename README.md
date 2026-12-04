@@ -296,6 +296,77 @@ O modelo selecionado é identificado no relatório de seleção.
 
 Os resultados do teste não alteram essa escolha.
 
+### Principais resultados do teste final
+
+O XGBoost foi selecionado pelo menor Log Loss na temporada
+de 2022, antes do acesso ao conjunto de teste.
+
+A avaliação final considerou 1140 partidas das temporadas
+de 2023 a 2025.
+
+| Modelo | Accuracy | F1 Macro | Log Loss |
+| --- | ---: | ---: | ---: |
+| Dummy prior | 0,4816 | 0,2167 | 1,0534 |
+| Baseline Elo | 0,4991 | 0,3079 | 1,0213 |
+| XGBoost selecionado | 0,4965 | 0,3512 | 1,0246 |
+
+O XGBoost apresentou uma redução de aproximadamente 2,73%
+no Log Loss em relação ao Dummy prior.
+
+Entretanto, o baseline baseado exclusivamente na diferença
+de Elo apresentou um Log Loss ligeiramente inferior ao
+XGBoost no teste final.
+
+O XGBoost foi preservado como modelo selecionado, respeitando
+a decisão registrada antes da abertura do conjunto de teste.
+
+As diferenças observadas não foram submetidas a testes
+formais de significância estatística.
+
+### Política de decisão
+
+O multiplicador de empate selecionado na validação foi 1,5.
+
+| Indicador | Original | Ajustado |
+| --- | ---: | ---: |
+| Accuracy | 49,65% | 48,16% |
+| F1 Macro | 0,3512 | 0,4086 |
+| Precisão de empates | 33,33% | 31,78% |
+| Recall de empates | 2,01% | 27,52% |
+| Empates acertados | 6 | 82 |
+| Log Loss | 1,0246 | 1,0246 |
+
+A política alternativa melhorou o F1 Macro e a identificação
+de empates, com uma redução na acurácia geral.
+
+As probabilidades originais permanecem inalteradas.
+
+### Desempenho por temporada
+
+Resultados do XGBoost utilizando a política padrão:
+
+| Temporada | Accuracy | F1 Macro | Log Loss |
+| --- | ---: | ---: | ---: |
+| 2023 | 46,05% | 0,3257 | 1,0442 |
+| 2024 | 50,26% | 0,3548 | 1,0256 |
+| 2025 | 52,63% | 0,3721 | 1,0040 |
+
+O desempenho apresentou melhora nas temporadas avaliadas,
+mas isso não garante uma evolução semelhante em períodos
+futuros.
+
+### Conclusões experimentais
+
+- Os modelos aprenderam informações úteis em relação ao Dummy prior.
+- Modelos mais complexos não garantem melhores resultados.
+- O baseline Elo apresentou desempenho probabilístico competitivo.
+- As redes neurais experimentadas não superaram os melhores
+  classificadores tradicionais em Log Loss.
+- A política alternativa melhorou o equilíbrio entre as classes.
+- Os resultados indicam a necessidade de investigar novas fontes
+  de dados e características esportivas.
+- O conjunto de teste não foi utilizado para novos ajustes.
+
 ### Métricas
 
 - Accuracy.
