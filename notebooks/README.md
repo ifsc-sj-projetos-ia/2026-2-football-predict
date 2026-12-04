@@ -1,108 +1,102 @@
 # Notebooks
 
-Este diretório contém os notebooks utilizados para análise
-exploratória, preparação dos dados, treinamento e experimentação.
+Os notebooks documentam as análises e os experimentos
+realizados no FootballPredict AI.
+
+As funcionalidades reutilizáveis permanecem no pacote
+football_predict, dentro de src/.
 
 ## Notebooks do projeto
 
-| Notebook | Finalidade | Status |
-| --- | --- | --- |
-| `01_data_exploration.ipynb` | Exploração inicial do dataset. | Implementado |
-| `02_data_preprocessing.ipynb` | Preparação e análise dos dados limpos. | Implementado |
-| `03_feature_engineering.ipynb` | Construção das características. | Implementado |
-| `04_machine_learning.ipynb` | Experimentos com modelos tradicionais. | Implementado |
-| `05_deep_learning.ipynb` | Experimentos com redes neurais. | Implementado |
-| `06_model_evaluation.ipynb` | Comparação e avaliação final. | Planejado |
+| Notebook | Finalidade |
+| --- | --- |
+| 01_data_exploration.ipynb | Exploração dos dados originais. |
+| 02_data_preprocessing.ipynb | Preparação e análise dos dados limpos. |
+| 03_feature_engineering.ipynb | Construção das características históricas. |
+| 04_machine_learning.ipynb | Treinamento dos classificadores tradicionais. |
+| 05_deep_learning.ipynb | Experimentos com redes neurais. |
+| 06_model_evaluation.ipynb | Comparação e avaliação final dos modelos. |
 
 ## Execução local
 
-Ative o ambiente virtual:
+Ativar o ambiente virtual:
 
 ```bash
 source .venv/bin/activate
 ```
 
-Instale as dependências:
+Instalar as dependências:
 
 ```bash
 python -m pip install -r requirements-dev.txt
 python -m pip install -r requirements-deep-learning.txt
 ```
 
-Execute:
+Executar:
 
 ```bash
 jupyter lab
 ```
 
-## Ordem de execução
+## Ordem original dos experimentos
 
-1. `01_data_exploration.ipynb`
-2. `02_data_preprocessing.ipynb`
-3. `03_feature_engineering.ipynb`
-4. `04_machine_learning.ipynb`
-5. `05_deep_learning.ipynb`
+1. 01_data_exploration.ipynb
+2. 02_data_preprocessing.ipynb
+3. 03_feature_engineering.ipynb
+4. 04_machine_learning.ipynb
+5. 05_deep_learning.ipynb
+6. 06_model_evaluation.ipynb
 
-O primeiro notebook realiza a inspeção dos dados originais.
+Os notebooks anteriores podem realizar processamento
+de dados ou treinamento de modelos.
 
-O segundo executa a limpeza, validação e geração dos
-relatórios exploratórios.
-
-O terceiro constrói as características históricas,
-os conjuntos tabulares e as entradas sequenciais.
-
-O quarto realiza o treinamento dos classificadores
-tradicionais e a análise das métricas.
-
-O quinto realiza experimentos com redes neurais e compara
-seus resultados com os modelos tradicionais.
+Após a avaliação final, novas execuções de treinamento
+devem utilizar diretórios separados para evitar modificar
+os artefatos associados à seleção congelada.
 
 ## Dataset utilizado
 
 Campeonato Brasileiro Série A, temporadas de 2006 a 2025.
 
-Fonte: https://github.com/williamorim/brasileirao
+Fonte:
 
-Os arquivos são gerados pelos módulos de coleta,
-preparação e engenharia de características.
+https://github.com/williamorim/brasileirao
 
-## Modelos tradicionais
+## Relatórios
 
-- Dummy Classifier most frequent.
-- Dummy Classifier prior.
-- Regressão Logística.
-- Árvore de Decisão.
-- Random Forest.
-- XGBoost.
+- [Auditoria dos dados](../reports/data_audit.json)
+- [Auditoria das características](../reports/features_audit.json)
+- [Machine Learning](../reports/ml/validation_results.json)
+- [Deep Learning](../reports/dl/validation_results.json)
+- [Seleção dos modelos](../reports/evaluation/selection.json)
+- [Avaliação final](../reports/evaluation/test_results.json)
 
-[Resultados de validação](../reports/ml/validation_results.json)
+## Notebook de avaliação final
 
-## Redes neurais
+O notebook 06_model_evaluation.ipynb utiliza exclusivamente
+os relatórios já produzidos.
 
-- Multilayer Perceptron.
-- Long Short-Term Memory.
-- LSTM híbrida.
+Não realiza novos treinamentos ou seleção de modelos.
 
-O notebook permite repetir o treinamento ou reutilizar
-o relatório existente.
+As saídas relevantes são preservadas para permitir
+a consulta dos resultados diretamente pelo GitHub.
 
-[Resultados de validação](../reports/dl/validation_results.json)
+Os gráficos também são armazenados em:
+
+`reports/evaluation/figures/`
 
 ## Prevenção de vazamento
 
-As análises utilizadas para orientar a modelagem devem
-considerar os dados de treinamento e validação.
-
-O conjunto de teste permanece reservado para a avaliação final.
-
-As características representam somente informações anteriores
-à data de cada previsão.
-
 Os normalizadores são ajustados exclusivamente sobre
-o conjunto de treinamento.
+os dados de treinamento.
 
-Os identificadores SHA-256 são utilizados para verificar
-a equivalência dos dados durante as comparações.
+A validação é utilizada para desenvolvimento e seleção.
+
+O conjunto de teste é acessado somente após congelar
+os candidatos e as estratégias selecionadas.
+
+Os resultados do teste não devem orientar novos ajustes
+dos modelos avaliados.
 
 ## TensorBoard
 
@@ -110,26 +104,20 @@ a equivalência dos dados durante as comparações.
 python -m tensorboard.main --logdir logs/tensorboard
 ```
 
-Os logs são gerados durante os experimentos de Deep Learning.
+Os logs são produzidos durante o treinamento das redes neurais.
 
 ## Google Colab
 
-Os notebooks poderão ser adaptados para execução no Google Colab.
-
-Para isso, será necessário clonar o repositório e instalar
-o pacote football_predict e suas dependências compatíveis.
+Os notebooks podem ser adaptados para execução no Colab,
+mediante instalação das dependências e do pacote do projeto.
 
 ## Boas práticas
 
+- Documentar as etapas dos experimentos.
+- Preservar a separação cronológica dos dados.
 - Utilizar sementes aleatórias controladas.
-- Documentar os experimentos realizados.
-- Registrar as métricas obtidas.
-- Evitar caminhos absolutos específicos de um computador.
-- Manter os notebooks executáveis do início ao fim.
-- Evitar o uso de informações futuras nas previsões.
-- Reutilizar as funcionalidades do pacote principal.
-- Limpar saídas excessivamente grandes antes dos commits.
+- Evitar duplicar funcionalidades do pacote principal.
+- Registrar os resultados reais dos modelos.
+- Evitar caminhos absolutos.
 - Executar Ruff antes de versionar os notebooks.
-
-Funcionalidades reutilizáveis devem ser implementadas
-preferencialmente no pacote `football_predict`, dentro de `src/`.
+- Preservar a avaliação final.
