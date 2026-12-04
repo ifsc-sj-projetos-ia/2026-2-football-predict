@@ -1,0 +1,1509 @@
+{
+    "schema_version": 1,
+    "test_used": true,
+    "selection_sha256": "a6b7cb12542339122b226e3cf76ad935db55ad696eee224b4e53609c42f8dd78",
+    "selected_model": "xgboost",
+    "selection_ranking": [
+        "xgboost",
+        "xgboost_calibrated",
+        "ensemble",
+        "ensemble_calibrated",
+        "hybrid_lstm",
+        "hybrid_lstm_calibrated",
+        "logistic_without_h2h",
+        "logistic_regression",
+        "mlp",
+        "random_forest_calibrated",
+        "random_forest",
+        "elo_baseline",
+        "logistic_regression_balanced",
+        "random_forest_balanced_calibrated",
+        "lstm",
+        "decision_tree",
+        "logistic_regression_balanced_calibrated",
+        "random_forest_balanced",
+        "xgboost_balanced",
+        "xgboost_balanced_calibrated",
+        "dummy_prior",
+        "dummy_most_frequent"
+    ],
+    "class_ids": [
+        0,
+        1,
+        2
+    ],
+    "data": {
+        "test": {
+            "matches": 1140,
+            "sha256": "366099aaf9df926b164aa7b4c2d9c7afd73bc163d0d64c7069d746bbad31d89a",
+            "first_season": 2023,
+            "last_season": 2025,
+            "first_date": "2023-04-15",
+            "last_date": "2025-12-07",
+            "sequence_sha256": "4d4f4447ba1c9e5e440482548c80ebc3e79b8b5b8da074095222278095c3e687"
+        }
+    },
+    "test_metrics": {
+        "dummy_most_frequent": {
+            "accuracy": 0.48157894736842105,
+            "balanced_accuracy": 0.3333333333333333,
+            "precision_macro": 0.16052631578947368,
+            "recall_macro": 0.3333333333333333,
+            "f1_macro": 0.216696269982238,
+            "log_loss": 18.68578873067389,
+            "brier_score": 1.0368421052631578,
+            "confusion_matrix": [
+                [
+                    549,
+                    0,
+                    0
+                ],
+                [
+                    298,
+                    0,
+                    0
+                ],
+                [
+                    293,
+                    0,
+                    0
+                ]
+            ],
+            "per_class": {
+                "0": {
+                    "label": "Vitória do mandante",
+                    "precision": 0.48157894736842105,
+                    "recall": 1.0,
+                    "f1": 0.650088809946714,
+                    "support": 549
+                },
+                "1": {
+                    "label": "Empate",
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "support": 298
+                },
+                "2": {
+                    "label": "Vitória do visitante",
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "support": 293
+                }
+            }
+        },
+        "dummy_prior": {
+            "accuracy": 0.48157894736842105,
+            "balanced_accuracy": 0.3333333333333333,
+            "precision_macro": 0.16052631578947368,
+            "recall_macro": 0.3333333333333333,
+            "f1_macro": 0.216696269982238,
+            "log_loss": 1.0533712843251095,
+            "brier_score": 0.6346641299192145,
+            "confusion_matrix": [
+                [
+                    549,
+                    0,
+                    0
+                ],
+                [
+                    298,
+                    0,
+                    0
+                ],
+                [
+                    293,
+                    0,
+                    0
+                ]
+            ],
+            "per_class": {
+                "0": {
+                    "label": "Vitória do mandante",
+                    "precision": 0.48157894736842105,
+                    "recall": 1.0,
+                    "f1": 0.650088809946714,
+                    "support": 549
+                },
+                "1": {
+                    "label": "Empate",
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "support": 298
+                },
+                "2": {
+                    "label": "Vitória do visitante",
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "support": 293
+                }
+            }
+        },
+        "logistic_regression": {
+            "accuracy": 0.4903508771929825,
+            "balanced_accuracy": 0.39383567287848686,
+            "precision_macro": 0.4558054462074314,
+            "recall_macro": 0.39383567287848686,
+            "f1_macro": 0.35152335587118194,
+            "log_loss": 1.0336209054887946,
+            "brier_score": 0.6201640836573982,
+            "confusion_matrix": [
+                [
+                    456,
+                    9,
+                    84
+                ],
+                [
+                    228,
+                    11,
+                    59
+                ],
+                [
+                    197,
+                    4,
+                    92
+                ]
+            ],
+            "per_class": {
+                "0": {
+                    "label": "Vitória do mandante",
+                    "precision": 0.5175936435868331,
+                    "recall": 0.8306010928961749,
+                    "f1": 0.6377622377622377,
+                    "support": 549
+                },
+                "1": {
+                    "label": "Empate",
+                    "precision": 0.4583333333333333,
+                    "recall": 0.03691275167785235,
+                    "f1": 0.06832298136645963,
+                    "support": 298
+                },
+                "2": {
+                    "label": "Vitória do visitante",
+                    "precision": 0.39148936170212767,
+                    "recall": 0.31399317406143346,
+                    "f1": 0.3484848484848485,
+                    "support": 293
+                }
+            }
+        },
+        "decision_tree": {
+            "accuracy": 0.49122807017543857,
+            "balanced_accuracy": 0.37850899263993965,
+            "precision_macro": 0.40963979981862825,
+            "recall_macro": 0.37850899263993965,
+            "f1_macro": 0.33311082361587047,
+            "log_loss": 1.0308858885969974,
+            "brier_score": 0.6181537053913642,
+            "confusion_matrix": [
+                [
+                    487,
+                    22,
+                    40
+                ],
+                [
+                    249,
+                    12,
+                    37
+                ],
+                [
+                    223,
+                    9,
+                    61
+                ]
+            ],
+            "per_class": {
+                "0": {
+                    "label": "Vitória do mandante",
+                    "precision": 0.5078206465067779,
+                    "recall": 0.8870673952641166,
+                    "f1": 0.6458885941644562,
+                    "support": 549
+                },
+                "1": {
+                    "label": "Empate",
+                    "precision": 0.27906976744186046,
+                    "recall": 0.040268456375838924,
+                    "f1": 0.07038123167155426,
+                    "support": 298
+                },
+                "2": {
+                    "label": "Vitória do visitante",
+                    "precision": 0.4420289855072464,
+                    "recall": 0.20819112627986347,
+                    "f1": 0.28306264501160094,
+                    "support": 293
+                }
+            }
+        },
+        "random_forest": {
+            "accuracy": 0.4868421052631579,
+            "balanced_accuracy": 0.35868831152557457,
+            "precision_macro": 0.40568393722237667,
+            "recall_macro": 0.35868831152557457,
+            "f1_macro": 0.2869792681695254,
+            "log_loss": 1.0221126436220969,
+            "brier_score": 0.6124739814817236,
+            "confusion_matrix": [
+                [
+                    514,
+                    2,
+                    33
+                ],
+                [
+                    267,
+                    2,
+                    29
+                ],
+                [
+                    252,
+                    2,
+                    39
+                ]
+            ],
+            "per_class": {
+                "0": {
+                    "label": "Vitória do mandante",
+                    "precision": 0.4975798644724105,
+                    "recall": 0.936247723132969,
+                    "f1": 0.649810366624526,
+                    "support": 549
+                },
+                "1": {
+                    "label": "Empate",
+                    "precision": 0.3333333333333333,
+                    "recall": 0.006711409395973154,
+                    "f1": 0.013157894736842105,
+                    "support": 298
+                },
+                "2": {
+                    "label": "Vitória do visitante",
+                    "precision": 0.38613861386138615,
+                    "recall": 0.13310580204778158,
+                    "f1": 0.19796954314720813,
+                    "support": 293
+                }
+            }
+        },
+        "xgboost": {
+            "accuracy": 0.4964912280701754,
+            "balanced_accuracy": 0.39977274130360957,
+            "precision_macro": 0.41995609855513516,
+            "recall_macro": 0.39977274130360957,
+            "f1_macro": 0.3511696887704984,
+            "log_loss": 1.0245716954582358,
+            "brier_score": 0.6137114410222575,
+            "confusion_matrix": [
+                [
+                    460,
+                    6,
+                    83
+                ],
+                [
+                    224,
+                    6,
+                    68
+                ],
+                [
+                    187,
+                    6,
+                    100
+                ]
+            ],
+            "per_class": {
+                "0": {
+                    "label": "Vitória do mandante",
+                    "precision": 0.5281285878300803,
+                    "recall": 0.8378870673952641,
+                    "f1": 0.647887323943662,
+                    "support": 549
+                },
+                "1": {
+                    "label": "Empate",
+                    "precision": 0.3333333333333333,
+                    "recall": 0.020134228187919462,
+                    "f1": 0.0379746835443038,
+                    "support": 298
+                },
+                "2": {
+                    "label": "Vitória do visitante",
+                    "precision": 0.398406374501992,
+                    "recall": 0.3412969283276451,
+                    "f1": 0.36764705882352944,
+                    "support": 293
+                }
+            }
+        },
+        "mlp": {
+            "accuracy": 0.49298245614035086,
+            "balanced_accuracy": 0.37655945860120954,
+            "precision_macro": 0.4289275812484925,
+            "recall_macro": 0.37655945860120954,
+            "f1_macro": 0.3256957907953553,
+            "log_loss": 1.0327140903381442,
+            "brier_score": 0.6193686355366703,
+            "confusion_matrix": [
+                [
+                    495,
+                    12,
+                    42
+                ],
+                [
+                    244,
+                    11,
+                    43
+                ],
+                [
+                    231,
+                    6,
+                    56
+                ]
+            ],
+            "per_class": {
+                "0": {
+                    "label": "Vitória do mandante",
+                    "precision": 0.5103092783505154,
+                    "recall": 0.9016393442622951,
+                    "f1": 0.65174456879526,
+                    "support": 549
+                },
+                "1": {
+                    "label": "Empate",
+                    "precision": 0.3793103448275862,
+                    "recall": 0.03691275167785235,
+                    "f1": 0.0672782874617737,
+                    "support": 298
+                },
+                "2": {
+                    "label": "Vitória do visitante",
+                    "precision": 0.3971631205673759,
+                    "recall": 0.19112627986348124,
+                    "f1": 0.25806451612903225,
+                    "support": 293
+                }
+            }
+        },
+        "lstm": {
+            "accuracy": 0.47543859649122805,
+            "balanced_accuracy": 0.33385760851771035,
+            "precision_macro": 0.2543889391199518,
+            "recall_macro": 0.33385760851771035,
+            "f1_macro": 0.2331644589046402,
+            "log_loss": 1.0327665952089795,
+            "brier_score": 0.6203918405987431,
+            "confusion_matrix": [
+                [
+                    533,
+                    1,
+                    15
+                ],
+                [
+                    290,
+                    0,
+                    8
+                ],
+                [
+                    283,
+                    1,
+                    9
+                ]
+            ],
+            "per_class": {
+                "0": {
+                    "label": "Vitória do mandante",
+                    "precision": 0.4819168173598553,
+                    "recall": 0.970856102003643,
+                    "f1": 0.6441087613293052,
+                    "support": 549
+                },
+                "1": {
+                    "label": "Empate",
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "support": 298
+                },
+                "2": {
+                    "label": "Vitória do visitante",
+                    "precision": 0.28125,
+                    "recall": 0.030716723549488054,
+                    "f1": 0.055384615384615386,
+                    "support": 293
+                }
+            }
+        },
+        "hybrid_lstm": {
+            "accuracy": 0.4728070175438597,
+            "balanced_accuracy": 0.3611749922419873,
+            "precision_macro": 0.33648005741028997,
+            "recall_macro": 0.3611749922419873,
+            "f1_macro": 0.30313578746737385,
+            "log_loss": 1.0348113499977476,
+            "brier_score": 0.621294561780448,
+            "confusion_matrix": [
+                [
+                    475,
+                    5,
+                    69
+                ],
+                [
+                    245,
+                    2,
+                    51
+                ],
+                [
+                    226,
+                    5,
+                    62
+                ]
+            ],
+            "per_class": {
+                "0": {
+                    "label": "Vitória do mandante",
+                    "precision": 0.5021141649048626,
+                    "recall": 0.8652094717668488,
+                    "f1": 0.6354515050167224,
+                    "support": 549
+                },
+                "1": {
+                    "label": "Empate",
+                    "precision": 0.16666666666666666,
+                    "recall": 0.006711409395973154,
+                    "f1": 0.012903225806451613,
+                    "support": 298
+                },
+                "2": {
+                    "label": "Vitória do visitante",
+                    "precision": 0.34065934065934067,
+                    "recall": 0.21160409556313994,
+                    "f1": 0.26105263157894737,
+                    "support": 293
+                }
+            }
+        },
+        "elo_baseline": {
+            "accuracy": 0.49912280701754386,
+            "balanced_accuracy": 0.37518416979055935,
+            "precision_macro": 0.31678720140258604,
+            "recall_macro": 0.37518416979055935,
+            "f1_macro": 0.3079110150145748,
+            "log_loss": 1.0212630177590711,
+            "brier_score": 0.6119891861513854,
+            "confusion_matrix": [
+                [
+                    513,
+                    0,
+                    36
+                ],
+                [
+                    264,
+                    0,
+                    34
+                ],
+                [
+                    237,
+                    0,
+                    56
+                ]
+            ],
+            "per_class": {
+                "0": {
+                    "label": "Vitória do mandante",
+                    "precision": 0.5059171597633136,
+                    "recall": 0.9344262295081968,
+                    "f1": 0.6564299424184261,
+                    "support": 549
+                },
+                "1": {
+                    "label": "Empate",
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "support": 298
+                },
+                "2": {
+                    "label": "Vitória do visitante",
+                    "precision": 0.4444444444444444,
+                    "recall": 0.19112627986348124,
+                    "f1": 0.26730310262529833,
+                    "support": 293
+                }
+            }
+        },
+        "logistic_without_h2h": {
+            "accuracy": 0.4807017543859649,
+            "balanced_accuracy": 0.3898474987420219,
+            "precision_macro": 0.4517298325639934,
+            "recall_macro": 0.3898474987420219,
+            "f1_macro": 0.34550897192738267,
+            "log_loss": 1.034484572057242,
+            "brier_score": 0.6210445769142722,
+            "confusion_matrix": [
+                [
+                    440,
+                    7,
+                    102
+                ],
+                [
+                    217,
+                    9,
+                    72
+                ],
+                [
+                    191,
+                    3,
+                    99
+                ]
+            ],
+            "per_class": {
+                "0": {
+                    "label": "Vitória do mandante",
+                    "precision": 0.5188679245283019,
+                    "recall": 0.8014571948998178,
+                    "f1": 0.6299212598425197,
+                    "support": 549
+                },
+                "1": {
+                    "label": "Empate",
+                    "precision": 0.47368421052631576,
+                    "recall": 0.030201342281879196,
+                    "f1": 0.056782334384858045,
+                    "support": 298
+                },
+                "2": {
+                    "label": "Vitória do visitante",
+                    "precision": 0.3626373626373626,
+                    "recall": 0.3378839590443686,
+                    "f1": 0.3498233215547703,
+                    "support": 293
+                }
+            }
+        },
+        "logistic_regression_balanced": {
+            "accuracy": 0.4535087719298246,
+            "balanced_accuracy": 0.43339040460284045,
+            "precision_macro": 0.42802241331653096,
+            "recall_macro": 0.43339040460284045,
+            "f1_macro": 0.4085063781959772,
+            "log_loss": 1.0831624866228184,
+            "brier_score": 0.6531287188999425,
+            "confusion_matrix": [
+                [
+                    290,
+                    67,
+                    192
+                ],
+                [
+                    115,
+                    49,
+                    134
+                ],
+                [
+                    88,
+                    27,
+                    178
+                ]
+            ],
+            "per_class": {
+                "0": {
+                    "label": "Vitória do mandante",
+                    "precision": 0.5882352941176471,
+                    "recall": 0.5282331511839709,
+                    "f1": 0.5566218809980806,
+                    "support": 549
+                },
+                "1": {
+                    "label": "Empate",
+                    "precision": 0.34265734265734266,
+                    "recall": 0.1644295302013423,
+                    "f1": 0.2222222222222222,
+                    "support": 298
+                },
+                "2": {
+                    "label": "Vitória do visitante",
+                    "precision": 0.3531746031746032,
+                    "recall": 0.6075085324232082,
+                    "f1": 0.4466750313676286,
+                    "support": 293
+                }
+            }
+        },
+        "random_forest_balanced": {
+            "accuracy": 0.4649122807017544,
+            "balanced_accuracy": 0.4254069634486723,
+            "precision_macro": 0.4196921005375656,
+            "recall_macro": 0.4254069634486723,
+            "f1_macro": 0.4088057596493218,
+            "log_loss": 1.052696841663869,
+            "brier_score": 0.6342317758154091,
+            "confusion_matrix": [
+                [
+                    333,
+                    64,
+                    152
+                ],
+                [
+                    145,
+                    47,
+                    106
+                ],
+                [
+                    109,
+                    34,
+                    150
+                ]
+            ],
+            "per_class": {
+                "0": {
+                    "label": "Vitória do mandante",
+                    "precision": 0.5672913117546848,
+                    "recall": 0.6065573770491803,
+                    "f1": 0.5862676056338029,
+                    "support": 549
+                },
+                "1": {
+                    "label": "Empate",
+                    "precision": 0.32413793103448274,
+                    "recall": 0.15771812080536912,
+                    "f1": 0.21218961625282168,
+                    "support": 298
+                },
+                "2": {
+                    "label": "Vitória do visitante",
+                    "precision": 0.36764705882352944,
+                    "recall": 0.5119453924914675,
+                    "f1": 0.42796005706134094,
+                    "support": 293
+                }
+            }
+        },
+        "xgboost_balanced": {
+            "accuracy": 0.4342105263157895,
+            "balanced_accuracy": 0.41857492639501565,
+            "precision_macro": 0.41277340178683275,
+            "recall_macro": 0.41857492639501565,
+            "f1_macro": 0.38847069268916806,
+            "log_loss": 1.0790690143362367,
+            "brier_score": 0.6510363690609094,
+            "confusion_matrix": [
+                [
+                    271,
+                    61,
+                    217
+                ],
+                [
+                    107,
+                    42,
+                    149
+                ],
+                [
+                    81,
+                    30,
+                    182
+                ]
+            ],
+            "per_class": {
+                "0": {
+                    "label": "Vitória do mandante",
+                    "precision": 0.5904139433551199,
+                    "recall": 0.4936247723132969,
+                    "f1": 0.5376984126984127,
+                    "support": 549
+                },
+                "1": {
+                    "label": "Empate",
+                    "precision": 0.3157894736842105,
+                    "recall": 0.14093959731543623,
+                    "f1": 0.19489559164733178,
+                    "support": 298
+                },
+                "2": {
+                    "label": "Vitória do visitante",
+                    "precision": 0.33211678832116787,
+                    "recall": 0.621160409556314,
+                    "f1": 0.4328180737217598,
+                    "support": 293
+                }
+            }
+        },
+        "ensemble": {
+            "accuracy": 0.4921052631578947,
+            "balanced_accuracy": 0.37614317601058506,
+            "precision_macro": 0.3826273369087659,
+            "recall_macro": 0.37614317601058506,
+            "f1_macro": 0.31456041096828474,
+            "log_loss": 1.0220050285071618,
+            "brier_score": 0.6125526442667056,
+            "confusion_matrix": [
+                [
+                    494,
+                    2,
+                    53
+                ],
+                [
+                    245,
+                    1,
+                    52
+                ],
+                [
+                    226,
+                    1,
+                    66
+                ]
+            ],
+            "per_class": {
+                "0": {
+                    "label": "Vitória do mandante",
+                    "precision": 0.5119170984455959,
+                    "recall": 0.8998178506375227,
+                    "f1": 0.6525759577278731,
+                    "support": 549
+                },
+                "1": {
+                    "label": "Empate",
+                    "precision": 0.25,
+                    "recall": 0.003355704697986577,
+                    "f1": 0.006622516556291391,
+                    "support": 298
+                },
+                "2": {
+                    "label": "Vitória do visitante",
+                    "precision": 0.38596491228070173,
+                    "recall": 0.22525597269624573,
+                    "f1": 0.28448275862068967,
+                    "support": 293
+                }
+            }
+        },
+        "random_forest_calibrated": {
+            "accuracy": 0.4868421052631579,
+            "balanced_accuracy": 0.35868831152557457,
+            "precision_macro": 0.40568393722237667,
+            "recall_macro": 0.35868831152557457,
+            "f1_macro": 0.2869792681695254,
+            "log_loss": 1.022841721242329,
+            "brier_score": 0.6130496611910301,
+            "confusion_matrix": [
+                [
+                    514,
+                    2,
+                    33
+                ],
+                [
+                    267,
+                    2,
+                    29
+                ],
+                [
+                    252,
+                    2,
+                    39
+                ]
+            ],
+            "per_class": {
+                "0": {
+                    "label": "Vitória do mandante",
+                    "precision": 0.4975798644724105,
+                    "recall": 0.936247723132969,
+                    "f1": 0.649810366624526,
+                    "support": 549
+                },
+                "1": {
+                    "label": "Empate",
+                    "precision": 0.3333333333333333,
+                    "recall": 0.006711409395973154,
+                    "f1": 0.013157894736842105,
+                    "support": 298
+                },
+                "2": {
+                    "label": "Vitória do visitante",
+                    "precision": 0.38613861386138615,
+                    "recall": 0.13310580204778158,
+                    "f1": 0.19796954314720813,
+                    "support": 293
+                }
+            }
+        },
+        "xgboost_calibrated": {
+            "accuracy": 0.4964912280701754,
+            "balanced_accuracy": 0.39977274130360957,
+            "precision_macro": 0.41995609855513516,
+            "recall_macro": 0.39977274130360957,
+            "f1_macro": 0.3511696887704984,
+            "log_loss": 1.025786017615811,
+            "brier_score": 0.6149569849311745,
+            "confusion_matrix": [
+                [
+                    460,
+                    6,
+                    83
+                ],
+                [
+                    224,
+                    6,
+                    68
+                ],
+                [
+                    187,
+                    6,
+                    100
+                ]
+            ],
+            "per_class": {
+                "0": {
+                    "label": "Vitória do mandante",
+                    "precision": 0.5281285878300803,
+                    "recall": 0.8378870673952641,
+                    "f1": 0.647887323943662,
+                    "support": 549
+                },
+                "1": {
+                    "label": "Empate",
+                    "precision": 0.3333333333333333,
+                    "recall": 0.020134228187919462,
+                    "f1": 0.0379746835443038,
+                    "support": 298
+                },
+                "2": {
+                    "label": "Vitória do visitante",
+                    "precision": 0.398406374501992,
+                    "recall": 0.3412969283276451,
+                    "f1": 0.36764705882352944,
+                    "support": 293
+                }
+            }
+        },
+        "hybrid_lstm_calibrated": {
+            "accuracy": 0.4728070175438597,
+            "balanced_accuracy": 0.3611749922419873,
+            "precision_macro": 0.33648005741028997,
+            "recall_macro": 0.3611749922419873,
+            "f1_macro": 0.30313578746737385,
+            "log_loss": 1.0353436956137192,
+            "brier_score": 0.6218601681232009,
+            "confusion_matrix": [
+                [
+                    475,
+                    5,
+                    69
+                ],
+                [
+                    245,
+                    2,
+                    51
+                ],
+                [
+                    226,
+                    5,
+                    62
+                ]
+            ],
+            "per_class": {
+                "0": {
+                    "label": "Vitória do mandante",
+                    "precision": 0.5021141649048626,
+                    "recall": 0.8652094717668488,
+                    "f1": 0.6354515050167224,
+                    "support": 549
+                },
+                "1": {
+                    "label": "Empate",
+                    "precision": 0.16666666666666666,
+                    "recall": 0.006711409395973154,
+                    "f1": 0.012903225806451613,
+                    "support": 298
+                },
+                "2": {
+                    "label": "Vitória do visitante",
+                    "precision": 0.34065934065934067,
+                    "recall": 0.21160409556313994,
+                    "f1": 0.26105263157894737,
+                    "support": 293
+                }
+            }
+        },
+        "logistic_regression_balanced_calibrated": {
+            "accuracy": 0.4535087719298246,
+            "balanced_accuracy": 0.43339040460284045,
+            "precision_macro": 0.42802241331653096,
+            "recall_macro": 0.43339040460284045,
+            "f1_macro": 0.4085063781959772,
+            "log_loss": 1.0739221774626921,
+            "brier_score": 0.6487595245609238,
+            "confusion_matrix": [
+                [
+                    290,
+                    67,
+                    192
+                ],
+                [
+                    115,
+                    49,
+                    134
+                ],
+                [
+                    88,
+                    27,
+                    178
+                ]
+            ],
+            "per_class": {
+                "0": {
+                    "label": "Vitória do mandante",
+                    "precision": 0.5882352941176471,
+                    "recall": 0.5282331511839709,
+                    "f1": 0.5566218809980806,
+                    "support": 549
+                },
+                "1": {
+                    "label": "Empate",
+                    "precision": 0.34265734265734266,
+                    "recall": 0.1644295302013423,
+                    "f1": 0.2222222222222222,
+                    "support": 298
+                },
+                "2": {
+                    "label": "Vitória do visitante",
+                    "precision": 0.3531746031746032,
+                    "recall": 0.6075085324232082,
+                    "f1": 0.4466750313676286,
+                    "support": 293
+                }
+            }
+        },
+        "random_forest_balanced_calibrated": {
+            "accuracy": 0.4649122807017544,
+            "balanced_accuracy": 0.4254069634486723,
+            "precision_macro": 0.4196921005375656,
+            "recall_macro": 0.4254069634486723,
+            "f1_macro": 0.4088057596493218,
+            "log_loss": 1.0487959181308848,
+            "brier_score": 0.6308044738851352,
+            "confusion_matrix": [
+                [
+                    333,
+                    64,
+                    152
+                ],
+                [
+                    145,
+                    47,
+                    106
+                ],
+                [
+                    109,
+                    34,
+                    150
+                ]
+            ],
+            "per_class": {
+                "0": {
+                    "label": "Vitória do mandante",
+                    "precision": 0.5672913117546848,
+                    "recall": 0.6065573770491803,
+                    "f1": 0.5862676056338029,
+                    "support": 549
+                },
+                "1": {
+                    "label": "Empate",
+                    "precision": 0.32413793103448274,
+                    "recall": 0.15771812080536912,
+                    "f1": 0.21218961625282168,
+                    "support": 298
+                },
+                "2": {
+                    "label": "Vitória do visitante",
+                    "precision": 0.36764705882352944,
+                    "recall": 0.5119453924914675,
+                    "f1": 0.42796005706134094,
+                    "support": 293
+                }
+            }
+        },
+        "xgboost_balanced_calibrated": {
+            "accuracy": 0.4342105263157895,
+            "balanced_accuracy": 0.41857492639501565,
+            "precision_macro": 0.41277340178683275,
+            "recall_macro": 0.41857492639501565,
+            "f1_macro": 0.38847069268916806,
+            "log_loss": 1.0763147141961291,
+            "brier_score": 0.6500383184562412,
+            "confusion_matrix": [
+                [
+                    271,
+                    61,
+                    217
+                ],
+                [
+                    107,
+                    42,
+                    149
+                ],
+                [
+                    81,
+                    30,
+                    182
+                ]
+            ],
+            "per_class": {
+                "0": {
+                    "label": "Vitória do mandante",
+                    "precision": 0.5904139433551199,
+                    "recall": 0.4936247723132969,
+                    "f1": 0.5376984126984127,
+                    "support": 549
+                },
+                "1": {
+                    "label": "Empate",
+                    "precision": 0.3157894736842105,
+                    "recall": 0.14093959731543623,
+                    "f1": 0.19489559164733178,
+                    "support": 298
+                },
+                "2": {
+                    "label": "Vitória do visitante",
+                    "precision": 0.33211678832116787,
+                    "recall": 0.621160409556314,
+                    "f1": 0.4328180737217598,
+                    "support": 293
+                }
+            }
+        },
+        "ensemble_calibrated": {
+            "accuracy": 0.4921052631578947,
+            "balanced_accuracy": 0.37614317601058506,
+            "precision_macro": 0.3826273369087659,
+            "recall_macro": 0.37614317601058506,
+            "f1_macro": 0.31456041096828474,
+            "log_loss": 1.023231468306787,
+            "brier_score": 0.6134640747090743,
+            "confusion_matrix": [
+                [
+                    494,
+                    2,
+                    53
+                ],
+                [
+                    245,
+                    1,
+                    52
+                ],
+                [
+                    226,
+                    1,
+                    66
+                ]
+            ],
+            "per_class": {
+                "0": {
+                    "label": "Vitória do mandante",
+                    "precision": 0.5119170984455959,
+                    "recall": 0.8998178506375227,
+                    "f1": 0.6525759577278731,
+                    "support": 549
+                },
+                "1": {
+                    "label": "Empate",
+                    "precision": 0.25,
+                    "recall": 0.003355704697986577,
+                    "f1": 0.006622516556291391,
+                    "support": 298
+                },
+                "2": {
+                    "label": "Vitória do visitante",
+                    "precision": 0.38596491228070173,
+                    "recall": 0.22525597269624573,
+                    "f1": 0.28448275862068967,
+                    "support": 293
+                }
+            }
+        }
+    },
+    "selected_model_by_season": {
+        "2023": {
+            "accuracy": 0.4605263157894737,
+            "balanced_accuracy": 0.36847435603454864,
+            "precision_macro": 0.41084762791247426,
+            "recall_macro": 0.36847435603454864,
+            "f1_macro": 0.32569271480251993,
+            "log_loss": 1.0441732404806103,
+            "brier_score": 0.627252380778667,
+            "confusion_matrix": [
+                [
+                    145,
+                    4,
+                    29
+                ],
+                [
+                    72,
+                    4,
+                    22
+                ],
+                [
+                    76,
+                    2,
+                    26
+                ]
+            ],
+            "per_class": {
+                "0": {
+                    "label": "Vitória do mandante",
+                    "precision": 0.4948805460750853,
+                    "recall": 0.8146067415730337,
+                    "f1": 0.6157112526539278,
+                    "support": 178
+                },
+                "1": {
+                    "label": "Empate",
+                    "precision": 0.4,
+                    "recall": 0.04081632653061224,
+                    "f1": 0.07407407407407407,
+                    "support": 98
+                },
+                "2": {
+                    "label": "Vitória do visitante",
+                    "precision": 0.33766233766233766,
+                    "recall": 0.25,
+                    "f1": 0.287292817679558,
+                    "support": 104
+                }
+            }
+        },
+        "2024": {
+            "accuracy": 0.5026315789473684,
+            "balanced_accuracy": 0.41279461279461277,
+            "precision_macro": 0.32199334165626303,
+            "recall_macro": 0.41279461279461277,
+            "f1_macro": 0.35482208886464206,
+            "log_loss": 1.0255531485989764,
+            "brier_score": 0.6137043688007984,
+            "confusion_matrix": [
+                [
+                    152,
+                    1,
+                    27
+                ],
+                [
+                    78,
+                    0,
+                    23
+                ],
+                [
+                    58,
+                    2,
+                    39
+                ]
+            ],
+            "per_class": {
+                "0": {
+                    "label": "Vitória do mandante",
+                    "precision": 0.5277777777777778,
+                    "recall": 0.8444444444444444,
+                    "f1": 0.6495726495726496,
+                    "support": 180
+                },
+                "1": {
+                    "label": "Empate",
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "support": 101
+                },
+                "2": {
+                    "label": "Vitória do visitante",
+                    "precision": 0.43820224719101125,
+                    "recall": 0.3939393939393939,
+                    "f1": 0.4148936170212766,
+                    "support": 99
+                }
+            }
+        },
+        "2025": {
+            "accuracy": 0.5263157894736842,
+            "balanced_accuracy": 0.4208313501507219,
+            "precision_macro": 0.45794455713319815,
+            "recall_macro": 0.4208313501507219,
+            "f1_macro": 0.37207207207207205,
+            "log_loss": 1.003988697295121,
+            "brier_score": 0.6001775734873072,
+            "confusion_matrix": [
+                [
+                    163,
+                    1,
+                    27
+                ],
+                [
+                    74,
+                    2,
+                    23
+                ],
+                [
+                    53,
+                    2,
+                    35
+                ]
+            ],
+            "per_class": {
+                "0": {
+                    "label": "Vitória do mandante",
+                    "precision": 0.5620689655172414,
+                    "recall": 0.8534031413612565,
+                    "f1": 0.6777546777546778,
+                    "support": 191
+                },
+                "1": {
+                    "label": "Empate",
+                    "precision": 0.4,
+                    "recall": 0.020202020202020204,
+                    "f1": 0.038461538461538464,
+                    "support": 99
+                },
+                "2": {
+                    "label": "Vitória do visitante",
+                    "precision": 0.4117647058823529,
+                    "recall": 0.3888888888888889,
+                    "f1": 0.4,
+                    "support": 90
+                }
+            }
+        }
+    },
+    "decision_policy": {
+        "draw_multiplier": 1.5,
+        "default_metrics": {
+            "accuracy": 0.4964912280701754,
+            "f1_macro": 0.3511696887704984,
+            "draw_precision": 0.3333333333333333,
+            "draw_recall": 0.020134228187919462,
+            "confusion_matrix": [
+                [
+                    460,
+                    6,
+                    83
+                ],
+                [
+                    224,
+                    6,
+                    68
+                ],
+                [
+                    187,
+                    6,
+                    100
+                ]
+            ]
+        },
+        "adjusted_metrics": {
+            "accuracy": 0.48157894736842105,
+            "f1_macro": 0.4086261037387023,
+            "draw_precision": 0.3178294573643411,
+            "draw_recall": 0.2751677852348993,
+            "confusion_matrix": [
+                [
+                    398,
+                    104,
+                    47
+                ],
+                [
+                    172,
+                    82,
+                    44
+                ],
+                [
+                    152,
+                    72,
+                    69
+                ]
+            ]
+        }
+    },
+    "reliability": {
+        "0": [
+            {
+                "lower": 0.1,
+                "upper": 0.2,
+                "count": 21,
+                "mean_probability": 0.17232635467502846,
+                "observed_frequency": 0.3333333333333333
+            },
+            {
+                "lower": 0.2,
+                "upper": 0.3,
+                "count": 104,
+                "mean_probability": 0.2635618108755493,
+                "observed_frequency": 0.33653846153846156
+            },
+            {
+                "lower": 0.3,
+                "upper": 0.4,
+                "count": 225,
+                "mean_probability": 0.3509000154218368,
+                "observed_frequency": 0.3288888888888889
+            },
+            {
+                "lower": 0.4,
+                "upper": 0.5,
+                "count": 303,
+                "mean_probability": 0.4498718859878622,
+                "observed_frequency": 0.48514851485148514
+            },
+            {
+                "lower": 0.5,
+                "upper": 0.6,
+                "count": 301,
+                "mean_probability": 0.5519705135833993,
+                "observed_frequency": 0.5382059800664452
+            },
+            {
+                "lower": 0.6,
+                "upper": 0.7,
+                "count": 163,
+                "mean_probability": 0.6383645481728814,
+                "observed_frequency": 0.6625766871165644
+            },
+            {
+                "lower": 0.7,
+                "upper": 0.8,
+                "count": 21,
+                "mean_probability": 0.7295832466340567,
+                "observed_frequency": 0.7142857142857143
+            },
+            {
+                "lower": 0.8,
+                "upper": 0.9,
+                "count": 2,
+                "mean_probability": 0.8217882780975778,
+                "observed_frequency": 0.5
+            }
+        ],
+        "1": [
+            {
+                "lower": 0.0,
+                "upper": 0.1,
+                "count": 2,
+                "mean_probability": 0.08913844794474401,
+                "observed_frequency": 0.5
+            },
+            {
+                "lower": 0.1,
+                "upper": 0.2,
+                "count": 100,
+                "mean_probability": 0.1775300738089976,
+                "observed_frequency": 0.19
+            },
+            {
+                "lower": 0.2,
+                "upper": 0.3,
+                "count": 868,
+                "mean_probability": 0.25177792339125493,
+                "observed_frequency": 0.26152073732718895
+            },
+            {
+                "lower": 0.3,
+                "upper": 0.4,
+                "count": 166,
+                "mean_probability": 0.32393999581631144,
+                "observed_frequency": 0.29518072289156627
+            },
+            {
+                "lower": 0.4,
+                "upper": 0.5,
+                "count": 4,
+                "mean_probability": 0.4062681943178177,
+                "observed_frequency": 0.5
+            }
+        ],
+        "2": [
+            {
+                "lower": 0.0,
+                "upper": 0.1,
+                "count": 7,
+                "mean_probability": 0.0907126637616976,
+                "observed_frequency": 0.14285714285714285
+            },
+            {
+                "lower": 0.1,
+                "upper": 0.2,
+                "count": 337,
+                "mean_probability": 0.1594723892530109,
+                "observed_frequency": 0.1632047477744807
+            },
+            {
+                "lower": 0.2,
+                "upper": 0.3,
+                "count": 382,
+                "mean_probability": 0.24679855031566358,
+                "observed_frequency": 0.23036649214659685
+            },
+            {
+                "lower": 0.3,
+                "upper": 0.4,
+                "count": 237,
+                "mean_probability": 0.34533223422601045,
+                "observed_frequency": 0.3080168776371308
+            },
+            {
+                "lower": 0.4,
+                "upper": 0.5,
+                "count": 125,
+                "mean_probability": 0.43942196034873643,
+                "observed_frequency": 0.432
+            },
+            {
+                "lower": 0.5,
+                "upper": 0.6,
+                "count": 41,
+                "mean_probability": 0.5447029838450678,
+                "observed_frequency": 0.34146341463414637
+            },
+            {
+                "lower": 0.6,
+                "upper": 0.7,
+                "count": 11,
+                "mean_probability": 0.628499256279695,
+                "observed_frequency": 0.7272727272727273
+            }
+        ]
+    },
+    "baseline_reliability": {
+        "0": [
+            {
+                "lower": 0.5,
+                "upper": 0.6,
+                "count": 1140,
+                "mean_probability": 0.5017860500094002,
+                "observed_frequency": 0.48157894736842105
+            }
+        ],
+        "1": [
+            {
+                "lower": 0.2,
+                "upper": 0.3,
+                "count": 1140,
+                "mean_probability": 0.2647114119195338,
+                "observed_frequency": 0.2614035087719298
+            }
+        ],
+        "2": [
+            {
+                "lower": 0.2,
+                "upper": 0.3,
+                "count": 1140,
+                "mean_probability": 0.233502538071066,
+                "observed_frequency": 0.25701754385964914
+            }
+        ]
+    },
+    "baseline_comparison": {
+        "dummy_prior_log_loss": 1.0533712843251095,
+        "elo_log_loss": 1.0212630177590711,
+        "selected_log_loss": 1.0245716954582358,
+        "improvement_over_dummy": 0.028799588866873727,
+        "improvement_over_elo": -0.0033086776991646527
+    },
+    "models_retrained_on_test": false
+}

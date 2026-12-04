@@ -107,20 +107,36 @@ with col2:
 
 st.divider()
 
+st.header("Experimentos de avaliação")
+
+st.markdown(
+    """
+    - Baseline baseado em Elo Rating.
+    - Balanceamento das classes.
+    - Redução de características.
+    - Ensemble de classificadores.
+    - Calibração das probabilidades.
+    - Avaliação das políticas de decisão.
+    - Avaliação final nas temporadas de 2023 a 2025.
+    """
+)
+
+st.divider()
+
 st.header("Status do projeto")
 
 st.success("Coleta, limpeza e análise exploratória dos dados implementadas.")
 
 st.success("Engenharia de características implementada.")
 
-st.success("Treinamento e avaliação preliminar de Machine Learning implementados.")
+st.success("Treinamento de Machine Learning e Deep Learning implementado.")
 
-st.success("Treinamento das redes neurais implementado.")
+st.success("Experimentos e avaliação final dos modelos concluídos.")
 
 st.warning(
     "Projeto em desenvolvimento. "
-    "A avaliação final dos modelos e a interface interativa "
-    "de previsão serão implementadas nas próximas etapas."
+    "A interface interativa de previsão será implementada "
+    "na próxima etapa."
 )
 
 st.caption(
