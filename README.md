@@ -755,8 +755,8 @@ para consulta diretamente pelo GitHub.
 - [x] Análise interativa das equipes.
 - [x] Comparação visual dos modelos.
 - [x] Mecanismo de distribuição dos modelos.
-- [ ] Relatório acadêmico final.
-- [ ] Apresentação.
+- [x] Relatório acadêmico final.
+- [x] Material de apresentação e roteiro.
 
 ## 🔮 Expansões futuras
 
@@ -810,6 +810,89 @@ O projeto possui finalidade acadêmica e experimental.
 
 As previsões não representam garantias de resultados
 nem recomendações de apostas esportivas.
+
+## 🎓 Entrega acadêmica
+
+O FootballPredict AI possui uma versão funcional concluída,
+com os modelos avaliados, a interface interativa e a
+documentação dos experimentos.
+
+### Documentos da entrega
+
+| Documento | Arquivo |
+| --- | --- |
+| Relatório acadêmico | [PDF](docs/entrega/relatorio.pdf) |
+| Apresentação | [PowerPoint](docs/entrega/apresentacao.pptx) |
+| Apresentação em PDF | [PDF](docs/entrega/apresentacao.pdf) |
+| Roteiro de apresentação | [Markdown](docs/entrega/roteiro-apresentacao.md) |
+
+O relatório possui três páginas e apresenta o problema,
+o escopo, a metodologia, os resultados, a análise ética
+e as limitações do projeto.
+
+A apresentação foi planejada para aproximadamente
+13 minutos, incluindo a demonstração da aplicação.
+
+### Evidências visuais
+
+#### Página inicial
+
+![Página inicial](docs/entrega/imagens/inicio.png)
+
+#### Previsão de partidas
+
+![Previsão de partidas](docs/entrega/imagens/previsao.png)
+
+#### Política alternativa de decisão
+
+[Visualizar política alternativa](docs/entrega/imagens/politica-alternativa.png)
+
+#### Análise das equipes
+
+[Visualizar análise das equipes](docs/entrega/imagens/analise-equipes.png)
+
+#### Desempenho da Inteligência Artificial
+
+[Visualizar desempenho da IA](docs/entrega/imagens/desempenho-ia.png)
+
+### Qualidade da implementação
+
+| Indicador | Resultado |
+| --- | ---: |
+| Testes automatizados aprovados no PR #7 | 308 |
+| Cobertura combinada do pacote Python | 93% |
+| Testes com falha | 0 |
+| Candidatos avaliados | 22 |
+| Modelos físicos | 14 |
+| Partidas utilizadas no teste final | 1140 |
+
+A cobertura considera instruções e decisões
+do pacote football_predict.
+
+Os relatórios da avaliação final permanecem
+preservados.
+
+### Distribuição dos modelos
+
+Os modelos congelados podem ser obtidos na seção
+[Releases](https://github.com/ifsc-sj-projetos-ia/2026-2-football-predict/releases)
+do repositório.
+
+A instalação utiliza o pacote de modelos com
+verificação de integridade por SHA-256.
+
+Não é necessário realizar novos treinamentos
+para executar o protótipo.
+
+### Encerramento do escopo
+
+As funcionalidades obrigatórias do projeto
+foram implementadas.
+
+As expansões listadas neste README representam
+possibilidades de trabalhos futuros e não
+constituem pendências da primeira versão.
+
 
 ## 📚 Documentação
 
