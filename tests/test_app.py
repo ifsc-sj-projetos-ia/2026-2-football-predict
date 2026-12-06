@@ -96,6 +96,72 @@ def test_prediction_page(configured_app):
     assert any(item.value == "35.00%" for item in configured_app.metric)
 
 
+def test_prediction_persists_after_policy_change(configured_app):
+    """Preserva as probabilidades ao alternar a política."""
+
+    configured_app.run()
+
+    configured_app.sidebar.radio[0].set_value("Previsão de partidas").run()
+
+    configured_app.button[0].click().run()
+
+    before = [(item.label, item.value) for item in configured_app.metric]
+
+    assert len(before) == 3
+
+    policy = next(
+        item
+        for item in configured_app.radio
+        if item.label == "Política de classificação do modelo principal"
+    )
+
+    policy.set_value("Política alternativa").run()
+
+    assert not configured_app.exception
+    assert not configured_app.error
+
+    after = [(item.label, item.value) for item in configured_app.metric]
+
+    assert before == after
+
+    assert any(
+        "Classificação pela política escolhida:** Empate" in item.value
+        for item in configured_app.markdown
+    )
+
+
+def test_prediction_is_invalidated_when_models_change(configured_app):
+    """Impede a exibição de resultados de uma seleção anterior."""
+
+    configured_app.run()
+
+    configured_app.sidebar.radio[0].set_value("Previsão de partidas").run()
+
+    configured_app.button[0].click().run()
+
+    assert any("Resultado mais provável" in item.value for item in configured_app.success)
+
+    comparison = next(
+        item
+        for item in configured_app.multiselect
+        if item.label == "Modelos adicionais para comparação"
+    )
+
+    comparison.set_value([]).run()
+
+    assert not configured_app.exception
+    assert not configured_app.error
+
+    assert not any("Resultado mais provável" in item.value for item in configured_app.success)
+
+    configured_app.button[0].click().run()
+
+    assert not configured_app.exception
+    assert not configured_app.error
+
+    assert any("Resultado mais provável" in item.value for item in configured_app.success)
+
+
 def test_team_analysis_page(configured_app):
     configured_app.run()
 

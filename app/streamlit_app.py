@@ -248,29 +248,62 @@ def display_prediction(
         "na decisão de classe, sem modificar as probabilidades."
     )
 
-    if not st.button(
+    state_key = "generated_prediction"
+
+    request_key = (
+        season,
+        date,
+        home_team,
+        away_team,
+        selected_model,
+        tuple(comparisons),
+    )
+
+    stored = st.session_state.get(state_key)
+
+    # Alterações no confronto ou nos modelos invalidam
+    # os resultados anteriores.
+    if stored is not None and stored["request"] != request_key:
+        st.session_state.pop(state_key, None)
+        stored = None
+
+    if st.button(
         "Gerar previsão",
         type="primary",
     ):
+        st.session_state.pop(state_key, None)
+
+        with st.spinner("Construindo características e gerando previsões..."):
+            snapshot = build_match_snapshot(
+                history,
+                season,
+                date,
+                home_team,
+                away_team,
+            )
+
+            results = predict_match(
+                snapshot,
+                selection,
+                names=[
+                    selected_model,
+                    *comparisons,
+                ],
+            )
+
+        stored = {
+            "request": request_key,
+            "snapshot": snapshot,
+            "results": results,
+        }
+
+        st.session_state[state_key] = stored
+
+    if stored is None:
         return
 
-    with st.spinner("Construindo características e gerando previsões..."):
-        snapshot = build_match_snapshot(
-            history,
-            season,
-            date,
-            home_team,
-            away_team,
-        )
-
-        results = predict_match(
-            snapshot,
-            selection,
-            names=[
-                selected_model,
-                *comparisons,
-            ],
-        )
+    snapshot = stored["snapshot"]
+    results = stored["results"]
 
     result = results[selected_model]
 
