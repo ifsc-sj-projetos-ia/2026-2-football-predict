@@ -154,6 +154,15 @@ Endereço padrão:
 
 http://localhost:8501
 
+### URL temporária da demonstração
+
+[Abrir o FootballPredict AI](https://knowledge-paperbacks-beautiful-proposal.trycloudflare.com)
+
+Esse endereço foi gerado por um Cloudflare Quick Tunnel. Ele só
+funciona enquanto a aplicação Streamlit e o túnel estiverem em
+execução no computador de origem. Se o túnel for reiniciado, uma
+nova URL será gerada e este link precisará ser atualizado.
+
 ### Demonstração online
 
 O app pode ser publicado gratuitamente no
