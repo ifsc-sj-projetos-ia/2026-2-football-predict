@@ -11,6 +11,8 @@ Projeto acadêmico desenvolvido na disciplina de Introdução à
 Ciência de Dados e Aprendizado de Máquina (ICD), do curso de
 Análise e Desenvolvimento de Sistemas do IFSC — Campus São José.
 
+**Autor:** Victor Blum.
+
 ## 📌 Sobre o projeto
 
 O FootballPredict AI é um sistema de Inteligência Artificial
@@ -30,6 +32,12 @@ O sistema estima probabilidades para três resultados:
 A aplicação permite realizar previsões retrospectivas,
 simulações hipotéticas, análises esportivas e comparações
 entre os modelos avaliados.
+
+Na prática, o protótipo ajuda a comparar estimativas de
+resultados e a avaliar se modelos mais complexos oferecem
+ganhos em relação a uma referência simples baseada em Elo.
+As probabilidades são experimentais e não representam
+garantias de resultados.
 
 ## 🎯 Objetivos
 
