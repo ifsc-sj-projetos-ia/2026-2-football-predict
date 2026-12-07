@@ -12,6 +12,7 @@ from football_predict.feature_engineering import validate_matches
 from football_predict.prediction_service import PredictionResult
 
 APP_PATH = PROJECT_ROOT / "app" / "streamlit_app.py"
+CLOUD_APP_PATH = PROJECT_ROOT / "app" / "cloud_app.py"
 
 
 @pytest.fixture
@@ -62,6 +63,23 @@ def test_app_runs_without_errors(configured_app):
     configured_app.run()
 
     assert not configured_app.exception
+
+
+def test_cloud_app_runs_after_preparation(configured_app, monkeypatch):
+    """A entrada hospedada prepara os arquivos e inicia a mesma interface."""
+
+    from football_predict import demo_setup
+
+    calls = []
+
+    monkeypatch.setattr(demo_setup, "prepare_demo_assets", lambda: calls.append(True))
+
+    app = AppTest.from_file(str(CLOUD_APP_PATH), default_timeout=30)
+    app.run()
+
+    assert not app.exception
+    assert app.title[0].value == "FootballPredict AI"
+    assert calls == [True]
 
 
 def test_app_title(configured_app):

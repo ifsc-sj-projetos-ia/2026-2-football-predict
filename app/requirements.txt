@@ -1,0 +1,9 @@
+# Instala o pacote local e as dependências da interface.
+-e .
+
+# Redes neurais usadas nas previsões.
+tensorflow==2.20.0
+keras==3.11.3
+
+# Compatibilidade com o TensorFlow/TensorBoard desta versão.
+setuptools==80.9.0

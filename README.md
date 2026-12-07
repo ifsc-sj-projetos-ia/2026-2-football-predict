@@ -154,6 +154,32 @@ Endereço padrão:
 
 http://localhost:8501
 
+### Demonstração online
+
+O app pode ser publicado gratuitamente no
+[Streamlit Community Cloud](https://share.streamlit.io/),
+usando este repositório público no GitHub. O GitHub Pages
+não executa a aplicação Python e seus modelos.
+
+Na tela de criação do app, informe:
+
+| Campo | Valor |
+| --- | --- |
+| Repositório | `ifsc-sj-projetos-ia/2026-2-football-predict` |
+| Branch | `main` |
+| Arquivo principal | `app/cloud_app.py` |
+| Versão do Python | `3.12` |
+
+O arquivo `app/requirements.txt` instala as dependências da
+interface. Na primeira abertura, a aplicação baixa a versão
+fixada do dataset e o pacote de modelos da Release `1.0.0`,
+verifica suas identidades e prepara os arquivos locais. Nenhum
+modelo é treinado durante a demonstração. O primeiro acesso
+pode levar mais tempo; depois, compartilhe o endereço gerado
+com as pessoas que assistirão à apresentação. Abra o link e
+teste uma previsão pouco antes da apresentação, pois o serviço
+pode suspender apps sem tráfego.
+
 ## 🖥 Interface
 
 | Página | Funcionalidades |

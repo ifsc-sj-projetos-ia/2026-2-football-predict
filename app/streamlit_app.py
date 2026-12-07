@@ -883,7 +883,7 @@ def display_performance(
     )
 
 
-def main() -> None:
+def main(prepare_assets: bool = False) -> None:
     """Configura a aplicação e sua navegação."""
 
     st.set_page_config(
@@ -893,6 +893,17 @@ def main() -> None:
     )
 
     st.title("FootballPredict AI")
+
+    if prepare_assets:
+        from football_predict.demo_setup import prepare_demo_assets
+
+        try:
+            with st.spinner("Preparando dados e modelos da demonstração..."):
+                prepare_demo_assets()
+        except (OSError, ValueError, KeyError) as error:
+            st.error("Não foi possível preparar os dados da demonstração.")
+            st.caption(str(error))
+            st.stop()
 
     st.sidebar.header("Navegação")
 
