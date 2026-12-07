@@ -180,6 +180,19 @@ com as pessoas que assistirão à apresentação. Abra o link e
 teste uma previsão pouco antes da apresentação, pois o serviço
 pode suspender apps sem tráfego.
 
+Se a criação do app retornar um erro de restrição de acesso OAuth
+da organização, solicite ao proprietário da organização que aprove
+o aplicativo OAuth **Streamlit** no GitHub, em **Settings →
+Third-party Access → OAuth app policy**. Quem não administra a
+organização pode solicitar esse acesso nas configurações do
+aplicativo autorizado em sua conta GitHub.
+
+Para demonstrar sem depender dessa aprovação, crie um fork público
+do repositório na sua conta GitHub e use o endereço do fork no campo
+**Repositório**. Mantenha `main` e `app/cloud_app.py` nos demais
+campos. O código continuará obtendo os modelos da Release pública
+do projeto original.
+
 ## 🖥 Interface
 
 | Página | Funcionalidades |
